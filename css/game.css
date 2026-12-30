@@ -1,0 +1,82 @@
+/* Ilhas do Saber · visual de jogo: cenário vivo, barra fixa, portas, trilhas, quiz e atividade */
+:root{--hb:62px}
+body{padding-top:var(--hb)}body.play{padding-top:0}
+/* barra fixa com faixa própria */
+#top{position:fixed;left:0;right:0;top:0;height:var(--hb);z-index:96;display:flex;align-items:center;gap:6px;padding:0 8px;background:#fff;box-shadow:0 3px 0 #0a5a6e33}
+#top button,#top .st{border:0;border-radius:14px;background:#e8f6f8;color:var(--ink);font-weight:800;min-height:44px;padding:0 10px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+#inicio{border:3px solid var(--ink)!important;background:#fff!important;font-size:16px}
+#top svg{width:36px;height:32px}#top .sp{flex:1}#top .nm{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+#marcos{position:absolute;left:0;right:0;bottom:-3px;height:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#fff}#marcos i{background:#cfe6ec}#marcos i.on{background:var(--coral)}
+@media(max-width:520px){#top .nm{display:none}#top{gap:4px;padding:0 6px}#top button,#top .st{padding:0 8px;font-size:14px}}
+body.atHome #inicio{display:none}
+/* cenário em camadas */
+#bg{position:fixed;inset:0;z-index:39;overflow:hidden;pointer-events:none;background:linear-gradient(var(--a),var(--b) 70%);--a:#8fd3ff;--b:#e4f6ff}
+#bg[hidden]{display:none}
+body[data-th=jogar] #bg{--a:#7fe0d2;--b:#e2fbf6}body[data-th=quiz] #bg{--a:#bca8ff;--b:#efe9ff}body[data-th=desafio] #bg{--a:#ffc47d;--b:#fff1da}body[data-th=ouvir] #bg{--a:#9fe8a8;--b:#ecfcee}body[data-th=treinar] #bg{--a:#ffe07a;--b:#fff8da}
+#bg b{position:absolute;width:120px;height:36px;border-radius:40px;background:#fff;opacity:.85;animation:drift 70s linear infinite;left:0;translate:0 calc(var(--s,0px)*-.12)}
+#bg b::before,#bg b::after{content:"";position:absolute;border-radius:50%;background:#fff}#bg b::before{width:56px;height:56px;left:20px;top:-26px}#bg b::after{width:42px;height:42px;left:62px;top:-16px}
+#bg b:nth-child(1){top:12%;animation-delay:-8s}#bg b:nth-child(2){top:30%;animation-duration:100s;animation-delay:-60s;scale:.7}#bg b:nth-child(3){top:52%;animation-duration:85s;animation-delay:-35s;scale:.85;opacity:.6}
+@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 180px))}}
+#bg svg{position:absolute;left:0;width:200%;height:70px;animation:wave 12s linear infinite}#bg svg.w1{bottom:34px;opacity:.7}#bg svg.w2{bottom:18px;animation-duration:8s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-50%)}}
+#bg s{position:absolute;left:-5%;right:-5%;bottom:-22px;height:58px;border-radius:50% 50% 0 0/80% 80% 0 0;background:#ffdf94;border-top:5px solid #fff2cc}
+/* telas sobre o cenário */
+body.home{overflow:hidden}#home{position:fixed;left:0;right:0;bottom:0;top:var(--hb);z-index:40;overflow:auto;padding:14px 14px 96px;background:none}
+#home .in{animation:entra .28s ease-out}@keyframes entra{from{opacity:0;transform:translateX(28px) scale(.98)}}
+#home .in.parado{animation:none}
+#home .ask{gap:10px}#home h1{font-size:clamp(25px,5vw,46px)}
+.mk{position:relative;display:inline-block;flex:none}.mk>i{position:absolute;right:-8px;bottom:0;font-style:normal;font-size:28px;animation:acena 1.6s ease-in-out 3;transform-origin:70% 80%}
+@keyframes acena{25%{rotate:22deg}75%{rotate:-16deg}}
+#home .ask .mk svg{width:82px;height:74px;transition:rotate .2s,scale .2s}#home:has(.mode:active) .ask .mk svg,#home:has(.mode:hover) .ask .mk svg{rotate:-9deg;scale:1.1}
+.premio{background:#fff;border-radius:18px;padding:8px 14px;font-weight:800;text-align:center;display:grid;gap:5px}.premio span{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.premio i{height:10px;border-radius:6px;background:#d9ebef}.premio i.on{background:var(--coral)}
+.modes{grid-template-columns:repeat(2,1fr)!important;gap:12px}@media(min-width:760px){.modes{grid-template-columns:repeat(4,1fr)!important}.modes.more{grid-template-columns:repeat(2,1fr)!important}}
+.mode{padding:0 6px 10px!important;overflow:hidden;gap:3px!important;transition:transform .12s;box-shadow:0 6px 0 var(--c),0 12px 20px #06283833!important;border:3px solid #fff!important}
+.mode:active{transform:translateY(5px) scale(.97)!important;box-shadow:0 1px 0 var(--c)!important}
+.mode .cena{width:calc(100% + 12px);height:84px;display:block}.mode .cena .bal{transform-box:fill-box;transform-origin:50% 100%;animation:bal 3.4s ease-in-out infinite}.mode:active .cena .bal,.mode:hover .cena .bal{animation-duration:.6s}
+@keyframes bal{50%{transform:rotate(3deg) translateY(-2px)}}
+#mais{align-self:center;background:#fff;border-radius:16px;padding:10px 18px;font-weight:800;min-height:48px;box-shadow:0 4px 0 #0003}
+/* trilhas de fases */
+.trilha{position:relative;width:min(560px,100%);margin:0 auto}.trilha>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.trilha>svg path{fill:none;stroke:#fff;stroke-width:9;stroke-dasharray:3 15;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fase{position:absolute;width:0;height:0}.fase button{position:absolute;left:-39px;top:-39px;width:78px;height:78px;border-radius:50%;background:var(--c);border:5px solid #fff;font-size:30px;box-shadow:0 7px 0 #0004;display:grid;place-items:center}
+.fase button:active{transform:translateY(5px);box-shadow:0 2px 0 #0004}.fase button svg{width:38px;height:38px}
+.fase.atual button{animation:pulsa 1.3s ease-in-out infinite}@keyframes pulsa{50%{scale:1.14;box-shadow:0 7px 0 #0004,0 0 0 12px #ffffff80}}
+.fase .rot{position:absolute;top:-30px;width:min(190px,calc(50vw - 66px));overflow-wrap:anywhere;background:#fff;border-radius:14px;padding:7px 10px;font-weight:800;font-size:14px;line-height:1.2;color:var(--ink)}.fase.esq .rot{left:48px}.fase.dir .rot{right:48px;text-align:right}
+.est{display:block;color:#f0a000;font-size:16px;letter-spacing:1px}.est u{text-decoration:none;color:#c5d6dc}
+.selo{display:inline-block;background:var(--coral);color:#062c38;border-radius:8px;padding:0 7px;font-size:12px;margin-bottom:2px}
+.feito{align-self:center;background:#fff;border-radius:14px;padding:6px 14px;font-weight:800}
+.trilha.tesouro{background:#f7dfaa;border:6px dashed #a8702c;border-radius:28px}.tesouro>svg path{stroke:#8a4f1d}.tesouro .fase .rot{background:#fff6dc}
+/* cartões de habilidade */
+#home .list .card{background:#fff;border-radius:20px;padding:10px 12px;min-height:84px;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;text-align:left;border-left:10px solid var(--c);box-shadow:0 5px 0 #0002}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:26px;position:relative}.card .ic svg{position:absolute;right:-7px;bottom:-7px;width:26px;height:26px;background:#fff;border-radius:50%;padding:3px}
+.card b{display:block;line-height:1.2}.card small{color:var(--sea)}
+/* mapa */
+.ilha{position:absolute;translate:-50% -50%;width:min(230px,58vw);background:none;padding:0;display:grid;justify-items:center;color:var(--ink)}.ilha svg{width:100%;height:110px;display:block}.ilha .rot{margin-top:-14px;position:relative;background:#fff;border-radius:16px;padding:5px 14px;font-weight:800;text-align:center;box-shadow:0 4px 0 #0003;line-height:1.2}
+.ilha.fechada svg{filter:grayscale(.75) opacity(.75)}.ilha .cad{position:absolute;top:30px;font-size:36px}.ilha .aqui{position:absolute;top:-6px;left:0;display:grid;justify-items:center;font-size:13px;font-weight:800;animation:flutua 2.4s ease-in-out infinite}.ilha .aqui svg{width:52px;height:46px}.ilha .aqui span{background:var(--sun);border-radius:10px;padding:1px 8px}
+@keyframes flutua{50%{translate:0 -7px}}
+.ilha:active{scale:1.06}
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.atalhos button,.atalhos a{background:#fff;border-radius:16px;padding:10px 14px;font-weight:800;min-height:46px;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 #0003}
+/* desafio e ouvir */
+.gigante{align-self:center;width:128px;height:128px;border-radius:50%;background:var(--sun);border:7px solid #fff;font-size:58px;box-shadow:0 9px 0 #d99a00}.gigante:active{transform:translateY(7px);box-shadow:0 2px 0 #d99a00}
+/* botões que afundam */
+.b:active,#home .chips button:active,#act .card:active,#opts button:active,#choices button:active,#pad button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+/* página dos responsáveis */
+body.painel:not(.play) #mar{display:none}#pmenu{display:none}body.painel #pmenu{display:flex;padding:14px}
+/* atividade */
+body.play #hud{top:var(--hb);padding-top:8px}
+#bar{flex-wrap:wrap;padding-left:0!important;min-height:0!important;gap:6px!important}#bar .mute,#out{display:none}
+#stars{order:9;width:100%;display:flex;justify-content:center;gap:3px}#stars i{font-style:normal;font-size:23px;line-height:1;color:#fff;-webkit-text-stroke:1.5px #0a5a6e}#stars i.on{color:#ffc93c;animation:acende .45s}#stars i.err{color:#ff9a8c}@keyframes acende{50%{scale:1.6}}
+#stars:empty{display:none}#stars:not(:empty)~#sc{display:none}
+#hearts{font-size:20px;letter-spacing:1px;background:#fff;border-radius:12px;padding:2px 10px}#hearts:empty,#placar:empty{display:none}#placar{background:var(--sun);border-radius:12px;padding:5px 10px}
+#timer{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:conic-gradient(var(--coral) var(--p),#d9ebef 0);position:relative;isolation:isolate}#timer::before{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%;z-index:-1}#timer[hidden]{display:none}
+body.quiz #mar.on,body.quiz.dom #mar{background:radial-gradient(120% 90% at 50% 0,#e2d8ff,#8f74e8 55%,#4b2f9e)}
+body.quiz #ask{border:5px solid #7a6ff0}
+body.ouvir #say{width:110px;height:110px;border-radius:50%;font-size:19px!important;padding:0!important;border:6px solid #fff}body.ouvir #say::before{content:"🎧";display:block;font-size:36px}
+#combo{font-size:64px!important;color:#ffc93c!important}
+#toast{top:6px!important;z-index:97!important}
+#low:has(#fb){align-self:stretch}
+#fb{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(720px,100%)!important;border-radius:28px 28px 0 0!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:14px 18px max(16px,env(safe-area-inset-bottom))!important;box-shadow:0 -8px 30px #0005;background:#e4fbee!important;animation:sobe .25s ease-out;max-height:55vh;overflow:auto;z-index:8}#fb.no{background:#ffe1dc!important}@keyframes sobe{from{transform:translateY(100%)}}
+#fb .cab{display:flex;gap:12px;align-items:center}#fb .cab svg{width:64px;height:58px;flex:none;animation:pula .7s 2}#fb.no .cab svg{animation:consola 1.2s 2}@keyframes pula{40%{translate:0 -10px;rotate:-6deg}}@keyframes consola{50%{rotate:7deg}}
+#oba{position:fixed;inset:0;z-index:99;background:#083f4ff2;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#fff;padding:20px}#oba h2{font-size:46px}#oba svg{width:180px;height:160px;animation:pula .8s infinite}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:97;pointer-events:none;animation:cai 1.8s linear forwards}@keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
+.medalha{font-size:74px;line-height:1.1;animation:acende .6s}.podio{display:flex;justify-content:center;align-items:end;gap:6px;margin-top:8px}.podio div{width:74px;border-radius:12px 12px 0 0;background:var(--sun);font-weight:800;display:grid;place-content:center}.podio div.eu{outline:4px solid var(--coral)}
+@media(prefers-reduced-motion:reduce){#bg b,#bg svg,#home .in,.mode .cena .bal,.fase.atual button,.ilha .aqui,.mk>i,#fb,#fb .cab svg,#oba svg{animation:none!important}#bg b{translate:none}.conf{display:none}}

@@ -106,12 +106,10 @@ body.play{overflow:hidden}body.play #mar{position:fixed;inset:0;height:100%;min-
 <style>
 button,a,.chip{touch-action:manipulation}
 #mar{overflow:clip}#isle{box-sizing:border-box;overflow-x:hidden}
-#inicio{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));z-index:96;min-height:50px;min-width:50px;padding:0 14px;border-radius:16px;background:#fff;color:var(--ink);border:3px solid var(--ink);font-weight:800;font-size:18px;box-shadow:0 4px 0 #0004}
-#nav{padding-left:136px}#bar{padding-left:122px;min-height:50px}#out{display:none}
 @media(max-width:560px){#sc{display:none}#home .ask{margin-top:8px}}
 #act .slots.sm .chip,#act .slots.sm~.tray .chip{font-size:28px;min-width:66px;min-height:66px}
 @media(max-width:560px){#nav .t{display:none}#lang{margin-left:auto;flex:none}}
-body.home{overflow:hidden}#home{position:fixed;inset:0;z-index:40;overflow:auto;padding:10px 14px 32px;background:radial-gradient(130% 80% at 50% 0,#dff5ff 0,#86d6ee 40%,#1d8fb0 100%)}#home[hidden]{display:none}
+#home[hidden]{display:none}
 #home .in{width:min(860px,100%);margin:0 auto;display:flex;flex-direction:column;gap:14px}
 #home .hbar{display:flex;justify-content:flex-end;gap:8px;min-height:50px}#home .hbar button{background:#fff;border-radius:16px;font-weight:800;padding:4px 14px;display:flex;align-items:center;gap:8px;min-height:48px}#home .hbar svg{width:40px;height:36px}
 #home .ask{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center}#home .ask svg{width:96px;height:86px;flex:none}#home .ask .big{font-size:52px;font-style:normal}#home h1{font-size:clamp(28px,5vw,48px);margin:0;color:var(--ink)}
@@ -126,16 +124,18 @@ body.ouvir #say{font-size:22px;padding:14px 24px;background:var(--sun);box-shado
 #choices{display:grid;grid-template-columns:repeat(2,minmax(120px,190px));gap:10px;pointer-events:auto}#choices button{background:#fff;border-radius:18px;min-height:60px;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a9cdd6}
 .typed{margin:2px 0 0;font-weight:800}
 </style>
+<link rel="stylesheet" href="css/game.css">
 <section id="mar" aria-label="Ilhas do Saber">
 <nav id="nav"><a class="t" href="#mar">Ilhas do Saber</a><a href="#anos" data-t="navS">Habilidades</a><a href="#missoes" data-t="navM">Missões</a><a href="#enig">Enigmas</a><a href="#ranking" data-t="navK">Ranking</a><a href="#recompensas" data-t="navR">Recompensas</a><a href="#responsaveis" data-t="navP">Responsáveis</a><button id="lang"></button><button id="who"></button></nav>
 <div id="copy"><h1 data-t="h1">Toque, arraste e aprenda</h1><p data-t="lead">Todas as matérias em 7 ilhas, da Pré-escola ao 6º ano. Ligue, arraste, ordene e decifre. Ao terminar, ganhe 2 minutos de descanso.</p><div class="row"><button class="b" id="go" data-t="go">Jogar agora</button><button class="b w" id="find" data-t="find">Descobrir minha ilha</button></div></div>
 <canvas id="c" tabindex="0" aria-label="3D"></canvas><div id="tags"></div><div id="isle" hidden></div>
-<div id="hud" hidden><div><div id="bar"><button id="out" data-t="out">Sair</button><div id="prl"></div><div id="sc"><b></b></div><span id="scn"></span><span id="lvn"></span><button class="mute">Som</button></div>
-<div id="ask"><div><p id="q" aria-live="polite"></p><small id="qh"></small></div><button id="say" data-t="say">Ouvir</button></div><div id="psg" hidden></div></div><div id="act" hidden></div><div id="low"></div><div id="tip" hidden></div>
+<div id="hud" hidden><div><div id="bar"><button id="out" data-t="out">Sair</button><div id="prl"></div><span id="hearts"></span><span id="placar"></span><div id="stars"></div><div id="sc"><b></b></div><span id="scn"></span><span id="lvn"></span><button class="mute">Som</button></div>
+<div id="ask"><div id="timer" hidden></div><div><p id="q" aria-live="polite"></p><small id="qh"></small></div><button id="say" data-t="say">Ouvir</button></div><div id="psg" hidden></div></div><div id="act" hidden></div><div id="low"></div><div id="tip" hidden></div>
 </div>
 <div id="wait" data-t="wait">Carregando o arquipélago…</div>
 </section>
-<div id="home" hidden></div><button id="inicio">🏠 <span>Início</span></button><div id="ask2" hidden role="alertdialog" aria-modal="true"></div><div id="wipe"></div><div id="toast" role="status" hidden></div><div id="box" hidden role="dialog" aria-modal="true"><div></div></div>
+<header id="top"><button id="inicio">🏠 <span>Início</span></button><button id="who2"></button><span class="sp"></span><span class="st" id="tnv"></span><span class="st" id="tsh"></span><span class="st" id="tsq"></span><button id="tmt"></button><button id="tlg"></button><div id="marcos" aria-hidden="true"></div></header>
+<div id="bg" hidden aria-hidden="true"><b></b><b></b><b></b><svg class="w1" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v40H0z" fill="#7fdbea"/></svg><svg class="w2" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30q75 28 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v40H0z" fill="#35b8d4"/></svg><s></s></div><div id="home" hidden></div><div id="ask2" hidden role="alertdialog" aria-modal="true"></div><div id="wipe"></div><div id="toast" role="status" hidden></div><div id="box" hidden role="dialog" aria-modal="true"><div></div></div>
 
 <style>
 #anos .top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}#busca{border:3px solid var(--ink);border-radius:16px;padding:11px 16px;width:min(360px,100%);background:#fff}
@@ -155,6 +155,7 @@ body.ouvir #say{font-size:22px;padding:14px 24px;background:var(--sun);box-shado
 #zera{background:none;text-decoration:underline;padding:0;margin-top:30px}
 footer{background:var(--ink);color:#d3eef4;padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer .t{font-size:26px;color:#fff;margin-right:auto}footer a{color:inherit;padding:10px 0}
 </style>
+<div class="atalhos" id="pmenu"><a href="#anos">Habilidades</a><a href="#missoes">Missões</a><a href="#ranking">Ranking</a><a href="#recompensas">Prêmios</a><a href="#responsaveis">Responsáveis</a></div>
 <section class="band" id="anos"><div class="in"><div class="top"><div><h2><span id="n128">531</span> <span data-t="cat">habilidades, 7 ilhas</span></h2><p style="margin:10px 0 0" data-t="catp"></p></div><input id="busca" type="search"></div><div id="stab"></div><div id="ctl"></div><div id="ytab"></div><div id="lista"></div></div></section>
 <style>
 #missoes{background:var(--coral);color:var(--ink)}#missoes h3{font-size:26px;margin:34px 0 14px}#missoes p{max-width:60ch}
