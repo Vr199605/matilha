@@ -1,13 +1,18 @@
-# Matilha
+# Ilhas do Saber
 
-Jogo de plataforma 3D para praticar matemática, da pré-escola ao 6º ano, em português e inglês.
+Jogo de plataforma 3D para estudar todas as matérias da pré-escola ao 6º ano, da pré-escola ao 6º ano, em português e inglês.
 
-A criança corre, pula, junta conchas e passa por portões respondendo a desafios de matemática em 3D, com o lobinho Tito.
+A criança corre, pula, junta conchas e passa por portões respondendo a desafios em 3D, com o lobinho Tito.
 
 ## O que tem
 
-- 132 habilidades em 7 ilhas, uma por ano escolar
-- Modo Aventura (fases de plataforma) e modo Treino (só os desafios)
+- 531 habilidades em 7 ilhas, uma por ano escolar: 132 de Matemática, 128 de Português, 79 de História, 42 de Ciências, 38 de Geografia, 28 de Inglês, 27 de Arte, 21 de Educação Física, 15 de Ensino Religioso e 21 de Computação
+- Modo Aventura (fases de plataforma com 5 portões) e modo Treino (10 perguntas)
+- Descanso de 2 minutos ao fim de cada tarefa, com quatro jogos: bolhas, surfe, torre e pares
+- Rede pública ou particular, matérias ligadas ou desligadas, modo leve e folha de atividades para imprimir
+- Chefão em cada ilha, passaporte, baú do dia e combos
+- Níveis, missões diárias, conquistas e roupas
+- Painel dos responsáveis: cursos, notas, evolução, pendências, lições marcadas e certificados em PDF
 - Dificuldade fácil, média, difícil ou automática
 - Ranking semanal e total
 - Relatório em PDF com desempenho, pontos fortes, pontos de melhoria e plano de prática
@@ -28,16 +33,31 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | --- | --- |
 | `index.html` | Estrutura e estilos das telas |
 | `js/engine.js` | Materiais, mar, céu, Tito e ilhas |
-| `js/skills.js` | Currículo e geradores de perguntas |
+| `js/skills.js` | Currículo e perguntas de Matemática |
+| `js/port.js` | Currículo de Português, uma habilidade por linha |
+| `js/hist.js` | Currículo de História, em português e inglês |
+| `js/ciencias-geo.js` | Ciências e Geografia |
+| `js/linguagens.js` | Inglês, Arte, Educação Física, Ensino Religioso e Computação |
+| `js/extras.js` | Chefão, passaporte, baú, rede de ensino e folha para imprimir |
+| `js/subjects.js` | Objetos 3D e perguntas de Português e História |
 | `js/run.js` | Fases de plataforma |
+| `js/relax.js` | Jogos de descanso |
+| `js/progress.js` | Notas, cursos, certificados, missões e conquistas |
+| `js/parents.js` | Painel dos responsáveis e certificado |
 | `js/report.js` | Análise do desempenho e PDF |
 | `js/app.js` | Telas, progresso, prática e ranking |
 | `js/fonts.js` | Fontes usadas no PDF |
 
 ## Progresso e ranking
 
+Uma habilidade é concluída com nota 6 ou mais em uma tarefa. A nota é a média das três últimas tarefas.
+
 Fora do Claude, o progresso fica salvo só no navegador (localStorage) e o ranking compara os jogadores do mesmo aparelho. O ranking geral e a cópia na nuvem usam recursos da página publicada no Claude e precisam de um banco de dados próprio para funcionar em outro site.
 
 ## Créditos
 
 Three.js (MIT), jsPDF (MIT), fontes Bagel Fat One e Figtree (SIL Open Font License).
+
+## Currículo
+
+Os conteúdos foram organizados pelos temas da BNCC (e do complemento de Computação), da pré-escola ao 6º ano. Eles ainda não foram conferidos habilidade por habilidade com o documento oficial nem revisados por professores. Ciências, Geografia, Inglês, Arte, Educação Física, Ensino Religioso e Computação têm perguntas em português.

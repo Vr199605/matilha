@@ -3,7 +3,9 @@ const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let gl=null;
-try{if(window.THREE){gl=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}}catch(e){gl=null}
+/* modo leve: escolhido pelos responsáveis, ou ligado sozinho em aparelhos com pouca memória */
+const LITE=(()=>{try{const v=localStorage.getItem('ilhas-lite');if(v!==null)return v==='1'}catch(e){}return(navigator.deviceMemory||8)<=2})();
+try{if(window.THREE){gl=new THREE.WebGLRenderer({canvas:$('c'),antialias:!LITE,powerPreference:'high-performance'})}}catch(e){gl=null}
 const T=window.THREE;
 let M,add,box,cyl,sph,cone,G,txt,wipeGroup,anim,move,pop,cube,tap,fruit,fish,wolf,dress,land,palm,tree,house,LM,spin=[],mkScene,theme,merge,rbox,an=[],TX={},cloud,glow;
 /* cores de cada ilha: céu, horizonte, mar raso, mar fundo, chão, encosta */
@@ -17,7 +19,7 @@ const TH=[
  {top:0x151a4a,hor:0x7d6fd8,sea:0x3a6fd0,deep:0x16246b,grass:0x55b8a4,side:0x5a5296,leaf:0x3fa08f,night:1}];
 if(gl){
 THREE.ColorManagement.legacyMode=false;
-gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
+gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=!LITE;gl.shadowMap.type=T.PCFSoftShadowMap;
 /* texturas desenhadas em canvas */
 const mkTex=(w,h,f,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t};
 const speck=(k,w,h,n,a)=>{for(let i=0;i<n;i++){k.fillStyle=Math.random()<.5?`rgba(255,255,255,${a})`:`rgba(60,40,30,${a})`;const r=Math.random()*3+1;k.beginPath();k.ellipse(Math.random()*w,Math.random()*h,r,r*.7,0,0,7);k.fill()}};

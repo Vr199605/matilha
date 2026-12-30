@@ -1,4 +1,4 @@
-/* Matilha · fase de corrida: plataformas, conchas, caranguejos, toboágua e portões de desafio */
+/* Ilhas do Saber · fase de corrida: plataformas, conchas, caranguejos, toboágua e portões de desafio */
 const Run={on:false,k:{l:0,r:0},gates:5};
 if(gl){
 const S=Run.scene=mkScene(17),lv=G(S),fx=G(S),hero=Run.hero=wolf(S);let sol,items,foes,pads,gates,slides,movers,H,P,done,parts=[],t0,dec;
@@ -35,7 +35,7 @@ Run.start=(id,L)=>{Run.id=id;Run.L=L;Run.y=SK[id].y;an=[];wipeGroup(lv);wipeGrou
  for(let i=0;i<5;i++){[x,y]=SEG[next()](x,y);if(i===2){ground(x,x+4,y);[x,y]=slide(x+4,y)}else if(i&&Run.L>1)[x,y]=SEG[next()](x,y);ground(x,x+9,y,{clear:1});gate(x+5.5,y,i);x+=9+2.2}
  ground(x,x+17,y,{clear:1});shells(x+2,y+.8,7,0,1.05);const l=G(lv,x+12.5,y,-.9);for(let i=0;i<5;i++)add(l,cyl(1-i*.1,1.1-i*.1,1.05,32),i%2?0xffffff:0xff6452,0,.52+i*1.05);add(l,cyl(.95,.75,.2,32),0x083f4f,0,5.35);add(l,cone(.85,.8,32),0xff6452,0,6.9);merge(l);const lm=new T.MeshStandardMaterial({color:0xfff3c0,emissive:0xffc93c,emissiveIntensity:.05}),lamp=add(l,cyl(.5,.5,1,24),lm,0,5.95);lamp.userData.keep=1;Run.end={x:x+11.5,l,lm,on:0};Run.len=x+11.5;
  dec=G(lv);for(let i=0,bx=-10;bx<x+40;i++,bx+=34){const g=G(dec,bx,-.6,-34-(i%3)*9);g.scale.setScalar(2.3+(i%2)*.7);land(g,3.1,i*1.3,TH[Run.y].grass);const n=spin.length;LM[i%4===0?Run.y:(Run.y+i)%7](g);spin.length=n;merge(g)}for(let i=0,cx=-20;cx<x+60;i++,cx+=17)cloud(dec,cx,11+(i*7%9),-38-(i%4)*8,1.7+i%3*.6);
- P={x:0,y:1,vx:0,vy:0,g:true,j:0,co:0,bf:0,f:1,inv:0,dash:0,z:0,fl:0};H={sx:0,sy:1};done=0;Run.sh=0;Run.gi=0;Run.time=0;Run.on=true;Run.freeze=0;Run.pearls=[];Run.falls=0;hero.g.visible=true;Object.assign(cm,{x:2,y:3.6,z:cam?cam.d:15});t0=0};
+ P={x:0,y:1,vx:0,vy:0,g:true,j:0,co:0,bf:0,f:1,inv:0,dash:0,z:0,fl:0};H={sx:0,sy:1};done=0;Run.wait=0;Run.freeze=0;Run.tok=(Run.tok||0)+1;Run.sh=0;Run.gi=0;Run.time=0;Run.on=true;Run.freeze=0;Run.pearls=[];Run.falls=0;hero.g.visible=true;Object.assign(cm,{x:2,y:3.6,z:cam?cam.d:15});t0=0};
 const cm={x:0,y:3,z:15};let cam={d:15};Run.view=(a)=>{cam.d=Math.min(31,Math.max(14.5,11.5/(.728*a)))};
 Run.jump=()=>{if(P)P.bf=.13};Run.hold=0;
 const puff=(x,y,c,n=8,s=3)=>{if(calm)return;for(let i=0;i<n;i++){const m=new T.Mesh(puff.g||(puff.g=sph(.13,8)),M(c,1,.2));m.position.set(x,y,(Math.random()-.5)*1.2);fx.add(m);parts.push({m,v:[(Math.random()-.5)*s*2,Math.random()*s+1,(Math.random()-.5)*s],t:0})}};
@@ -56,7 +56,7 @@ Run.update=(dt,t,c)=>{const frozen=Run.freeze>0;if(frozen)Run.freeze-=dt;const u
   for(const p of pads)if(Math.abs(P.x-p.x)<1.05){if(p.t==='s'&&P.vy<0&&P.y<p.y+.8&&P.y>p.y-.3||p.t==='s'&&P.g&&P.y===p.y&&Math.abs(P.x-p.x)<.7){P.vy=19.5;P.y=p.y+.8;P.g=false;P.j=1;P.fl=1;Run.hold=1;tone(300,0,.1);tone(700,.07,.2);anim(.5,k=>p.top.rotation.x=-.9-Math.sin(k*PI)*.7)}if(p.t==='d'&&P.g&&P.dash<.3){P.dash=1.5;P.vx=14*(P.f||1);tone(300,0,.25,'sawtooth',.05);tone(600,.1,.25,'sawtooth',.05)}}
   for(const s of slides)if(P.vy<=0&&P.x>s.x-1&&P.x<s.x+4&&P.y>s.y-1.5&&P.y<s.y+3.2){P.sl=s;P.st=0;tone(500,0,.5,'sine',.06)}
   const G0=gates[Run.gi];if(G0&&P.x>G0.x-1.6){P.x=G0.x-1.6;P.vx=0;if(P.g&&!Run.wait){Run.wait=1;tone(660,0,.15);tone(880,.12,.25);Run.onGate()}}
-  if(P.x>Run.end.x-2.2&&Run.gi>=5&&P.g){done=1;P.vx=0;P.f=1;Run.end.on=1;[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.35));glow(Run.end.l,0xffd86b,0,5.95,.6,7);puff(P.x,P.y+2,0xffc93c,26,6);setTimeout(()=>Run.on&&Run.onEnd(),calm?300:2300)}}
+  if(P.x>Run.end.x-2.2&&Run.gi>=5&&P.g){done=1;P.vx=0;P.f=1;Run.end.on=1;[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.35));glow(Run.end.l,0xffd86b,0,5.95,.6,7);puff(P.x,P.y+2,0xffc93c,26,6);{const k=Run.tok;setTimeout(()=>Run.on&&k===Run.tok&&Run.onEnd(),calm?300:2300)}}}
  if(P.sl&&!Run.wait){P.st+=dt*(9+Math.min(1,P.st*3)*9)/P.sl.len;const k=Math.min(1,P.st),p=P.sl.c.getPointAt(k);P.x=p.x;P.y=p.y-.1;P.z=p.z;P.vx=9;P.g=true;P.f=1;if(k>=1){P.sl=null;P.vy=6;P.g=false;P.z=0;P.dash=.6}}else P.z*=.8;
  for(const f of foes){if(f.dead)continue;if(f.t==='c'){f.g.position.x+=f.v*dt;if(f.g.position.x>f.x1||f.g.position.x<f.x0){f.v*=-1;f.g.position.x=Math.max(f.x0,Math.min(f.x1,f.g.position.x))}f.g.rotation.z=Math.sin(t*12)*.05;f.y=f.g.position.y}else{f.g.position.y=f.b+Math.sin(t*1.6+f.ph)*1.5;f.y=f.g.position.y-.5;f.g.scale.y=1+Math.sin(t*5)*.08}
   if(!P.sl&&!done&&Math.abs(P.x-f.g.position.x)<.95&&P.y<f.y+f.h+.1&&P.y+1.7>f.y){if(P.vy<0&&P.y>f.y+f.h*.35){f.dead=1;P.vy=Run.hold?14:10.5;P.j=1;P.fl=1;Run.sh+=3;tone(520,0,.08);tone(780,.06,.14);puff(f.g.position.x,f.y+.5,0xffffff,10,3);const g=f.g;anim(.35,k=>{g.scale.set(1+k*.5,Math.max(.01,1-k),1+k*.5)});setTimeout(()=>g.visible=false,400);Run.hud()}else hurt(Math.sign(f.g.position.x-P.x)||1)}}

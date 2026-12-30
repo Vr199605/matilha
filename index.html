@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matilha matemática 3D</title>
-<meta name="claude:search" content="Jogo de plataforma 3D de matemática para crianças, da pré-escola ao 6º ano, em português e inglês. A criança corre, pula, junta conchas e abre portões resolvendo desafios 3D com um lobinho. Tem 132 habilidades em 7 ilhas, níveis fácil, médio e difícil, ranking, roupas, painel para responsáveis e relatório em PDF. Site educativo, math platformer.">
+<title>Ilhas do Saber</title>
+<meta name="claude:search" content="Jogo de plataforma 3D para estudar todas as matérias da pré-escola ao 6º ano, em português e inglês. A criança corre fases, resolve desafios 3D com um lobinho e ganha jogos de descanso de 2 minutos. Tem 339 habilidades, missões, conquistas, ranking e painel dos pais com notas, cursos, pendências, relatório e certificado em PDF. Jogo educativo, learning game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#062c38;--sea:#0a5a6e;--deep:#083f4f;--sun:#ffc93c;--coral:#ff6452;--aqua:#e8f6f8;--star:polygon(50% 0,62% 35%,98% 36%,69% 58%,80% 94%,50% 73%,20% 94%,31% 58%,2% 36%,38% 35%)}
@@ -20,6 +20,29 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;mi
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<style>
+.sk em{grid-column:1/-1;font-style:normal;font-weight:600;font-size:14px;color:#3d626e}.sk .nm small{display:inline-block;background:var(--sun);border-radius:8px;padding:1px 8px;margin-left:8px;font-size:13px}.sk.dn i b{background:#1b9e77}.sk.td{outline:3px solid var(--sun)}
+.sub button{font-size:17px}#stab{margin-top:24px}#ctl{margin-top:12px!important}
+#psg{margin:8px auto 0;background:#fffbe9;border-radius:20px;padding:14px 20px;max-width:780px;max-height:34vh;overflow:auto;font-size:clamp(17px,2vw,20px);line-height:1.5;pointer-events:auto}
+#opts{display:grid;gap:9px;width:min(760px,94vw);pointer-events:auto;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}#opts button{background:#fff;border-radius:16px;padding:12px 18px;font-weight:700;text-align:left;box-shadow:0 5px 0 #a9cdd6;line-height:1.25}#opts button:active{transform:translateY(4px);box-shadow:none}#opts .on{background:#35bf8f}#opts b{margin-right:10px}
+#who u{text-decoration:none}@media(max-width:560px){#who u{display:none}}
+#toast{position:fixed;z-index:95;top:76px;left:50%;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-weight:800;border-radius:18px;padding:12px 22px;box-shadow:0 6px 0 #d99a00;max-width:calc(100% - 32px);width:max-content;text-align:center;pointer-events:none}
+.rxs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.rxs button{background:var(--aqua);border-radius:20px;padding:12px;font-weight:800;line-height:1.2}.rxs button:hover{background:#cdecf1}.rxs small{display:block;font-weight:600;margin-top:3px}.rxs i{display:block;height:74px;border-radius:14px;margin-bottom:8px}
+.rx0{background:radial-gradient(circle at 28% 55%,#fff 0 4px,#ffffff66 5px 19px,#0000 20px),radial-gradient(circle at 66% 38%,#fff6 0 13px,#0000 14px),radial-gradient(circle at 78% 72%,#ffc93c 0 11px,#0000 12px),linear-gradient(#5cc6ea,#1ba7bd)}.rx1{background:radial-gradient(ellipse at 50% 66%,#ff6452 0 12px,#0000 13px),linear-gradient(170deg,#8fdcf0 45%,#fff 46% 50%,#1597ae 51%)}.rx2{background:linear-gradient(#7a6ff0,#7a6ff0) 50% 14px/44px 13px no-repeat,linear-gradient(#35bf8f,#35bf8f) 50% 29px/56px 13px no-repeat,linear-gradient(#ffc93c,#ffc93c) 50% 44px/66px 13px no-repeat,linear-gradient(#ff6452,#ff6452) 50% 59px/76px 15px no-repeat,#cfeefc}.rx3{background:linear-gradient(#3fa7ff,#3fa7ff) 18% 50%/34px 46px no-repeat,linear-gradient(#ffc93c,#ffc93c) 50% 50%/34px 46px no-repeat,linear-gradient(#3fa7ff,#3fa7ff) 82% 50%/34px 46px no-repeat,#ffe8b0}
+.sub1{font-weight:700;margin-top:8px!important}.relax #lvn{font-size:18px}
+#ptab{margin-top:24px;color:var(--ink)}#pan{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(18px,3vw,34px);margin:16px 0 28px}#pan h3{font-size:25px;margin:26px 0 12px}#pan>h3:first-child,#pan .two h3{margin-top:0}#pan>p:first-child{margin-top:0}#pan .nums{margin:0 0 30px}#pan .nums b{color:var(--coral)}#pan .li{border-color:#d9e8ec}#pan .li small{color:#3d626e}#pan .yr{grid-template-columns:minmax(0,190px) 1fr 52px}#pan .yr.w{grid-template-columns:minmax(0,300px) 1fr 52px}#pan .yr i{background:#d9ebef}#pan .seg{margin-top:8px}
+#pan select,#pan input{border:3px solid var(--ink);border-radius:16px;padding:9px 14px;min-height:48px;background:#fff;font-weight:700;max-width:100%}#pan label{font-weight:700;display:inline-block;margin:0 8px 6px 0}#pan input{width:min(420px,100%);display:block}#pan .b.w{background:#d5f0f5}
+@media(max-width:560px){#pan .yr.w{grid-template-columns:1fr auto}#pan .yr.w i{grid-column:1/-1;grid-row:2}#pan .yr{grid-template-columns:minmax(0,120px) 1fr 46px}}
+.bossb{display:block;width:100%;margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:13px;font-weight:800}
+#escola{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(18px,3vw,30px);margin-bottom:28px}#escola h3{font-size:25px;margin-bottom:12px}#escola .seg,#escola .tg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}#escola .tg button{border:3px solid #d5f0f5;border-radius:14px;padding:6px 12px;font-weight:700;background:#fff}#escola .tg [aria-pressed=true]{background:#d5f0f5}#escola p{margin:0 0 6px}#escola .b{background:#d5f0f5}
+#pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-top:22px}#pass>*{background:#fff;border-radius:20px;padding:12px;text-align:center;font-weight:800;line-height:1.2}#pass small{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}#pass small i{width:12px;height:12px;border-radius:50%;background:#d9ebef}#pass .cr{font-size:30px;display:block}#pass .chest{background:var(--sun)}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}.crs button{background:var(--aqua);border-radius:18px;padding:14px 16px;text-align:left;display:grid;gap:7px}.crs button:hover{background:#cdecf1}.crs .ct{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:18px}.crs em{font-style:normal;font-size:13px;border-radius:9px;padding:3px 9px;background:#fff}.crs .s1{background:var(--sun)}.crs .s2{background:#1b7f60;color:#fff}.crs i{height:10px;border-radius:9px;background:#fff;overflow:hidden}.crs i b{display:block;height:100%;background:#1b9e77}.crs span{font-size:15px}
+.bol{border-collapse:collapse;width:100%;font-size:17px}.bol th,.bol td{padding:9px 12px;border-bottom:1px solid #d9e8ec;text-align:center}.bol tr>:first-child{text-align:left}.bol td{font-weight:800}.bol .g,.hist .g{color:#12694e}.bol .m,.hist .m{color:#8a5a00}.bol .r,.hist .r{color:#b32616}@media(max-width:480px){.bol{font-size:14px}.bol th,.bol td{padding:8px 5px}}
+.hist{margin-top:12px}.hist>div{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #d9e8ec}.hist b{font:400 24px/1 "Bagel Fat One",sans-serif;width:50px;flex:none}.hist span{font-weight:700}.hist small{display:block;font-weight:400;font-size:15px}.hist .rt{margin-left:auto;text-align:right;flex:none}
+.scroll{overflow-x:auto}.ev{width:100%;min-width:520px;display:block}.ev text{font:600 13px Figtree,sans-serif;fill:#3d626e}
+.pn{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #d9e8ec;font-weight:700}.pn small{display:block;font-weight:400;font-size:15px}.mini{background:#d5f0f5;border-radius:12px;padding:6px 14px;font-weight:700;font-size:15px;flex:none}.mini[aria-pressed=true]{background:var(--sun)}
+.cts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}.cts>div{border:4px solid var(--sun);border-radius:20px;padding:16px}.cts b{display:block;font:400 21px/1.15 "Bagel Fat One",sans-serif;margin-bottom:4px}.cts .b{display:block;margin-top:12px}
+</style>
 
 <style>
 #mar{position:relative;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(#3f9ff0,#d9f6ff 45%,#35c8dc 46%,#0b74b4)}
@@ -66,16 +89,16 @@ body.play{overflow:hidden}body.play #mar{position:fixed;inset:0;height:100%;min-
 .stars{display:flex;justify-content:center;gap:8px;margin-top:14px}.stars b{width:62px;height:62px;clip-path:var(--star);background:#d5e3e7}.stars .y{background:linear-gradient(#ffd95c,#f0a000)}.stars b:nth-child(2){width:78px;height:78px;margin-top:-10px}
 #box dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}#box dl div{background:var(--aqua);border-radius:14px;padding:8px 4px}#box dt{font-size:14px}#box dd{margin:0;font-weight:800;font-size:19px}@media(max-width:420px){#box dl{grid-template-columns:1fr 1fr}}
 </style>
-<section id="mar" aria-label="Matilha">
-<nav id="nav"><a class="t" href="#mar">Matilha</a><a href="#anos" data-t="navS">Habilidades</a><a href="#ranking" data-t="navK">Ranking</a><a href="#recompensas" data-t="navR">Recompensas</a><a href="#responsaveis" data-t="navP">Responsáveis</a><button id="lang"></button><button id="who"></button></nav>
-<div id="copy"><h1 data-t="h1">Corra, pule e resolva</h1><p data-t="lead">Cada ano escolar é uma ilha com fases de aventura e desafios de matemática em 3D. O lobinho Tito vai junto.</p><div class="row"><button class="b" id="go" data-t="go">Jogar agora</button><button class="b w" id="find" data-t="find">Descobrir minha ilha</button></div></div>
+<section id="mar" aria-label="Ilhas do Saber">
+<nav id="nav"><a class="t" href="#mar">Ilhas do Saber</a><a href="#anos" data-t="navS">Habilidades</a><a href="#missoes" data-t="navM">Missões</a><a href="#ranking" data-t="navK">Ranking</a><a href="#recompensas" data-t="navR">Recompensas</a><a href="#responsaveis" data-t="navP">Responsáveis</a><button id="lang"></button><button id="who"></button></nav>
+<div id="copy"><h1 data-t="h1">Corra, pule e aprenda</h1><p data-t="lead">Todas as matérias em 7 ilhas, da Pré-escola ao 6º ano. Termine uma tarefa com o lobinho Tito e ganhe 2 minutos de jogo para descansar.</p><div class="row"><button class="b" id="go" data-t="go">Jogar agora</button><button class="b w" id="find" data-t="find">Descobrir minha ilha</button></div></div>
 <canvas id="c" tabindex="0" aria-label="3D"></canvas><div id="tags"></div><div id="isle" hidden></div>
 <div id="hud" hidden><div><div id="bar"><button id="out" data-t="out">Sair</button><div id="prl"></div><div id="sc"><b></b></div><span id="scn"></span><span id="lvn"></span><button class="mute">Som</button></div>
-<div id="ask"><div><p id="q" aria-live="polite"></p><small id="qh"></small></div><button id="say" data-t="say">Ouvir</button></div></div><div id="low"></div><div id="tip" hidden></div>
+<div id="ask"><div><p id="q" aria-live="polite"></p><small id="qh"></small></div><button id="say" data-t="say">Ouvir</button></div><div id="psg" hidden></div></div><div id="low"></div><div id="tip" hidden></div>
 <div id="pads" hidden><button id="pl" aria-label="Esquerda / Left"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z" fill="#062c38"/></svg></button><button id="pr" aria-label="Direita / Right"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z" fill="#062c38"/></svg></button><button id="pj" data-t="jump">Pular</button></div></div>
 <div id="wait" data-t="wait">Carregando o arquipélago…</div>
 </section>
-<div id="wipe"></div><div id="box" hidden role="dialog" aria-modal="true"><div></div></div>
+<div id="wipe"></div><div id="toast" role="status" hidden></div><div id="box" hidden role="dialog" aria-modal="true"><div></div></div>
 
 <style>
 #anos .top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}#busca{border:3px solid var(--ink);border-radius:16px;padding:11px 16px;width:min(360px,100%);background:#fff}
@@ -95,13 +118,21 @@ body.play{overflow:hidden}body.play #mar{position:fixed;inset:0;height:100%;min-
 #zera{background:none;text-decoration:underline;padding:0;margin-top:30px}
 footer{background:var(--ink);color:#d3eef4;padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer .t{font-size:26px;color:#fff;margin-right:auto}footer a{color:inherit;padding:10px 0}
 </style>
-<section class="band" id="anos"><div class="in"><div class="top"><div><h2><span id="n128">132</span> <span data-t="cat">habilidades, 7 ilhas</span></h2><p style="margin:10px 0 0" data-t="catp"></p></div><input id="busca" type="search"></div><div id="ctl"></div><div id="ytab"></div><div id="lista"></div></div></section>
+<section class="band" id="anos"><div class="in"><div class="top"><div><h2><span id="n128">531</span> <span data-t="cat">habilidades, 7 ilhas</span></h2><p style="margin:10px 0 0" data-t="catp"></p></div><input id="busca" type="search"></div><div id="stab"></div><div id="ctl"></div><div id="ytab"></div><div id="lista"></div></div></section>
+<style>
+#missoes{background:var(--coral);color:var(--ink)}#missoes h3{font-size:26px;margin:34px 0 14px}#missoes p{max-width:60ch}
+#lvc{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;background:#fff;border-radius:26px;padding:18px 26px;margin-top:26px}#lvc svg{width:110px;height:99px}#lvc>div:nth-of-type(1){flex:1 1 240px}#lvc strong{font:400 34px/1.1 "Bagel Fat One",sans-serif;display:block}#lvc span{font-weight:700}#lvc i{display:block;height:16px;border-radius:9px;background:#d9ebef;margin:8px 0 4px;overflow:hidden}#lvc i b,.ms i b{display:block;height:100%;background:var(--coral);border-radius:9px}.stk{text-align:center;background:var(--sun);border-radius:20px;padding:12px 22px}
+#msl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}.ms{background:#fff;border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-weight:700}.ms i{grid-column:1/-1;height:12px;border-radius:9px;background:#d9ebef;overflow:hidden}.ms.ok{background:var(--ink);color:#fff}.ms.ok i b{background:var(--sun)}
+#bdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}.bd{background:#ffffff70;border-radius:20px;padding:14px 8px;text-align:center;font-weight:700;font-size:15px;line-height:1.2}.bd.ok{background:#fff}.bd svg{width:64px;height:70px;display:block;margin:0 auto 6px}
+</style>
+<section class="band" id="missoes"><div class="in"><h2 data-t="msh"></h2><p data-t="msp"></p><div id="lvc"></div><div id="tdb" hidden><h3 data-t="tdt"></h3><div class="g" id="tdl"></div></div><div id="pass"></div><h3 data-t="mst"></h3><div id="msl"></div><h3 data-t="bdt"></h3><div id="bdl"></div></div></section>
 <section class="band" id="ranking"><div class="in"><h2 data-t="rkh">Ranking</h2><p data-t="rkp"></p><div id="rkc"></div><div id="pod"></div><ol id="rkl"></ol><p id="rkm"></p><button class="b" id="rkj" hidden></button></div></section>
 <section class="band" id="recompensas"><div class="in"><h2 data-t="rwh"></h2><p data-t="rwp"></p><div id="hats"></div></div></section>
-<section class="band" id="responsaveis"><div class="in"><h2 data-t="paH"></h2><p id="rs"></p><div class="nums" id="nums"></div>
-<div id="rep"><h3 data-t="rpH"></h3><p data-t="rpP" style="margin:0"></p><div class="row"><select id="rmod" aria-label="Ilha / Island"></select><button class="b" id="rgo" data-t="rpB"></button><button class="b w" id="rex" data-t="rpE"></button></div><p id="rmsg" role="status"></p></div>
-<div class="two"><div><h3 data-t="yrs"></h3><div id="yrs"></div></div><div><h3 data-t="str"></h3><div id="str"></div></div><div><h3 data-t="wea"></h3><div id="wea"></div></div></div><button id="zera" data-t="zera"></button></div></section>
-<footer><div class="in"><span class="t">Matilha</span><a href="#mar" data-t="arch"></a><a href="#anos" data-t="navS"></a><a href="#ranking" data-t="navK"></a><a href="#recompensas" data-t="navR"></a><a href="#responsaveis" data-t="navP"></a></div></footer>
+<section class="band" id="responsaveis"><div class="in"><h2 data-t="paH"></h2><p id="rs"></p><div id="ptab" class="seg" role="group"></div><div id="pan"></div>
+<div id="escola"></div>
+<div id="rep"><h3 data-t="rpH"></h3><p data-t="rpP" style="margin:0"></p><div class="row"><select id="rsub" aria-label="Matéria / Subject"></select><select id="rmod" aria-label="Ano / Grade"></select><button class="b" id="rgo" data-t="rpB"></button><button class="b w" id="rex" data-t="rpE"></button></div><p id="rmsg" role="status"></p></div>
+<button id="zera" data-t="zera"></button></div></section>
+<footer><div class="in"><span class="t">Ilhas do Saber</span><a href="#mar" data-t="arch"></a><a href="#anos" data-t="navS"></a><a href="#missoes" data-t="navM"></a><a href="#ranking" data-t="navK"></a><a href="#recompensas" data-t="navR"></a><a href="#responsaveis" data-t="navP"></a></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="js/engine.js"></script><script src="js/skills.js"></script><script src="js/run.js"></script><script src="js/report.js"></script><script src="js/app.js"></script>
+<script src="js/engine.js"></script><script src="js/skills.js"></script><script src="js/port.js"></script><script src="js/hist.js"></script><script src="js/ciencias-geo.js"></script><script src="js/linguagens.js"></script><script src="js/subjects.js"></script><script src="js/run.js"></script><script src="js/relax.js"></script><script src="js/report.js"></script><script src="js/progress.js"></script><script src="js/parents.js"></script><script src="js/extras.js"></script><script src="js/app.js"></script>
 </body></html>
