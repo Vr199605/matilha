@@ -42,6 +42,7 @@ function entradaChefe(svg,nome){if(document.getElementById('chefe-in'))return;co
 const premio=()=>`<span class="premio-cena" aria-hidden="true"><i class="raios"></i><svg viewBox="0 0 120 90"><g class="tampa"><path d="M34 46v-4q2-18 26-18t26 18v4z" fill="#c9702a" stroke="#062c38" stroke-width="2.5"/></g><rect x="34" y="46" width="52" height="30" rx="5" fill="#e08a35" stroke="#062c38" stroke-width="2.5"/><rect x="54" y="42" width="12" height="15" rx="3" fill="#ffd23f" stroke="#062c38" stroke-width="2"/><path d="M104 82V14" stroke="#062c38" stroke-width="3"/><path class="bandeira" d="M105 16h-26l7 9-7 9h26z" fill="#ff6f59" stroke="#062c38" stroke-width="2"/></svg></span>`;
 function celebrar(caixa){const s=caixa.querySelector('.stars');if(!s&&!caixa.classList.contains('festa'))return;if(caixa.querySelector('.premio-cena'))return;
  const h=caixa.querySelector('h2');(h||caixa.firstElementChild).insertAdjacentHTML('afterend',premio());
+ if(!caixa.classList.contains('festa')&&!caixa.querySelector('.heroi'))caixa.querySelector('.premio-cena').insertAdjacentHTML('afterbegin',Hero.body(kid(),'yay'));
  Som.vitoria();setTimeout(confete,80);
  setTimeout(()=>{Som.bau();const b=caixa.querySelector('.premio-cena');if(b){const r=b.getBoundingClientRect();estrelas(r.left+r.width/2,r.top+r.height/2,22)}},500);
  caixa.querySelectorAll('.stars b.y').forEach((b,i)=>{b.style.animationDelay=(.8+i*.35)+'s';setTimeout(()=>{Som.estrela(i);const r=b.getBoundingClientRect();estrelas(r.left+r.width/2,r.top+r.height/2,8)},950+i*350)})}

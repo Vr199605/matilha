@@ -103,3 +103,70 @@ body.leve .premio-cena .raios,body.leve .heroi .corpo{animation-play-state:pause
 #pista .obst svg{width:1.3em;height:1.3em;display:block}#stars .ico{width:1em;height:1em}#stars i:not(.on){filter:grayscale(.8);opacity:.55}
 .poderes .ico{width:28px;height:28px}
 #wait.erro{inset:auto 12px 12px!important;border-radius:14px;padding:12px;background:#fff;pointer-events:none;z-index:45}
+
+/* personagens em imagem: proporção sempre preservada, sombra macia desenhada aqui */
+.pimg{display:block;position:relative;flex:none;line-height:0;isolation:isolate}
+.pimg>img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 96%;user-select:none;-webkit-user-drag:none;animation:p-idle 2.8s ease-in-out infinite}
+.pimg::after{content:"";position:absolute;left:18%;right:18%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#062c3866,#062c3800);z-index:-1}
+.pimg.falha>svg{width:100%;height:100%}.pimg.falha::after{display:none}
+@keyframes p-idle{50%{transform:scale(1.025,.975) rotate(.8deg)}}
+.pimg.aceno>img{animation:p-balanco 1.9s ease-in-out infinite}@keyframes p-balanco{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) scale(1.02,.98)}}
+.pimg.run>img{animation:p-corre .3s ease-in-out infinite alternate}@keyframes p-corre{from{transform:scale(1.04,.96)}to{transform:translateY(-7%) rotate(3deg)}}
+.pimg.jump>img,.pimg.atira>img{animation:p-pula .8s cubic-bezier(.3,.7,.4,1)}@keyframes p-pula{14%{transform:scale(1.14,.84)}45%{transform:translateY(-24%) scale(.93,1.08)}78%{transform:scale(1.12,.86)}}
+.pimg.yay>img{animation:p-festa .9s ease-in-out infinite}@keyframes p-festa{0%,100%{transform:scale(1.08,.92)}45%{transform:translateY(-12%) scale(.95,1.06) rotate(-4deg)}}
+.pimg.trip>img{animation:p-tropeca .9s ease-in-out}@keyframes p-tropeca{25%{transform:rotate(12deg) translateX(8%)}55%{transform:rotate(-8deg)}}
+.pimg.dorme>img{animation-duration:5s;rotate:6deg}
+.pimg>img.troca{animation:p-troca .26s cubic-bezier(.2,1.8,.4,1)}@keyframes p-troca{from{transform:scale(.82,1.12)}}
+/* chefões */
+.vilao.pimg>img{object-position:50% 50%;animation:p-idle 2.2s ease-in-out infinite}
+.vilao.pimg.dano>img{animation:p-dano .7s}@keyframes p-dano{15%,55%{transform:translateX(9%) rotate(8deg);filter:brightness(2.1)}35%,75%{transform:translateX(-7%) rotate(-6deg)}}
+.vilao.pimg.ri>img{animation:p-festa .8s 2}
+.vilao.pimg.vencido>img{animation:p-cai .9s .25s cubic-bezier(.5,-.4,.6,1) forwards}@keyframes p-cai{to{transform:translateY(8%) rotate(78deg) scale(.72)}}
+.ponto.chefe>button:not(.mora){position:relative;overflow:visible}
+.ponto.chefe .vilao{width:86px;height:86px}
+.ponto.chefe.preso .vilao{width:68px;height:68px;filter:grayscale(.85) brightness(.85)}
+.tranca{position:absolute;right:-4px;bottom:-4px;font-style:normal;background:#fff;border-radius:50%;padding:5px;box-shadow:0 3px 0 #0003;line-height:0}
+#pista.boss .chefe{width:64px!important;height:64px!important}
+#chefe-in .v{width:min(340px,78vw,48vh)}#chefe-in .v .vilao{width:100%;height:auto;aspect-ratio:1}
+.trofeu{align-items:flex-end}.trofeu .heroi{width:112px;height:150px}.trofeu .vilao{width:104px;height:104px}
+.trofeu>.tr .ico{width:56px;height:56px}.trofeu:has([data-n="capitao-comemorando"])>.tr{display:none}
+/* rosto no topo e nas listas */
+.rosto{display:inline-block;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#bdeaf5;flex:none;vertical-align:middle;line-height:0}
+.rosto img{width:100%;height:100%}
+#who .rosto,#lvc .rosto,#oba .rosto{width:72px;height:72px}
+/* escolha do explorador */
+.quem{display:flex;gap:10px;justify-content:center;width:100%}
+.quem button{flex:1;max-width:190px;border:4px solid #fff;border-radius:22px;background:#ffffffd9;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#062c38;font:800 16px Figtree,sans-serif;box-shadow:0 5px 0 #062c3830}
+.quem button[aria-pressed="true"]{border-color:var(--coral);background:#fff}
+.quem .pimg{width:100%;height:min(210px,30vh)}
+.quem button:nth-child(odd) img{animation:p-balanco 2.2s ease-in-out infinite}.quem button:nth-child(even) img{animation:p-balanco 2.2s .5s ease-in-out infinite}
+details.pet{width:100%;text-align:center}details.pet summary{font-weight:800;padding:8px;cursor:pointer;min-height:44px}
+#tut .quem~details .escolhas{margin-top:6px}
+/* atividade: o explorador fica ao lado do enunciado, nunca por cima */
+.quest{display:flex;align-items:flex-end;gap:8px;justify-content:center;width:100%}
+.quest h2{flex:1;min-width:0;align-self:center}.quest .parc{flex:none}
+#licao .quest .heroi{width:52px;height:72px}
+/* tamanhos por tela */
+.ponto .mora .heroi{width:76px;height:104px}
+.ponto .mora .bicho{position:absolute;bottom:-4px;right:-4px;width:36px;height:34px;background:#fff;border-radius:50%;padding:2px;box-shadow:0 2px 0 #0003;line-height:0}
+.ponto .mora .bicho svg{width:100%;height:100%}
+.ponto .mora>span:not(.pimg){color:#062c38;background:#fff}
+.premio-cena{display:flex;justify-content:center;align-items:flex-end;width:100%}
+.premio-cena>svg{width:130px;flex:none}.premio-cena>.heroi{width:80px;height:108px;position:relative}
+.previa-a .heroi{width:120px;height:165px}
+.fala-d .heroi{width:96px;height:132px}
+.corre{display:block;line-height:0;animation:p-corre .32s ease-in-out infinite alternate}.corre img{width:150px;height:auto}
+.chefoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+.chefoes figure{margin:0;border-radius:18px;background:#d3e6ea;padding:8px 4px;display:grid;justify-items:center;gap:4px}
+.chefoes figure.tem{background:#fff;box-shadow:0 4px 0 #ffc93c}
+.chefoes .vilao{width:80px;height:80px}.chefoes figure:not(.tem) .vilao{filter:brightness(0) opacity(.28)}
+.chefoes figcaption{font:800 12px/1.2 Figtree,sans-serif}
+@media(max-height:700px){.ponto .mora .heroi{width:66px;height:90px}#licao .quest .heroi{width:44px;height:60px}}
+@media(prefers-reduced-motion:reduce){.pimg>img,.corre{animation:none!important}.pimg.vencido>img{transform:rotate(78deg) scale(.72)}}
+body.leve .quem img{animation-duration:3s}
+.pimg,.ponto .mora .pimg,#pista .pimg{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important;margin:0}
+.ponto.chefe>button:not(.mora) .tranca svg{width:22px;height:22px}
+.ponto.chefe.preso>button:not(.mora){background:#e3ecef!important}
+.trofeu{margin-bottom:10px}
+.trofeu{margin-top:26px}
+.premio-cena{margin-top:20px}

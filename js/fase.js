@@ -16,7 +16,7 @@ function hud(s){const p=$$('pista');if(!p)return;if(!s||s.rx){p.hidden=true;show
 let tf=0;const say=(t,ms=1800)=>{const f=$$('fala');if(!f)return;f.textContent=t;f.classList.add('on');clearTimeout(tf);tf=setTimeout(()=>f.classList.remove('on'),ms)};
 /* reação do personagem e do chefão a cada resposta */
 function answer(s,ok,fast){const p=$$('pista');if(!p)return;const h=p.querySelector('.heroi'),o=p.querySelector('.obst'),v=p.querySelector('.vilao');
- if(ok){Hero.act(h,v?'atira':'jump');Hero.sfx.jump();if(v){Hero.act(v,'dano');Hero.sfx.hit()}else{Hero.act(o,'some')}
+ if(ok){Hero.act(h,!v&&s.st>=3?'yay':v?'atira':'jump',1000);Hero.sfx.jump();if(v){Hero.act(v,'dano');Hero.sfx.hit()}else{Hero.act(o,'some')}
   say(s.st>=2?(s.m==='quiz'?'x'+s.st+'! ':'')+_(`${s.st} seguidas!`,`${s.st} in a row!`):pick(_(['Consegui!','Isso!','Passei!'],['Got it!','Yes!','Made it!'])));
   if(fast&&!v){const f=p.querySelector('.fileira');f.innerHTML='🐚🐚🐚';f.style.left=Math.min(70,(s.i||0)*14)+'%';Hero.act(f,'pega',900);setTimeout(()=>f.innerHTML='',900)}
   const r=h.getBoundingClientRect();Hero.fly(r.left+20,r.top,fast?5:2)}

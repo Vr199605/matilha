@@ -101,3 +101,7 @@ Os conteúdos foram organizados pelos temas da BNCC (e do complemento de Computa
 - `js/icones.js`, `js/vivo.js`, `css/arte.css`: ícones no mesmo traço, expressões e olhar do personagem.
 
 Ainda usam emoji: figuras dentro das atividades, figurinhas do álbum e alguns cartões.
+
+## Personagens oficiais
+
+Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1024; rostos em 128). `js/pers.js` escolhe o tamanho, carrega só quando o personagem aparece, troca de pose e volta ao desenho antigo se um arquivo falhar. A capitã tem uma única pose; os movimentos dela são por animação. Chapéus e acessórios aparecem no bichinho que acompanha o explorador.
