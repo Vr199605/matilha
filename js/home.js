@@ -45,9 +45,9 @@ const hits=()=>okAll(kid()),left=()=>5-hits()%5;
 const premio=()=>`<div class="premio">${_(`Faltam ${pl(left(),'acerto','acertos')} para o próximo prêmio: +5 conchas 🐚`,`${pl(left(),'more right answer','more right answers')} to your next prize: +5 shells 🐚`)}<span>${[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('')}</span></div>`;
 /* barra fixa do jogo */
 function topbar(){const k=kid();$('who2').innerHTML=`${face2(k,k.hat)}<span class="nm">${esc(kname())}</span>`;$('who2').setAttribute('aria-label',_('Jogadores','Players'));
- $('tnv').innerHTML=`⭐ ${_('Nv','Lv')} ${lvl(k.p)}`;$('tsh').innerHTML=`🐚 ${k.sh}`;$('tsq').innerHTML=`🔥 ${streak(norm(k))}`;$('tsq').title=_('dias seguidos','days in a row');
- $('tho').innerHTML=`❤️ 5`;$('tho').title=_('corações da lição','lesson hearts');$('tmeta').innerHTML=Trilha.anel(k);$('tmeta').setAttribute('aria-label',_(`Meta do dia: ${k.dg.n} de ${Meta.META} acertos`,`Daily goal: ${k.dg.n} of ${Meta.META} right answers`));
- $('tmt').textContent=P.mute?'🔇':'🔊';$('tmt').setAttribute('aria-label',P.mute?_('Ligar o som','Turn sound on'):_('Desligar o som','Turn sound off'));$('tlg').textContent=LG==='pt'?'PT':'EN';$('tlg').hidden=route()!=='';$('ajuda').hidden=route()!==''&&route()!=='ilhas';$('tho').hidden=$('tmeta').hidden=route()!=='';$('tnv').hidden=route()==='';
+ $('tnv').innerHTML=`${Ico('estrela')} ${_('Nv','Lv')} ${lvl(k.p)}`;$('tsh').innerHTML=`${Ico('concha')} ${k.sh}`;$('tsq').innerHTML=`${Ico('fogo')} ${streak(norm(k))}`;$('tsq').title=_('dias seguidos','days in a row');
+ $('tho').innerHTML=`${Ico('coracao')} 5`;$('tho').title=_('corações da lição','lesson hearts');$('tmeta').innerHTML=Trilha.anel(k);$('tmeta').setAttribute('aria-label',_(`Meta do dia: ${k.dg.n} de ${Meta.META} acertos`,`Daily goal: ${k.dg.n} of ${Meta.META} right answers`));
+ $('tmt').innerHTML=Ico(P.mute?'mudo':'som');$('tmt').setAttribute('aria-label',P.mute?_('Ligar o som','Turn sound on'):_('Desligar o som','Turn sound off'));$('tlg').textContent=LG==='pt'?'PT':'EN';$('tlg').hidden=route()!=='';$('ajuda').hidden=route()!==''&&route()!=='ilhas';$('tho').hidden=$('tmeta').hidden=route()!=='';$('tnv').hidden=route()==='';
  $('marcos').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('');$('inicio').querySelector('span').textContent=_('Início','Home')}
 const resumeCard=()=>{const r=kid().resume;if(!r)return '';const n=r.diag?8:r.boss?8:10,at=Math.min(n,(r.boss?r.okc:r.i)+1),nm=r.diag?_('Descobrir minha ilha','Find my island'):r.boss?_('Desafio final','Final challenge'):sn(r.id);return `<div class="res"><button class="go" data-resume>▶ ${_('Continuar','Continue')}: <b>${esc(nm)}</b> <small>${at} ${_('de','of')} ${n}</small></button><button class="x" data-forget aria-label="${_('Esquecer','Dismiss')}">✕</button></div>`};
 /* estrelas de uma habilidade e de uma ilha */
@@ -103,7 +103,7 @@ function render(anim){cur=location.hash;const el=$('home'),r=route(),il=/^ilha\/
   const rnd=t=>`<button class="b surprise" data-rand>${t}</button>`;
   h=head+trocar(r,y,u,S)+(!ids.length?none:r==='jogar'?trail(ids,y):r==='desafio'?`${trail(ids,y,'tesouro')}<button class="b w surprise" data-enig="charada">🗝️ ${_('Resolver um enigma','Solve a riddle')}</button>`:`${rnd(r==='quiz'?'⏱️ '+_('Começar rodada!','Start a round!'):'🎲 '+_('Surpresa!','Surprise me!'))}<div class="list">${ids.map(i=>card(i,nextOf(ids))).join('')}</div>`)}
  el.innerHTML=`<div class="in${anim===false||!nova?' parado':''}">${h}</div>`;if(nova){el.scrollTop=0;scrollTo(0,0)}
- if(r===''){Trilha.rola(el,!nova);$('tmeta').innerHTML=Trilha.anel(kid());$('tsh').innerHTML=`🐚 ${kid().sh}`}
+ if(r===''){Trilha.rola(el,!nova);$('tmeta').innerHTML=Trilha.anel(kid());$('tsh').innerHTML=`${Ico('concha')} ${kid().sh}`}
  if(nova&&r==='ilhas'){const a=el.querySelector(`[data-ilha="${M0.y}"]`);if(a&&M0.y>1)a.scrollIntoView({block:'center'})}}
 const go=r=>{const h='#/'+r;if(location.hash!==h)history.pushState(null,'',h);cur=h;render()};
 const section=s=>{go('painel/'+(s==='enig'?'missoes':s));if(s==='enig'){const e=$('enig');e&&e.scrollIntoView({block:'center'})}};

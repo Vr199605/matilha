@@ -92,3 +92,12 @@ Os conteúdos foram organizados pelos temas da BNCC (e do complemento de Computa
 - `js/mec.js`: lições curtas (parear, classificar, traçar, falar, ouvir e montar, sequência, memória, história, ciência, mapa e ordem).
 - `css/trilha.css`: aparência da trilha e das lições.
 - O microfone só liga depois que um adulto autoriza. O reconhecimento de voz do navegador pode enviar o áudio para o fabricante do navegador. Há sempre a opção sem microfone.
+
+## Arte, animação e som (tudo desenhado por código)
+
+- `js/mundo.js`: cenário em camadas com paralaxe, uma paleta por ilha; liga o modo leve em aparelho fraco ou lento.
+- `js/juice.js`: partículas em um único canvas, transição de ondas, entrada do chefão e celebrações.
+- `js/som.js`: trilhas e efeitos sintetizados (WebAudio), volume limitado, respeita o botão de mudo.
+- `js/icones.js`, `js/vivo.js`, `css/arte.css`: ícones no mesmo traço, expressões e olhar do personagem.
+
+Ainda usam emoji: figuras dentro das atividades, figurinhas do álbum e alguns cartões.
