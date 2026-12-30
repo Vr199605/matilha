@@ -46,7 +46,8 @@ const premio=()=>`<div class="premio">${_(`Faltam ${pl(left(),'acerto','acertos'
 /* barra fixa do jogo */
 function topbar(){const k=kid();$('who2').innerHTML=`${face2(k,k.hat)}<span class="nm">${esc(kname())}</span>`;$('who2').setAttribute('aria-label',_('Jogadores','Players'));
  $('tnv').innerHTML=`⭐ ${_('Nv','Lv')} ${lvl(k.p)}`;$('tsh').innerHTML=`🐚 ${k.sh}`;$('tsq').innerHTML=`🔥 ${streak(norm(k))}`;$('tsq').title=_('dias seguidos','days in a row');
- $('tmt').textContent=P.mute?'🔇':'🔊';$('tmt').setAttribute('aria-label',P.mute?_('Ligar o som','Turn sound on'):_('Desligar o som','Turn sound off'));$('tlg').textContent=LG==='pt'?'PT':'EN';$('tlg').hidden=route()!=='';$('ajuda').hidden=route()!==''&&route()!=='ilhas';
+ $('tho').innerHTML=`❤️ 5`;$('tho').title=_('corações da lição','lesson hearts');$('tmeta').innerHTML=Trilha.anel(k);$('tmeta').setAttribute('aria-label',_(`Meta do dia: ${k.dg.n} de ${Meta.META} acertos`,`Daily goal: ${k.dg.n} of ${Meta.META} right answers`));
+ $('tmt').textContent=P.mute?'🔇':'🔊';$('tmt').setAttribute('aria-label',P.mute?_('Ligar o som','Turn sound on'):_('Desligar o som','Turn sound off'));$('tlg').textContent=LG==='pt'?'PT':'EN';$('tlg').hidden=route()!=='';$('ajuda').hidden=route()!==''&&route()!=='ilhas';$('tho').hidden=$('tmeta').hidden=route()!=='';$('tnv').hidden=route()==='';
  $('marcos').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('');$('inicio').querySelector('span').textContent=_('Início','Home')}
 const resumeCard=()=>{const r=kid().resume;if(!r)return '';const n=r.diag?8:r.boss?8:10,at=Math.min(n,(r.boss?r.okc:r.i)+1),nm=r.diag?_('Descobrir minha ilha','Find my island'):r.boss?_('Desafio final','Final challenge'):sn(r.id);return `<div class="res"><button class="go" data-resume>▶ ${_('Continuar','Continue')}: <b>${esc(nm)}</b> <small>${at} ${_('de','of')} ${n}</small></button><button class="x" data-forget aria-label="${_('Esquecer','Dismiss')}">✕</button></div>`};
 /* estrelas de uma habilidade e de uma ilha */
@@ -92,17 +93,17 @@ const chips=(r,y,u,S)=>`<div class="chips" role="group" aria-label="${_('Ano','G
 const pickSub=(m,y)=>{const S=subs(m,y),u=mem().u;return[S,S.includes(u)?u:S.includes(P.sub)?P.sub:S[0]??-1]};
 const trocar=(r,y,u,S)=>`<div class="chips"><button data-trocar aria-expanded="${open}">${yn(y)}${u>=0?' · '+ICO[u]+' '+subn(u):''} · <b>${_('Trocar','Change')} ▾</b></button></div>${open?chips(r,y,u,S):''}`;
 function render(anim){cur=location.hash;const el=$('home'),r=route(),il=/^ilha\/[0-6]$/.test(r),on=r===''||(r in MODES)||il,nova=shown!==r;shown=r;
- document.body.classList.toggle('home',on);document.body.classList.toggle('painel',r.startsWith('painel'));document.body.classList.toggle('atHome',r==='');el.hidden=!on;$('bg').hidden=!on;document.body.dataset.th=il?'ilhas':r;document.body.dataset.ilha=il?r.slice(5):'';document.body.dataset.sec=r.startsWith('painel/')?r.slice(7):'';topbar();if(il||r==='ilhas')Hero.music(il?+r.slice(5):mem().y);else if(r!=='atividade')Hero.music(-1);
+ document.body.classList.toggle('home',on);document.body.classList.toggle('painel',r.startsWith('painel'));document.body.classList.toggle('atHome',r==='');el.hidden=!on;$('bg').hidden=!on;document.body.dataset.th=il?'ilhas':r;document.body.dataset.ilha=il?r.slice(5):r===''?mem().y:'';document.body.dataset.sec=r.startsWith('painel/')?r.slice(7):'';topbar();if(il||r==='ilhas')Hero.music(il?+r.slice(5):mem().y);else if(r!=='atividade')Hero.music(-1);
  if(!on){if(nova&&r.startsWith('painel'))scrollTo(0,0);if(nova&&!r.startsWith('painel'))open=false;return}
  if(nova){open=false}let h='';const M0=mem();
- if(r===''){h=`<div class="ask">${mk()}<h1>${_('Como você quer aprender hoje?','How do you want to learn today?')}</h1></div>${resumeCard()}<div class="modes">${['jogar','quiz','desafio','ilhas'].map(door).join('')}</div><button id="mais" data-more aria-expanded="${more}">${_('Mais jeitos de brincar','More ways to play')} ${more?'▴':'▾'}</button>${more?`<div class="modes more">${['ouvir','treinar'].map(door).join('')}</div>`:''}${premio()}<div class="foot"><button data-diag>🧭 ${_('Descobrir minha ilha','Find my island')}</button><button data-sec="responsaveis">${_('Responsáveis','Parents')}</button></div>`}
+ if(r===''||il){if(il){mem().y=+r.slice(5);history.replaceState(null,'','#/');cur='#/';shown=null;save();return render(anim)}h=Trilha.render(mem().y)}
  else if(r==='ilhas')h=`<div class="ask">${mk('⛵')}<h1>${_('Explore as ilhas','Explore the islands')}</h1></div>${mapa()}`;
- else if(il){const y=+r.slice(5),S=subs('treinar',y),u=S.includes(M0.u)?M0.u:S.includes(P.sub)?P.sub:S[0];h=`<div class="ask">${mk()}<h1>${yi(y)}</h1></div><div class="chips">${S.map(i=>`<button data-hu="${i}" aria-pressed="${u===i}">${ICO[i]} ${subn(i)}</button>`).join('')}</div>${trail(list('treinar',y,u),y)}<div class="atalhos"><button data-go="ilhas">🗺️ ${_('Voltar ao mapa','Back to the map')}</button></div>`}
  else{const m=MODES[r],y=M0.y,[S,u]=pickSub(r,y),ids=u<0?[]:list(r,y,u);yr=y;const none=`<p class="none">${_('Ainda não há atividade deste tipo neste ano. Toque em Trocar.','No activity of this kind for this grade yet. Tap Change.')}</p>`;
   const head=r==='ouvir'?`<div class="ask">${mk('',1)}<h1>${_(...m.n)}</h1></div><button class="gigante" data-falar aria-label="${_('Ouvir as instruções','Hear the instructions')}">🔊</button>`:`<div class="ask">${mk(m.i)}<h1>${_(...m.n)}</h1></div>`;
   const rnd=t=>`<button class="b surprise" data-rand>${t}</button>`;
   h=head+trocar(r,y,u,S)+(!ids.length?none:r==='jogar'?trail(ids,y):r==='desafio'?`${trail(ids,y,'tesouro')}<button class="b w surprise" data-enig="charada">🗝️ ${_('Resolver um enigma','Solve a riddle')}</button>`:`${rnd(r==='quiz'?'⏱️ '+_('Começar rodada!','Start a round!'):'🎲 '+_('Surpresa!','Surprise me!'))}<div class="list">${ids.map(i=>card(i,nextOf(ids))).join('')}</div>`)}
  el.innerHTML=`<div class="in${anim===false||!nova?' parado':''}">${h}</div>`;if(nova){el.scrollTop=0;scrollTo(0,0)}
+ if(r===''){Trilha.rola(el,!nova);$('tmeta').innerHTML=Trilha.anel(kid());$('tsh').innerHTML=`🐚 ${kid().sh}`}
  if(nova&&r==='ilhas'){const a=el.querySelector(`[data-ilha="${M0.y}"]`);if(a&&M0.y>1)a.scrollIntoView({block:'center'})}}
 const go=r=>{const h='#/'+r;if(location.hash!==h)history.pushState(null,'',h);cur=h;render()};
 const section=s=>{go('painel/'+(s==='enig'?'missoes':s));if(s==='enig'){const e=$('enig');e&&e.scrollIntoView({block:'center'})}};
@@ -123,7 +124,7 @@ function click(e){const b=e.target.closest('button');if(!b)return;const d=b.data
  if(d.go!==undefined)go(d.go);
  else if(d.more!==undefined){more=!more;render(false);if(more)$('mais').scrollIntoView({block:'center'})}
  else if(d.trocar!==undefined){open=!open;render(false)}
- else if(d.ilha!==undefined){const y=+d.ilha,enter=()=>{mem().y=y;save();go('ilha/'+y)};if(y>mem().y&&!tried(y))ask(_('Essa ilha está trancada','This island is locked'),_(`Ela abre quando você chegar ao ${yn(y)}. Quer ir para lá agora?`,`It opens when you reach ${yn(y)}. Do you want to go there now?`),_('Ir mesmo assim','Go anyway'),_('Voltar','Back'),enter);else go('ilha/'+y)}
+ else if(d.ilha!==undefined){const y=+d.ilha,enter=()=>{mem().y=y;mem().u=-1;save();go('')};if(y>mem().y&&!tried(y))ask(_('Essa ilha está trancada','This island is locked'),_(`Ela abre quando você chegar ao ${yn(y)}. Quer ir para lá agora?`,`It opens when you reach ${yn(y)}. Do you want to go there now?`),_('Ir mesmo assim','Go anyway'),_('Voltar','Back'),enter);else enter()}
  else if(d.sec)section(d.sec)
  else if(d.hy!==undefined){mem().y=+d.hy;save();render(false)}else if(d.hu!==undefined){mem().u=+d.hu;P.sub=+d.hu;save();render(false)}
  else if(d.play){const r=route(),go2=()=>api.play(d.play,r.startsWith('ilha/')?'':r),f=b.closest('.fase');f?walk(+f.dataset.pos,go2):go2()}

@@ -124,7 +124,7 @@ body.ouvir #say{font-size:22px;padding:14px 24px;background:var(--sun);box-shado
 #choices{display:grid;grid-template-columns:repeat(2,minmax(120px,190px));gap:10px;pointer-events:auto}#choices button{background:#fff;border-radius:18px;min-height:60px;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a9cdd6}
 .typed{margin:2px 0 0;font-weight:800}
 </style>
-<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/game.css"><link rel="stylesheet" href="css/trilha.css">
 <section id="mar" aria-label="Ilhas do Saber">
 <nav id="nav"><a class="t" href="#mar">Ilhas do Saber</a><a href="#anos" data-t="navS">Habilidades</a><a href="#missoes" data-t="navM">Missões</a><a href="#enig">Enigmas</a><a href="#ranking" data-t="navK">Ranking</a><a href="#recompensas" data-t="navR">Recompensas</a><a href="#responsaveis" data-t="navP">Responsáveis</a><button id="lang"></button><button id="who"></button></nav>
 <div id="copy"><h1 data-t="h1">Toque, arraste e aprenda</h1><p data-t="lead">Todas as matérias em 7 ilhas, da Pré-escola ao 6º ano. Ligue, arraste, ordene e decifre. Ao terminar, ganhe 2 minutos de descanso.</p><div class="row"><button class="b" id="go" data-t="go">Jogar agora</button><button class="b w" id="find" data-t="find">Descobrir minha ilha</button></div></div>
@@ -134,7 +134,8 @@ body.ouvir #say{font-size:22px;padding:14px 24px;background:var(--sun);box-shado
 </div>
 <div id="wait" data-t="wait">Carregando o arquipélago…</div>
 </section>
-<header id="top"><button id="inicio">🏠 <span>Início</span></button><button id="who2"></button><span class="sp"></span><span class="st" id="tnv"></span><span class="st" id="tsh"></span><span class="st" id="tsq"></span><button id="ajuda">?</button><button id="tmt"></button><button id="tlg"></button><div id="marcos" aria-hidden="true"></div></header>
+<header id="top"><button id="inicio">🏠 <span>Início</span></button><button id="who2"></button><span class="sp"></span><span class="st" id="tnv"></span><span class="st" id="tsh"></span><span class="st" id="tsq"></span><span class="st" id="tho" hidden></span><button id="tmeta" hidden></button><button id="ajuda">?</button><button id="tmt"></button><button id="tlg"></button><div id="marcos" aria-hidden="true"></div></header>
+<div id="licao" role="dialog" aria-modal="true" hidden></div><div id="album" role="dialog" aria-modal="true" hidden></div>
 <div id="bg" hidden aria-hidden="true"><b></b><b></b><b></b><svg class="w1" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v40H0z" fill="#7fdbea"/></svg><svg class="w2" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30q75 28 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v40H0z" fill="#35b8d4"/></svg><s></s></div><div id="home" hidden></div><div id="desc" hidden role="dialog" aria-modal="true"></div><div id="tut" hidden role="dialog" aria-modal="true"></div><div id="ask2" hidden role="alertdialog" aria-modal="true"></div><div id="wipe"></div><div id="toast" role="status" hidden></div><div id="box" hidden role="dialog" aria-modal="true"><div></div></div>
 
 <style>
@@ -174,6 +175,7 @@ footer{background:var(--ink);color:#d3eef4;padding:30px max(5vw,16px)}footer .in
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="js/engine.js"></script><script src="js/skills.js"></script><script src="js/port.js"></script><script src="js/hist.js"></script><script src="js/ciencias-geo.js"></script><script src="js/linguagens.js"></script><script src="js/subjects.js"></script><script src="js/play.js"></script><script src="js/relax.js"></script><script src="js/report.js"></script><script src="js/progress.js"></script><script src="js/parents.js"></script><script src="js/extras.js"></script><script src="js/enigmas.js"></script>
 <script src="js/hero.js"></script><script src="js/fase.js"></script><script src="js/descobrir.js"></script><script src="js/tutor.js"></script>
+<script src="js/mec.js"></script><script src="js/trilha.js"></script>
 <script src="js/home.js"></script>
 <script src="js/app.js"></script>
 </body></html>

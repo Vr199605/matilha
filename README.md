@@ -84,3 +84,11 @@ Three.js (MIT), jsPDF (MIT), fontes Bagel Fat One e Figtree (SIL Open Font Licen
 ## Currículo
 
 Os conteúdos foram organizados pelos temas da BNCC (e do complemento de Computação), da pré-escola ao 6º ano. Eles ainda não foram conferidos habilidade por habilidade com o documento oficial nem revisados por professores. Ciências, Geografia, Inglês, Arte, Educação Física, Ensino Religioso e Computação têm perguntas em português.
+
+## Trilha, lições curtas e mecânicas novas
+
+- A tela inicial é a trilha da ilha, com o botão **Continuar**. Os modos antigos aparecem como paradas na trilha.
+- `js/trilha.js`: trilha, meta do dia, coroas, revisão espaçada, desafio do dia, evento da semana, álbum e acessórios.
+- `js/mec.js`: lições curtas (parear, classificar, traçar, falar, ouvir e montar, sequência, memória, história, ciência, mapa e ordem).
+- `css/trilha.css`: aparência da trilha e das lições.
+- O microfone só liga depois que um adulto autoriza. O reconhecimento de voz do navegador pode enviar o áudio para o fabricante do navegador. Há sempre a opção sem microfone.
