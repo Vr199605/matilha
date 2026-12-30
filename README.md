@@ -111,3 +111,7 @@ Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1
 - `public/fundos/fundo-<cena>-{800,1280,1920}.webp`: arquipélago (mapa, álbum, carregamento) e as 7 ilhas (trilha, atividade, chefão), além de Missões, Conquistas/álbum, Responsáveis, Prêmios, Ranking e Habilidades. A versão 800 é um recorte vertical para celular em pé.
 - `public/fundos/ilha-<ilha>.webp`: miniaturas do mapa.
 - `js/fundo.js` escolhe o tamanho, carrega só a ilha atual e a próxima e faz a transição suave. Se a imagem falhar, fica o cenário desenhado.
+
+## Os dez exploradores
+
+`Pers.LISTA` em `js/pers.js` reúne capitão, capitã, explorador 3 a 6 e exploradora 3 a 6 (`k.pg` no perfil). A escolha aparece na primeira entrada, em Jogadores e no álbum, com apelido escolhido por figuras. Só capitão e capitã têm poses desenhadas. Os outros oito reagem com movimento elástico sobre a imagem, e a exploradora em cadeira de rodas rola e balança, sem pular nem tombar. Quem entra no ranking geral publica também qual explorador usa.

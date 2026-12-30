@@ -3,7 +3,18 @@ const Pers=(()=>{
 const DIR='public/personagens/',calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const CHEFE=['chefao-praia-caranguejo','chefao-farol-polvo','chefao-relogio-coruja','chefao-moinho-corvo','chefao-confeitaria-gata','chefao-vulcao-dragao','chefao-observatorio-raposa'];
 /* largura real de cada recorte, para não pedir ampliação que não existe */
+const LISTA=['capitao','capita','explorador-3','exploradora-3','explorador-4','exploradora-4','explorador-5','exploradora-5','explorador-6','exploradora-6'];
+const ROTULO={capitao:['Capitão','Captain boy'],capita:['Capitã','Captain girl']};
+LISTA.slice(2).forEach(g=>{const n=g.split('-')[1],f=g.startsWith('exploradora');ROTULO[g]=[(f?'Exploradora ':'Explorador ')+n,'Explorer '+(f?'girl ':'boy ')+n]});
 const ALT={
+ 'explorador-3':['Explorador de cabelo crespo e chapéu, acenando com uma concha','Explorer boy with curly hair and a hat, waving with a shell'],
+ 'exploradora-3':['Exploradora de cabelo cacheado com laço, acenando com uma concha','Explorer girl with curly hair and a bow, waving with a shell'],
+ 'explorador-4':['Explorador de óculos redondos, acenando com uma concha','Explorer boy with round glasses, waving with a shell'],
+ 'exploradora-4':['Exploradora ruiva de tranças, acenando com uma concha','Explorer girl with red braids, waving with a shell'],
+ 'explorador-5':['Explorador loiro de topete, acenando com uma concha','Explorer boy with a blond quiff, waving with a shell'],
+ 'exploradora-5':['Exploradora de óculos e rabo de cavalo, acenando com uma concha','Explorer girl with glasses and a ponytail, waving with a shell'],
+ 'explorador-6':['Explorador de cabelo preto e faixa colorida, acenando com uma concha','Explorer boy with black hair and a colourful headband, waving with a shell'],
+ 'exploradora-6':['Exploradora de tranças em cadeira de rodas, acenando com uma concha','Explorer girl with braids in a wheelchair, waving with a shell'],
  capitao:['Capitão, menino explorador de chapéu, acenando com uma concha','Captain, an explorer boy in a hat, waving and holding a shell'],
  capita:['Capitã, menina exploradora de chapéu, acenando com uma concha','Captain, an explorer girl in a hat, waving and holding a shell'],
  'capitao-correndo':['Capitão correndo','Captain running'],
@@ -21,9 +32,11 @@ const ALT={
  'chefao-confeitaria-gata':['Chefão: gata confeiteira com uma colher','Boss: pastry chef cat with a spoon'],
  'chefao-vulcao-dragao':['Chefão: filhote de dragão de lava','Boss: baby lava dragon'],
  'chefao-observatorio-raposa':['Chefão: raposa astrônoma com uma luneta','Boss: stargazer fox with a telescope']};
-const quem=k=>{try{k=k||kid()}catch(e){}return k&&k.pg==='capita'?'capita':'capitao'};
+const quem=k=>{try{k=k||kid()}catch(e){}return k&&LISTA.includes(k.pg)?k.pg:'capitao'};
+/* só capitão e capitã têm poses próprias; os outros reagem com movimento elástico */
+const comPoses=g=>g==='capitao'||g==='capita';
 const POSES=[[/\b(yay|festa-p)\b/,'comemorando'],[/\b(trip|surpreso)\b/,'tropecando'],[/\b(jump|atira)\b/,'pulando'],[/\brun\b/,'correndo']];
-const nome=(g,cls)=>{const p=POSES.find(x=>x[0].test(cls));return p?g+'-'+p[1]:g};
+const nome=(g,cls)=>{const p=POSES.find(x=>x[0].test(cls));return p&&comPoses(g)?g+'-'+p[1]:g};
 const url=(n,w)=>`${DIR}${n}-${w}.webp`;
 const largura=el=>{const px=(el.offsetWidth||90)*Math.min(devicePixelRatio||1,2.5),max=(typeof Mundo!=='undefined'&&Mundo.leve)?512:1024;return Math.min(max,px<=270?256:px<=600?512:1024)};
 const reserva=new WeakMap(),prontos={},ja=new Set();
@@ -44,13 +57,13 @@ const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span 
 const chefe=(y,mood='')=>`<span class="vilao pimg ${mood}" data-boss="${y}"><img alt="${esc(_(...ALT[CHEFE[y]]))}" draggable="false" decoding="async"></span>`;
 const rosto=(k,h)=>`<span class="rosto"><img src="${DIR}${quem(k)}-rosto.webp" alt="${esc(_(...ALT[quem(k)]))}" draggable="false" onerror="this.parentNode.outerHTML=Hero.face(kid(),kid().hat)"></span>`;
 /* só o que a tela atual vai usar */
-function precarregar(){const g=quem(),com=l=>pre(l.map(p=>p?g+'-'+p:g));
+function precarregar(){const g=quem(),com=l=>pre(comPoses(g)?l.map(p=>p?g+'-'+p:g):[g]);
  const l=document.getElementById('licao'),p=document.getElementById('pista');
  if((l&&!l.hidden)||(p&&!p.hidden))com(['','pulando','tropecando','comemorando']);else com(['','correndo'])}
 addEventListener('load',precarregar);['licao','pista','home'].forEach(i=>{const e=document.getElementById(i);e&&new MutationObserver(precarregar).observe(e,{attributes:true,attributeFilter:['hidden']})});
 /* poeira e passos enquanto corre de um nó ao outro */
 function caminhar(el,dx,dy){const h=el.querySelector('.heroi');if(!h||calmo())return;const ms=Math.min(1400,500+Math.hypot(dx,dy)*3);
  el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:ms,easing:'ease-in-out'});h.classList.add('run');
- const t=setInterval(()=>{const r=h.getBoundingClientRect();if(!r.width)return;Juice.poeira(r.left+r.width/2,r.bottom-4);Som.pouso()},190);
+ const t=setInterval(()=>{const r=h.getBoundingClientRect();if(!r.width)return;Juice.poeira(r.left+r.width/2,r.bottom-4);if(h.dataset.g!=='exploradora-6')Som.pouso()},190);
  setTimeout(()=>{clearInterval(t);h.classList.remove('run')},ms)}
-return{CHEFE,quem,heroi,chefe,rosto,pre,caminhar,url}})();
+return{CHEFE,LISTA,ROTULO,quem,heroi,chefe,rosto,pre,caminhar,url}})();

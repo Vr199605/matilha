@@ -1,6 +1,11 @@
 /* Ilhas do Saber · trilha única (tela principal), meta do dia, revisão, desafio do dia, evento da semana e álbum */
 /* cartões de escolha do explorador, usados no tutorial e no álbum */
-const escolha=k=>`<div class="quem" role="group" aria-label="${_('Explorador','Explorer')}">${[['capitao',_('Capitão','Captain boy')],['capita',_('Capitã','Captain girl')]].map(([g,n])=>`<button data-pg="${g}" aria-pressed="${Pers.quem(k)===g}">${Pers.heroi({pg:g})}<b>${n}</b></button>`).join('')}</div>`;
+const escolha=k=>`<div class="quem" role="group" aria-label="${_('Explorador','Explorer')}">${Pers.LISTA.map(g=>`<button data-pg="${g}" aria-pressed="${Pers.quem(k)===g}">${Pers.heroi({pg:g})}<b>${_(...Pers.ROTULO[g])}</b></button>`).join('')}</div>`;
+/* apelido por figuras: nada de digitar nem de dado pessoal */
+const APELIDOS=[['estrela','Estrela','Star'],['concha','Concha','Shell'],['raio','Raio','Flash'],['fogo','Foguinho','Spark'],['coroa','Coroa','Crown'],['bandeira','Bandeira','Flag']];
+const apelidos=k=>`<div class="apelidos" role="group" aria-label="${_('Apelido','Nickname')}"><p>${_('Meu apelido:','My nickname:')} <b class="apelido-atual">${esc(k.n)}</b></p>${APELIDOS.map(([i,p,e])=>`<button data-nm="${_(p,e)}" aria-pressed="${k.n===_(p,e)}">${Ico(i)}<small>${_(p,e)}</small></button>`).join('')}</div>`;
+/* marca a escolha sem redesenhar a tela (a grade não volta ao topo) */
+const marca=(raiz,attr,v)=>raiz.querySelectorAll(`[data-${attr}]`).forEach(x=>x.setAttribute('aria-pressed',x.dataset[attr]===v))
 const Meta=(()=>{
 const META=15;
 const dia=()=>dkey(),soma=(k,n)=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
@@ -23,7 +28,7 @@ function fim({y,key,id,perfeita,acerto,jaFeito}){const k=prep(norm(kid()));let c
  const f=figura(k,y);if(f){msg.push(_(`Figurinha nova no álbum: ${f}`,`New sticker in your album: ${f}`))}
  if(coroa){msg.push(_('👑 Coroa de domínio!','👑 Mastery crown!'));const n=coroas(k),a=ACESS.find(a=>a[3]>antes&&a[3]<=n);if(a)msg.push(_(`Você desbloqueou: ${a[2][0]} ${a[1]}`,`You unlocked: ${a[2][1]} ${a[1]}`))}
  bump(k,{node:1,...(key?{esp:1}:{})});save();return{coroa,msg:msg.join('<br>')}}
-return{escolha:k=>escolha(k),answer,congela,vencidas,fim,prep,FIG,ACESS,coroas,META,soma}})();
+return{escolha:k=>escolha(k),apelidos:k=>apelidos(k),marca,answer,congela,vencidas,fim,prep,FIG,ACESS,coroas,META,soma}})();
 
 const Trilha=(()=>{
 const ESP=[['par','🔗','#3fa7ff',['Pares rápidos','Quick pairs']],['classe','🗂️','#f08a24',['Classificar','Sort it']],['ouvir','🎧','#35bf8f',['Ouvir e montar','Listen and build']],['quiz','❓','#7a6ff0',['Quiz','Quiz']],['traco','✍️','#ff6452',['Traçar','Trace']],['falar','🎤','#d9468f',['Falar','Speak']],['seq','🔁','#1fb8a6',['Sequência','Sequence']],['desafio','🧩','#c9702a',['Desafio','Challenge']],['memoria','🧠','#8a63d2',['Memória','Memory']],['historia','📖','#e0a400',['História','Story']],['ciencia','🧪','#2f9e44',['Laboratório','Lab']],['mapa','🗺️','#2b7bbf',['Mapa e tempo','Map and time']],['ouve','👂','#35a5bf',['Ouvir e responder','Listen and answer']],['treinar','✏️','#b88600',['Treino livre','Free practice']]];

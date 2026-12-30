@@ -108,3 +108,28 @@ body.com-foto.painel[data-sec=anos] #anos>.in{background:#f6ffedee}
 body.com-foto #lista .sk{border-radius:22px;border:3px solid #7fb069;background:#fff}
 body.com-foto #lista .sk:not(.dn):not(:has(em:not(:empty))){background:#edf2ec;border-color:#c3d1bd}
 body.com-foto #lista .sk.dn{background:#fff6cf;border-color:#f0a500;box-shadow:0 0 0 3px #ffe27a,0 0 18px 4px #ffd23fb3}
+/* escolha entre os dez exploradores */
+.quem{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+@media(min-width:700px){.quem{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.quem button{min-width:0;transition:scale .2s cubic-bezier(.2,1.8,.4,1),box-shadow .2s}
+.quem .pimg{width:100%;height:min(180px,26vh)!important;min-height:120px}
+.quem button[aria-pressed=true]{scale:1.03;box-shadow:0 0 0 4px #ffd23f,0 0 24px 8px #ffd23fb3!important}
+.apelidos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.apelidos p{width:100%;text-align:center;font-weight:800;margin:4px 0;color:#062c38}
+.apelidos button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;padding:8px 6px;border:3px solid #fff;border-radius:16px;background:#fff;color:#062c38;font:800 13px Figtree,sans-serif}
+.apelidos button .ico{width:34px;height:34px}.apelidos button[aria-pressed=true]{border-color:#f0a500;background:#fff6cf}
+#tut .comecar{position:sticky;bottom:10px;z-index:3;min-height:60px;font-size:21px;flex:none}
+.trocar-ex{margin-top:14px;width:100%}.trocar-ex summary{cursor:pointer;font-weight:800;padding:10px;min-height:44px}
+#box .quem{margin-top:10px}#box .quem .pimg{height:130px!important}@media(min-width:700px){#box .quem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* cadeira de rodas: rola e balança, sem pular nem tombar */
+.pimg[data-g=exploradora-6].jump>img,.pimg[data-g=exploradora-6].atira>img,.pimg[data-g=exploradora-6].yay>img{animation:p-gira .9s ease-in-out 2}
+.pimg[data-g=exploradora-6].trip>img{animation:p-treme .6s ease-in-out}
+.pimg[data-g=exploradora-6].run>img{animation:p-rola .5s ease-in-out infinite alternate}
+@keyframes p-gira{30%{transform:rotate(-5deg) scale(1.08)}65%{transform:rotate(5deg) scale(1.08)}}
+@keyframes p-treme{25%{transform:translateX(-5%)}55%{transform:translateX(5%)}80%{transform:translateX(-3%)}}
+@keyframes p-rola{from{transform:translateX(-3%) rotate(-1deg)}to{transform:translateX(3%) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.quem button{transition:none}.pimg[data-g]>img{animation:none!important}}
+#wait .corre[data-solo] img{height:218px;width:auto;object-fit:contain}
+/* progresso em verde; vermelho só quando a barra é a vida do chefão */
+#hud #sc b{background:#2fbf71}body:has(#pista.boss:not([hidden])) #hud #sc b{background:var(--coral)}
+#wait .corre[data-solo=exploradora-6]{animation:p-rola .5s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#wait .corre[data-solo]{animation:none!important}}
