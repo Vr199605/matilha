@@ -13,7 +13,7 @@ const ilha=()=>{const c=$i('pista'),b=c&&!c.hidden&&c.querySelector('.chefe [dat
  const d=B.dataset.ilha;if(d!==''&&d!==undefined)return+d;try{return kid().hm?kid().hm.y:0}catch(e){return 0}};
 const emJogo=()=>B.classList.contains('play')||!$i('licao').hidden;
 /* telas com cenário próprio: álbum e as páginas do painel */
-const SALAS={missoes:'missoes',conquistas:'conquistas',responsaveis:'responsaveis'};
+const SALAS={missoes:'missoes',conquistas:'conquistas',responsaveis:'responsaveis',recompensas:'premios',ranking:'ranking',anos:'habilidades'};
 const ilhaAtual=()=>Math.max(0,Math.min(6,ilha()||0));
 const cena=()=>!$i('album').hidden?'conquistas':emJogo()?ILHAS[ilhaAtual()]:B.classList.contains('painel')?SALAS[B.dataset.sec]||'arquipelago':B.dataset.th===''?ILHAS[ilhaAtual()]:'arquipelago';
 /* o próximo fundo mais provável a partir da tela atual */
