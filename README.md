@@ -1,17 +1,17 @@
 # Ilhas do Saber
 
-Jogo de plataforma 3D para estudar todas as matérias da pré-escola ao 6º ano, da pré-escola ao 6º ano, em português e inglês.
+Jogo interativo para estudar todas as matérias da pré-escola ao 6º ano, em português e inglês.
 
-A criança corre, pula, junta conchas e passa por portões respondendo a desafios em 3D, com o lobinho Tito.
+A criança liga pares, arrasta cartões para caixas, coloca em ordem, completa frases e manipula peças de Matemática.
 
 ## O que tem
 
 - 531 habilidades em 7 ilhas, uma por ano escolar: 132 de Matemática, 128 de Português, 79 de História, 42 de Ciências, 38 de Geografia, 28 de Inglês, 27 de Arte, 21 de Educação Física, 15 de Ensino Religioso e 21 de Computação
-- Modo Aventura (fases de plataforma com 5 portões) e modo Treino (10 perguntas)
+- Tarefas de 10 desafios, com três níveis de dificuldade e um enigma surpresa no meio
 - Descanso de 2 minutos ao fim de cada tarefa, com quatro jogos: bolhas, surfe, torre e pares
 - Rede pública ou particular, matérias ligadas ou desligadas, modo leve e folha de atividades para imprimir
-- Chefão em cada ilha, passaporte, baú do dia e combos
-- Enigmas educativos (charadas, contas com figuras, sequências, código secreto e letras embaralhadas), na corrida e na Caverna dos Enigmas
+- Desafio final em cada ilha, passaporte, baú do dia e combos
+- Enigmas educativos (charadas, contas com figuras, sequências, código secreto e letras embaralhadas), nas tarefas e na Caverna dos Enigmas
 - Níveis, missões diárias, conquistas e roupas
 - Painel dos responsáveis: cursos, notas, evolução, pendências, lições marcadas e certificados em PDF
 - Dificuldade fácil, média, difícil ou automática
@@ -33,16 +33,16 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | Arquivo | Conteúdo |
 | --- | --- |
 | `index.html` | Estrutura e estilos das telas |
-| `js/engine.js` | Materiais, mar, céu, Tito e ilhas |
+| `js/engine.js` | Materiais, mar, céu e ilhas |
 | `js/skills.js` | Currículo e perguntas de Matemática |
 | `js/port.js` | Currículo de Português, uma habilidade por linha |
 | `js/hist.js` | Currículo de História, em português e inglês |
 | `js/ciencias-geo.js` | Ciências e Geografia |
 | `js/linguagens.js` | Inglês, Arte, Educação Física, Ensino Religioso e Computação |
 | `js/enigmas.js` | Enigmas educativos |
-| `js/extras.js` | Chefão, passaporte, baú, rede de ensino e folha para imprimir |
+| `js/extras.js` | Desafio final, passaporte, baú, rede de ensino e folha para imprimir |
 | `js/subjects.js` | Objetos 3D e perguntas de Português e História |
-| `js/run.js` | Fases de plataforma |
+| `js/play.js` | Atividades de tocar e arrastar |
 | `js/relax.js` | Jogos de descanso |
 | `js/progress.js` | Notas, cursos, certificados, missões e conquistas |
 | `js/parents.js` | Painel dos responsáveis e certificado |
