@@ -129,7 +129,7 @@ body.leve .premio-cena .raios,body.leve .heroi .corpo{animation-play-state:pause
 #pista.boss .chefe{width:64px!important;height:64px!important}
 #chefe-in .v{width:min(340px,78vw,48vh)}#chefe-in .v .vilao{width:100%;height:auto;aspect-ratio:1}
 .trofeu{align-items:flex-end}.trofeu .heroi{width:112px;height:150px}.trofeu .vilao{width:104px;height:104px}
-.trofeu>.tr .ico{width:56px;height:56px}.trofeu:has([data-n="capitao-comemorando"])>.tr{display:none}
+.trofeu>.tr .ico{width:56px;height:56px}.trofeu:has([data-n$="-comemorando"])>.tr{display:none}
 /* rosto no topo e nas listas */
 .rosto{display:inline-block;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#bdeaf5;flex:none;vertical-align:middle;line-height:0}
 .rosto img{width:100%;height:100%}
@@ -170,3 +170,5 @@ body.leve .quem img{animation-duration:3s}
 .trofeu{margin-bottom:10px}
 .trofeu{margin-top:26px}
 .premio-cena{margin-top:20px}
+.ponto .mora{top:auto;bottom:calc(100% - 82px);z-index:5}.ponto:has(>.mora){z-index:5}
+@media(max-width:350px){#who2{padding:0!important;min-width:28px}#who2 .rosto{width:28px;height:28px}}

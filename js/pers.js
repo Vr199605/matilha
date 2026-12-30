@@ -10,6 +10,10 @@ const ALT={
  'capitao-pulando':['Capitão pulando de alegria','Captain jumping for joy'],
  'capitao-comemorando':['Capitão comemorando com um troféu','Captain celebrating with a trophy'],
  'capitao-tropecando':['Capitão tropeçando, surpreso','Captain stumbling, surprised'],
+ 'capita-correndo':['Capitã correndo','Girl captain running'],
+ 'capita-pulando':['Capitã pulando de alegria','Girl captain jumping for joy'],
+ 'capita-comemorando':['Capitã comemorando com um troféu','Girl captain celebrating with a trophy'],
+ 'capita-tropecando':['Capitã tropeçando, surpresa','Girl captain stumbling, surprised'],
  'chefao-praia-caranguejo':['Chefão: caranguejo pirata com um baú','Boss: pirate crab with a chest'],
  'chefao-farol-polvo':['Chefão: polvo marinheiro com lampião e chave','Boss: sailor octopus with a lantern and a key'],
  'chefao-relogio-coruja':['Chefão: coruja de cartola com um relógio','Boss: owl in a top hat holding a clock'],
@@ -19,8 +23,7 @@ const ALT={
  'chefao-observatorio-raposa':['Chefão: raposa astrônoma com uma luneta','Boss: stargazer fox with a telescope']};
 const quem=k=>{try{k=k||kid()}catch(e){}return k&&k.pg==='capita'?'capita':'capitao'};
 const POSES=[[/\b(yay|festa-p)\b/,'comemorando'],[/\b(trip|surpreso)\b/,'tropecando'],[/\b(jump|atira)\b/,'pulando'],[/\brun\b/,'correndo']];
-/* a capitã tem uma imagem só: o movimento dela vem da animação */
-const nome=(g,cls)=>{if(g==='capita')return g;const p=POSES.find(x=>x[0].test(cls));return p?'capitao-'+p[1]:'capitao'};
+const nome=(g,cls)=>{const p=POSES.find(x=>x[0].test(cls));return p?g+'-'+p[1]:g};
 const url=(n,w)=>`${DIR}${n}-${w}.webp`;
 const largura=el=>{const px=(el.offsetWidth||90)*Math.min(devicePixelRatio||1,2.5),max=(typeof Mundo!=='undefined'&&Mundo.leve)?512:1024;return Math.min(max,px<=270?256:px<=600?512:1024)};
 const reserva=new WeakMap(),prontos={},ja=new Set();
@@ -41,9 +44,9 @@ const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span 
 const chefe=(y,mood='')=>`<span class="vilao pimg ${mood}" data-boss="${y}"><img alt="${esc(_(...ALT[CHEFE[y]]))}" draggable="false" decoding="async"></span>`;
 const rosto=(k,h)=>`<span class="rosto"><img src="${DIR}${quem(k)}-rosto.webp" alt="${esc(_(...ALT[quem(k)]))}" draggable="false" onerror="this.parentNode.outerHTML=Hero.face(kid(),kid().hat)"></span>`;
 /* só o que a tela atual vai usar */
-function precarregar(){const g=quem();if(g==='capita')return pre(['capita']);
+function precarregar(){const g=quem(),com=l=>pre(l.map(p=>p?g+'-'+p:g));
  const l=document.getElementById('licao'),p=document.getElementById('pista');
- if((l&&!l.hidden)||(p&&!p.hidden))pre(['capitao','capitao-pulando','capitao-tropecando','capitao-comemorando']);else pre(['capitao','capitao-correndo'])}
+ if((l&&!l.hidden)||(p&&!p.hidden))com(['','pulando','tropecando','comemorando']);else com(['','correndo'])}
 addEventListener('load',precarregar);['licao','pista','home'].forEach(i=>{const e=document.getElementById(i);e&&new MutationObserver(precarregar).observe(e,{attributes:true,attributeFilter:['hidden']})});
 /* poeira e passos enquanto corre de um nó ao outro */
 function caminhar(el,dx,dy){const h=el.querySelector('.heroi');if(!h||calmo())return;const ms=Math.min(1400,500+Math.hypot(dx,dy)*3);

@@ -104,4 +104,4 @@ Ainda usam emoji: figuras dentro das atividades, figurinhas do álbum e alguns c
 
 ## Personagens oficiais
 
-Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1024; rostos em 128). `js/pers.js` escolhe o tamanho, carrega só quando o personagem aparece, troca de pose e volta ao desenho antigo se um arquivo falhar. A capitã tem uma única pose; os movimentos dela são por animação. Chapéus e acessórios aparecem no bichinho que acompanha o explorador.
+Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1024; rostos em 128). `js/pers.js` escolhe o tamanho, carrega só quando o personagem aparece, troca de pose e volta ao desenho antigo se um arquivo falhar. Capitão e capitã têm as mesmas cinco poses (parado, correndo, pulando, comemorando, tropeçando). Chapéus e acessórios aparecem no bichinho que acompanha o explorador.
