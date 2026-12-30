@@ -87,7 +87,7 @@ body.aviso #home{padding-top:68px}body.aviso #box{padding-top:68px!important}bod
 /* cada tela fechada: nada de outras seções por baixo */
 body.home>.band,body.home>footer,body.home>#mar{display:none}
 body.painel:not(.play)>.band,body.painel:not(.play)>footer{display:none}
-body.painel[data-sec=missoes]>#missoes,body.painel[data-sec=recompensas]>#recompensas,body.painel[data-sec=ranking]>#ranking,body.painel[data-sec=anos]>#anos,body.painel[data-sec=responsaveis]>#responsaveis{display:block!important}
+body.painel[data-sec=missoes]>#missoes,body.painel[data-sec=conquistas]>#missoes,body.painel[data-sec=recompensas]>#recompensas,body.painel[data-sec=ranking]>#ranking,body.painel[data-sec=anos]>#anos,body.painel[data-sec=responsaveis]>#responsaveis{display:block!important}
 body.painel:not(.play)>.band{min-height:calc(100svh - var(--hb) - 70px)}
 #pmenu button{border:0}#regra{font-weight:700}
 /* barra sem cortes em telas estreitas */

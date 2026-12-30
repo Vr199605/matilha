@@ -94,7 +94,7 @@ const pickSub=(m,y)=>{const S=subs(m,y),u=mem().u;return[S,S.includes(u)?u:S.inc
 const trocar=(r,y,u,S)=>`<div class="chips"><button data-trocar aria-expanded="${open}">${yn(y)}${u>=0?' · '+ICO[u]+' '+subn(u):''} · <b>${_('Trocar','Change')} ▾</b></button></div>${open?chips(r,y,u,S):''}`;
 function render(anim){cur=location.hash;const el=$('home'),r=route(),il=/^ilha\/[0-6]$/.test(r),on=r===''||(r in MODES)||il,nova=shown!==r;shown=r;
  document.body.classList.toggle('home',on);document.body.classList.toggle('painel',r.startsWith('painel'));document.body.classList.toggle('atHome',r==='');el.hidden=!on;$('bg').hidden=!on;document.body.dataset.th=il?'ilhas':r;document.body.dataset.ilha=il?r.slice(5):r===''?mem().y:'';document.body.dataset.sec=r.startsWith('painel/')?r.slice(7):'';topbar();if(il||r==='ilhas')Hero.music(il?+r.slice(5):mem().y);else if(r!=='atividade')Hero.music(-1);
- if(!on){if(nova&&r.startsWith('painel'))scrollTo(0,0);if(nova&&!r.startsWith('painel'))open=false;return}
+ if(!on){if(nova&&r.startsWith('painel'))quests();if(nova&&r.startsWith('painel'))scrollTo(0,0);if(nova&&!r.startsWith('painel'))open=false;return}
  if(nova){open=false}let h='';const M0=mem();
  if(r===''||il){if(il){mem().y=+r.slice(5);history.replaceState(null,'','#/');cur='#/';shown=null;save();return render(anim)}h=Trilha.render(mem().y)}
  else if(r==='ilhas')h=`<div class="ask">${mk('⛵')}<h1>${_('Explore as ilhas','Explore the islands')}</h1></div>${mapa()}`;

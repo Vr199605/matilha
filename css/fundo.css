@@ -59,3 +59,26 @@ body.aviso #licao{padding-top:68px}
 .ponto .mora{bottom:calc(100% - 72px)}
 body.play.aviso #pista{margin-top:34px}
 body.play.aviso #hud{padding-top:8px}
+/* missões e conquistas dividem a seção; cada uma mostra o que é seu */
+.so-c,#missoes #pass,#missoes #bdl{display:none}
+body.painel[data-sec=conquistas] :is(.so-m,#msl,#tdb,#enig){display:none}
+body.painel[data-sec=conquistas] h2.so-c,body.painel[data-sec=conquistas] p.so-c,body.painel[data-sec=conquistas] h3.so-c{display:block}
+body.painel[data-sec=conquistas] #missoes :is(#chf,#bdl,#pass){display:grid}
+#chf .vilao{width:96px;height:96px}#chf{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+#pmenu{flex-wrap:wrap;justify-content:center;gap:8px}
+#pmenu button[aria-current=page]{background:#062c38;color:#fff}
+/* painel com cenário fixo atrás */
+body.com-foto.painel:is([data-sec=missoes],[data-sec=conquistas],[data-sec=responsaveis]):not(.play)::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--veu,linear-gradient(#062c3826,#062c3840)),var(--foto) center/cover}
+body.com-foto.painel[data-sec=responsaveis]{--veu:linear-gradient(#0b142866,#0b142899)}
+body.com-foto.painel:not(.play) :is(#missoes,#responsaveis){background:transparent}
+body.com-foto.painel:not(.play) :is(#missoes,#responsaveis)>.in{border-radius:28px;padding:clamp(14px,3vw,32px);box-sizing:border-box;box-shadow:0 14px 36px #0005}
+body.com-foto.painel:not(.play) :is(#missoes,#responsaveis){padding:16px 10px 40px}
+/* missões: pergaminhos sobre o mapa */
+body.com-foto.painel[data-sec=missoes] #missoes>.in{background:#fff6dcf0;border:3px solid #c99a55}
+body.com-foto.painel[data-sec=missoes] .ms{background:linear-gradient(90deg,#e9c98a,#fbeec6 10px,#fff8e1 50%,#fbeec6 calc(100% - 10px),#e9c98a);border:2px solid #c99a55;border-radius:10px 22px 10px 22px}
+body.com-foto.painel[data-sec=conquistas] #missoes>.in{background:#fffaf0ee}
+body.com-foto.painel[data-sec=conquistas] :is(.bd,#chf figure){box-shadow:0 4px 0 #e0b354}
+body.com-foto.painel[data-sec=conquistas] .bd:not(.ok){background:#eef4f5}
+/* responsáveis: azul sereno, relatórios em cartões brancos */
+body.com-foto.painel[data-sec=responsaveis] #responsaveis>.in{background:#0f2242ed;color:#fff}
+#lvc i b,#msl .ms i b{background:#2fbf71!important}

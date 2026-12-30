@@ -108,6 +108,6 @@ Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1
 
 ## Fundos por tela
 
-- `public/fundos/fundo-<cena>-{800,1280,1920}.webp`: arquipélago (mapa, álbum, carregamento) e as 7 ilhas (trilha, atividade, chefão). A versão 800 é um recorte vertical para celular em pé.
+- `public/fundos/fundo-<cena>-{800,1280,1920}.webp`: arquipélago (mapa, álbum, carregamento) e as 7 ilhas (trilha, atividade, chefão), além de Missões, Conquistas/álbum e Responsáveis. A versão 800 é um recorte vertical para celular em pé.
 - `public/fundos/ilha-<ilha>.webp`: miniaturas do mapa.
 - `js/fundo.js` escolhe o tamanho, carrega só a ilha atual e a próxima e faz a transição suave. Se a imagem falhar, fica o cenário desenhado.
