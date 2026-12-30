@@ -86,7 +86,7 @@ $('wait').hidden=true;
 const cam=new T.PerspectiveCamera(40,1,.5,420),cv=$('c'),size={w:1,h:1};
 /* ---------- arquipélago ---------- */
 const world=mkScene(30,1),stage=mkScene(13,1),RG=17,isl=[];
-const cl=[];for(let i=0;i<10;i++){const a=i/10*PI*2;cl.push(cloud(world,Math.sin(a)*(100+i%3*12),20+i%4*7,Math.cos(a)*(100+i%3*12),4+i%3*2))}for(let i=0;i<6;i++)cloud(stage,-50+i*20,17+i%3*6,-66,2.6+i%2);
+const cl=[];for(let i=0;i<10;i++){const a=i/10*PI*2;cl.push(cloud(world,Math.sin(a)*(100+i%3*12),20+i%4*7,Math.cos(a)*(100+i%3*12),4+i%3*2))}const nuvens=[];for(let i=0;i<6;i++)nuvens.push(cloud(stage,-50+i*20,17+i%3*6,-66,2.6+i%2));
 YEARS.forEach((y,i)=>{const a=i/7*PI*2,g=G(world,Math.sin(a)*RG,0,Math.cos(a)*RG);g.rotation.y=a;g.scale.setScalar(1.18);land(g,3.1,i*1.3,[0x86dd74,0x74d968,0x7ad066,0xa3d95a,0xa9e586,0x67be6a,0x66cba0][i]);LM[i](g);merge(g);g.traverse(o=>o.userData.isle=i);isl.push({g,a})});
 const boat=G(world);{const h=add(boat,cyl(1,.6,.8,36),M.t(0xe07a48,'wood',.6),0,.35);h.scale.set(1,1,1.7);const k=add(boat,new T.TorusGeometry(1,.1,12,40),0xffffff,0,.76);k.rotation.x=PI/2;k.scale.set(1,1.7,1);add(boat,cyl(.06,.06,3.2,10),0x7a4a26,0,2.2,-.55);const s=add(boat,shape([[0,0],[1.9,.1],[.05,2.7]],.05),0xffffff,0,1.05,-.6);s.rotation.y=PI/2}
 const cap=wolf(boat);cap.g.visible=false;
@@ -194,6 +194,7 @@ function frame(n){requestAnimationFrame(frame);const raw=(n-lt)/1000,dt=Math.min
  else if(mode==='mapa'){spin.forEach(([o,k,v])=>{if(k==='smoke'){const u=(t*.25+v/4)%1;o.position.set(u*1.2,4.6+u*3.4,-.4);o.scale.setScalar(.5+u)}else o.rotation[k]+=calm?0:dt*v});const a=t*.13+.6;boat.position.set(Math.sin(a)*8.6,.05+Math.sin(t*1.6)*.1,Math.cos(a)*8.6);boat.rotation.set(Math.sin(t*1.3)*.05,a+PI/2,Math.sin(t*1.7)*.05);alive(cap,t,dt);isl.forEach((o,i)=>o.g.userData.foam.forEach((f,j)=>f.scale.set(1+Math.sin(t*1.2+i+j)*.025,1,1+Math.sin(t*1.2+i+j)*.025)));
   gulls.forEach(g=>{const b=t*.35+g.i*1.6;g.g.position.set(Math.sin(b)*(9+g.i*2),9+g.i+Math.sin(t+g.i),Math.cos(b)*(9+g.i*2));g.g.rotation.y=b+PI/2;g.w[0].rotation.z=-Math.sin(t*7+g.i)*.5;g.w[1].rotation.z=Math.sin(t*7+g.i)*.5});
   cam.updateMatrixWorld();const cr=$('copy').hidden?null:$('copy').getBoundingClientRect(),mr=cr&&$('mar').getBoundingClientRect(),tg=$('tags').children;isl.forEach((o,i)=>{const g=o.g.position,b=tg[i];pv.set(g.x,-1.1,g.z).project(cam);const x=(pv.x+1)/2*size.w,y=(1-pv.y)/2*size.h,bw=b.offsetWidth/2,hid=foc>=0||pv.z>1||x<bw+4||x>size.w-bw-4||y<60||y>size.h-50||(cr&&x-bw<cr.right-mr.left&&y>cr.top-mr.top-20&&y<cr.bottom-mr.top+20);b.style.visibility=hid?'hidden':'';b.style.transform=`translate(${x-bw}px,${y}px)`})}
+ if(s===stage){const desenhado=!document.body.classList.contains('com-foto');s.userData.skyMesh.visible=s.userData.seaMesh.visible=desenhado;nuvens.forEach(n=>n.visible=desenhado)}
  gl.render(s,cam)}
 if(document.fonts)document.fonts.load('40px "Bagel Fat One"').catch(()=>{});
 const boot=()=>{resize();Object.assign(V,W);const ro=new ResizeObserver(resize);ro.observe($('mar'));requestAnimationFrame(frame)};boot();

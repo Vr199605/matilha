@@ -18,12 +18,12 @@ function bodySvg(k,pose=''){const{c,d}=look(k),shirt=hex(k.c??0xff6452);
  return `<svg class="heroi ${pose}" viewBox="0 -4 100 144" aria-hidden="true"><ellipse class="sombra" cx="50" cy="134" rx="24" ry="5" fill="#0003"/><g class="corpo">${atras}<path class="rabo" d="M36 108q-28 2-20-26 6 18 24 14z" fill="${d}"/><g class="perna e"><rect x="36" y="110" width="11" height="22" rx="5.5" fill="${d}"/></g><g class="perna d"><rect x="53" y="110" width="11" height="22" rx="5.5" fill="${d}"/></g><g class="braco e"><rect x="24" y="84" width="10" height="28" rx="5" fill="${c}"/></g><g class="braco d"><rect x="66" y="84" width="10" height="28" rx="5" fill="${c}"/></g><path d="M34 80h32l4 36H30z" fill="${shirt}"/><circle cx="50" cy="98" r="6" fill="#ffc93c"/><g class="cabeca">${head(k,k.hat||0)}</g><rect class="peca" x="38" y="90" width="24" height="24" rx="6" fill="#ffc93c" stroke="#fff" stroke-width="3"/>${frente}</g></svg>`}
 /* antagonista de cada ilha */
 const BOSS=[
- {n:['Caranguejo Bagunceiro','Messy Crab'],c:'#ff6452',e:'🦀',f:['Misturei tudo na praia!','I mixed up the whole beach!']},
- {n:['Polvo Apaga-Luz','Lights-out Octopus'],c:'#8a63d2',e:'🐙',f:['O farol vai ficar escuro!','The lighthouse goes dark!']},
+ {n:['Caranguejo Capitão','Captain Crab'],c:'#ff6452',e:'🦀',f:['Misturei tudo na praia!','I mixed up the whole beach!']},
+ {n:['Polvo Faroleiro','Lighthouse Octopus'],c:'#8a63d2',e:'🐙',f:['O farol vai ficar escuro!','The lighthouse goes dark!']},
  {n:['Coruja do Tempo','Time Owl'],c:'#8896a8',e:'⚙️',f:['Parei todos os relógios!','I stopped every clock!']},
  {n:['Corvo Ventania','Gale Crow'],c:'#3c4560',e:'🌪️',f:['Vou soprar as suas contas!','I will blow your sums away!']},
  {n:['Gata Confeiteira','Pastry Cat'],c:'#a4512f',e:'🍩',f:['Os doces são todos meus!','All the sweets are mine!']},
- {n:['Dragãozinho de Lava','Little Lava Dragon'],c:'#e8402f',e:'🔥',f:['Sinta o calor das perguntas!','Feel the heat of my questions!']},
+ {n:['Dragãozinho do Vulcão','Little Volcano Dragon'],c:'#e8402f',e:'🔥',f:['Sinta o calor das perguntas!','Feel the heat of my questions!']},
  {n:['Raposa Astrônoma','Stargazer Fox'],c:'#3a6ea5',e:'🛸',f:['Apaguei as estrelas do céu!','I switched off the stars!']}];
 const bossSvg=(y,mood='')=>{const b=BOSS[y];return `<svg class="vilao ${mood}" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="30" ry="5" fill="#0003"/><g class="corpo"><path d="M22 30 14 8l22 14zM78 30l8-22-22 14z" fill="#fff6e8"/><path d="M50 14c26 0 36 20 36 42s-14 34-36 34-36-12-36-34 10-42 36-42z" fill="${b.c}"/><g fill="#fff"><circle cx="38" cy="46" r="10"/><circle cx="62" cy="46" r="10"/></g><g fill="#0a2630"><circle cx="39" cy="48" r="4.5"/><circle cx="61" cy="48" r="4.5"/></g><path d="M26 32l20 8M74 32l-20 8" stroke="#0a2630" stroke-width="4" stroke-linecap="round"/><path class="boca" d="M36 72q14-10 28 0" fill="none" stroke="#0a2630" stroke-width="4" stroke-linecap="round"/><path d="M36 19 34 3l9 7 7-10 7 10 9-7-2 16z" fill="#ffc93c" stroke="#062c38" stroke-width="2" stroke-linejoin="round"/></g></svg>`};
 /* sons, trilha e conchas voando: feitos em som.js e juice.js */

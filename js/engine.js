@@ -5,7 +5,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let gl=null;
 /* modo leve: escolhido pelos responsáveis, ou ligado sozinho em aparelhos com pouca memória */
 const LITE=(()=>{try{const v=localStorage.getItem('ilhas-lite');if(v!==null)return v==='1'}catch(e){}return(navigator.deviceMemory||8)<=2})();
-try{if(window.THREE){gl=new THREE.WebGLRenderer({canvas:$('c'),antialias:!LITE,powerPreference:'high-performance'})}}catch(e){gl=null}
+try{if(window.THREE){gl=new THREE.WebGLRenderer({canvas:$('c'),alpha:true,antialias:!LITE,powerPreference:'high-performance'})}}catch(e){gl=null}
 const T=window.THREE;
 let M,add,box,cyl,sph,cone,G,txt,wipeGroup,anim,move,pop,cube,tap,fruit,fish,wolf,dress,land,palm,tree,house,LM,spin=[],mkScene,theme,merge,rbox,an=[],TX={},cloud,glow;
 /* cores de cada ilha: céu, horizonte, mar raso, mar fundo, chão, encosta */

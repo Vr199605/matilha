@@ -1,0 +1,61 @@
+/* fundos ilustrados */
+.foto{position:absolute;inset:-4px 0 -52px;background:center/cover no-repeat;translate:0 var(--par,0px)}
+#bg .foto::after{content:"";position:absolute;inset:0;background:#ffffff1f}
+#bg[data-cena=arquipelago] .foto::after{background:linear-gradient(#062c3833,#062c3859)}
+#bg[data-cena=farol] .foto::after,#bg[data-cena=vulcao] .foto::after,#bg[data-cena=observatorio] .foto::after{background:#0b123040}
+#bg[data-cena=confeitaria] .foto::after,#bg[data-cena=relogio] .foto::after{background:#5a2a1a14}
+body.com-foto #mundo,body.com-foto #bg>b,body.com-foto #bg>svg,body.com-foto #bg>s{display:none}
+/* atividade: a cena da ilha com véu, e o enunciado sempre em painel claro */
+body.com-foto #licao{background:linear-gradient(#ffffff5c,#fff6),var(--foto) center/cover no-repeat!important}
+body.com-foto[data-cena=farol] #licao,body.com-foto[data-cena=vulcao] #licao,body.com-foto[data-cena=observatorio] #licao{background:linear-gradient(#0b12305c,#0b123073),var(--foto) center/cover no-repeat!important}
+body.com-foto #licao>header,body.com-foto #licao>footer{background:#fffffff2}
+body.com-foto #licao>main>*{background-color:#fffffff0;border-radius:18px}
+body.com-foto #licao>main>.quest{padding:6px 12px}
+body.com-foto #album{background:linear-gradient(#062c3840,#062c3866),var(--foto) center/cover no-repeat!important}
+body.com-foto #album main{background:#fffdf8f2;border-radius:24px;padding:14px;margin-bottom:16px;box-sizing:border-box;box-shadow:0 10px 28px #0004}
+body.com-foto #album .previa-a{display:flex;justify-content:center}
+body.com-foto.play #mar{background:var(--foto) center/cover no-repeat}
+body.com-foto.play #c{background:transparent}
+/* chefão: a ilha escurecida e desfocada atrás dele */
+body.com-foto.play.chefao #mar{background:none}
+body.com-foto.play.chefao #mar::before{content:"";position:absolute;inset:-16px;background:linear-gradient(#0b1230a6,#0b123080),var(--foto) center/cover;filter:blur(5px)}
+body.com-foto.play.chefao #c{position:relative}
+body.com-foto #chefe-in{background:transparent!important;isolation:isolate;overflow:hidden}
+body.com-foto #chefe-in::before{content:"";position:absolute;inset:-16px;z-index:-1;background:linear-gradient(#0b1230b3,#0b1230cc),var(--foto) center/cover;filter:blur(6px)}
+/* corrida entre ilhas e cortina: cena em vez de cor chapada */
+#corredor{position:fixed;left:0;bottom:16%;z-index:100;pointer-events:none;animation:atravessa .85s ease-in-out both}#corredor .heroi{width:96px;height:138px}
+@keyframes atravessa{from{transform:translateX(-110px)}to{transform:translateX(100vw)}}
+body.com-foto #cortina svg{display:none}
+body.com-foto #cortina{background:var(--foto) center/cover;animation:some-entra .32s ease both}
+body.com-foto #cortina.sai{animation:some-sai .32s ease both}
+@keyframes some-entra{from{opacity:0}to{opacity:1}}@keyframes some-sai{from{opacity:1}to{opacity:0}}
+/* progresso em verde e vida do chefão em dourado: vermelho fica só para erro */
+#marcos i.on{background:#2fbf71}
+#pista .vida i{background:linear-gradient(#ffe27a,#f0a500)!important}
+/* aviso nunca em cima da barra nem do chefão */
+body.play.aviso #hud{padding-top:72px}
+body.aviso #licao{padding-top:68px}
+/* fala do dia em faixa própria, sem cobrir nós nem títulos */
+.fala-dia{display:flex;align-items:flex-end;gap:8px;width:100%;margin:6px 0 2px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.fala-dia .heroi{width:58px;height:80px;flex:none}
+.fala-dia>span:not(.pimg){position:relative;flex:1;background:#fff;color:#062c38;border-radius:16px;padding:9px 12px;font:800 14px/1.25 Figtree,sans-serif;box-shadow:var(--sombra);margin-bottom:14px}
+.fala-dia>span:not(.pimg)::before{content:"";position:absolute;left:-7px;bottom:12px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.ponto .mora>span:not(.pimg){display:none}
+@media(prefers-reduced-motion:reduce){#corredor{display:none}.foto{translate:none}body.com-foto #cortina,body.com-foto #cortina.sai{animation:none}}
+/* carregamento: o arquipélago, o explorador correndo e a dica em painel */
+#wait{background:linear-gradient(#062c3826,#062c3859),url(../public/fundos/fundo-arquipelago-1920.webp) center/cover,linear-gradient(#59c9f0,#d6f6ff 62%,#ffdf9e 62%)!important}
+@media(max-width:1100px){#wait{background:linear-gradient(#062c3826,#062c3859),url(../public/fundos/fundo-arquipelago-1280.webp) center/cover,linear-gradient(#59c9f0,#d6f6ff 62%,#ffdf9e 62%)!important}}
+@media(max-width:600px) and (orientation:portrait){#wait{background:linear-gradient(#062c3826,#062c3859),url(../public/fundos/fundo-arquipelago-800.webp) center/cover,linear-gradient(#59c9f0,#d6f6ff 62%,#ffdf9e 62%)!important}}
+#wait>b,#wait>p{background:#fffffff2;color:#062c38;border-radius:16px;padding:6px 16px}
+#wait.erro{background:#fff!important}
+/* mapa: cada ilha mostra a própria cena */
+.cena-ilha{position:relative;display:block;width:100%;height:120px}
+.cena-ilha img{position:absolute;left:50%;top:0;height:100%;aspect-ratio:360/238;translate:-50% 0;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 8px 18px #062c3866;background:#fff}
+.cena-ilha:has(img)>svg{visibility:hidden}
+.ilha.fechada .cena-ilha img{filter:grayscale(.85) brightness(.85)}
+.ilha .cad{z-index:2}
+/* personagem da trilha um pouco menor, sem encostar nos rótulos */
+.ponto .mora .heroi{width:58px;height:78px}
+.ponto .mora{bottom:calc(100% - 72px)}
+body.play.aviso #pista{margin-top:34px}
+body.play.aviso #hud{padding-top:8px}

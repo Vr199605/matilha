@@ -105,3 +105,9 @@ Ainda usam emoji: figuras dentro das atividades, figurinhas do álbum e alguns c
 ## Personagens oficiais
 
 Imagens em `public/personagens/` (WebP com transparência, larguras 256, 512 e 1024; rostos em 128). `js/pers.js` escolhe o tamanho, carrega só quando o personagem aparece, troca de pose e volta ao desenho antigo se um arquivo falhar. Capitão e capitã têm as mesmas cinco poses (parado, correndo, pulando, comemorando, tropeçando). Chapéus e acessórios aparecem no bichinho que acompanha o explorador.
+
+## Fundos por tela
+
+- `public/fundos/fundo-<cena>-{800,1280,1920}.webp`: arquipélago (mapa, álbum, carregamento) e as 7 ilhas (trilha, atividade, chefão). A versão 800 é um recorte vertical para celular em pé.
+- `public/fundos/ilha-<ilha>.webp`: miniaturas do mapa.
+- `js/fundo.js` escolhe o tamanho, carrega só a ilha atual e a próxima e faz a transição suave. Se a imagem falhar, fica o cenário desenhado.
