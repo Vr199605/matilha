@@ -49,7 +49,7 @@ merge=root=>{root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().inv
 const ez=t=>1-Math.pow(1-t,3),bk=t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2);
 anim=(d,f,w=0,e=ez)=>{if(calm){f(1);return}an.push({d,f,w,e,t:0});if(!w)f(0)};
 move=(o,x,y,z,d=.4,hop=.8,w=0)=>{const a=o.position.clone(),id=o.userData.mv=(o.userData.mv||0)+1;anim(d,t=>{if(o.userData.mv!==id)return;o.position.set(a.x+(x-a.x)*t,a.y+(y-a.y)*t+Math.sin(t*PI)*hop,a.z+(z-a.z)*t)},w)};
-pop=(o,w=0)=>{const s=o.scale.clone();o.scale.setScalar(.001);anim(.35,t=>o.scale.copy(s).multiplyScalar(Math.max(.001,t)),w,bk);return o};
+pop=(o,w=0)=>{const s=o.scale.clone();if(!calm)o.scale.multiplyScalar(.65);anim(.2,t=>o.scale.copy(s).multiplyScalar(.65+.35*t),Math.min(w*.35,.1),bk);return o};
 /* céu em degradê e mar com ondas, brilho e espuma */
 const NOISE='float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}';
 const pm=new T.PMREMGenerator(gl),envs={};

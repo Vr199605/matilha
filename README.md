@@ -7,6 +7,8 @@ A criança liga pares, arrasta cartões para caixas, coloca em ordem, completa f
 ## O que tem
 
 - 531 habilidades em 7 ilhas, uma por ano escolar: 132 de Matemática, 128 de Português, 79 de História, 42 de Ciências, 38 de Geografia, 28 de Inglês, 27 de Arte, 21 de Educação Física, 15 de Ensino Religioso e 21 de Computação
+- Tela inicial "Como você quer aprender hoje?": jogar, quiz, desafio, ouvir, treinar e explorar, cada um com endereço próprio (`#/quiz`, `#/desafio`…)
+- Botão Início em todas as telas; ao sair no meio, confirma e permite continuar depois
 - Tarefas de 10 desafios, com três níveis de dificuldade e um enigma surpresa no meio
 - Descanso de 2 minutos ao fim de cada tarefa, com quatro jogos: bolhas, surfe, torre e pares
 - Rede pública ou particular, matérias ligadas ou desligadas, modo leve e folha de atividades para imprimir
@@ -42,6 +44,7 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | `js/enigmas.js` | Enigmas educativos |
 | `js/extras.js` | Desafio final, passaporte, baú, rede de ensino e folha para imprimir |
 | `js/subjects.js` | Objetos 3D e perguntas de Português e História |
+| `js/home.js` | Tela inicial por jeito de aprender, rotas e botão Início |
 | `js/play.js` | Atividades de tocar e arrastar |
 | `js/relax.js` | Jogos de descanso |
 | `js/progress.js` | Notas, cursos, certificados, missões e conquistas |
