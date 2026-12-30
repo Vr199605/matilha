@@ -8,6 +8,11 @@ A criança liga pares, arrasta cartões para caixas, coloca em ordem, completa f
 
 - 531 habilidades em 7 ilhas, uma por ano escolar: 132 de Matemática, 128 de Português, 79 de História, 42 de Ciências, 38 de Geografia, 28 de Inglês, 27 de Arte, 21 de Educação Física, 15 de Ensino Religioso e 21 de Computação
 - Tela inicial "Como você quer aprender hoje?": jogar, quiz, desafio, ouvir, treinar e explorar, cada um com endereço próprio (`#/quiz`, `#/desafio`…)
+- Tutorial inicial pulável, com avatar (animal, cor e chapéu) e escolha do ano; o botão "?" repete
+- Personagem que anda pela trilha, comemora, tropeça e fala; conchas espalhadas e dois segredos por trilha
+- "Descobrir" antes da primeira tarefa de cada habilidade: história, objeto para mexer, 2 tentativas sem perda e ponte para a fase. Comparar (jacaré), frações (pizza) e dezenas (feixes) têm objeto próprio; as demais usam um cartão montado com a história da ilha e a própria atividade
+- Chefão em cada ilha, com barra de vida e abertura da ilha seguinte
+- Poderes: escudo de coração, dica, mais tempo e ímã de conchas
 - Barra fixa de jogo (Início, avatar, nível, conchas, sequência, som) com marcos de 5 acertos
 - Cenário vivo (céu, nuvens, ondas e areia) com cor por modo, parado quando o aparelho pede menos movimento
 - Portas ilustradas na tela inicial e mapa em trilha, com estrelas e cadeado nas ilhas futuras
@@ -49,6 +54,10 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | `js/extras.js` | Desafio final, passaporte, baú, rede de ensino e folha para imprimir |
 | `js/subjects.js` | Objetos 3D e perguntas de Português e História |
 | `css/game.css` | Cenário, barra fixa, portas, trilhas, quiz e atividade |
+| `js/hero.js` | Personagem, chefões, sons e músicas |
+| `js/fase.js` | Pista da fase, economia de conchas, poderes e botões das peças |
+| `js/descobrir.js` | Etapa "Descobrir" |
+| `js/tutor.js` | Tutorial inicial |
 | `js/home.js` | Tela inicial por jeito de aprender, rotas e botão Início |
 | `js/play.js` | Atividades de tocar e arrastar |
 | `js/relax.js` | Jogos de descanso |
@@ -57,6 +66,10 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | `js/report.js` | Análise do desempenho e PDF |
 | `js/app.js` | Telas, progresso, prática e ranking |
 | `js/fonts.js` | Fontes usadas no PDF |
+
+## Economia de conchas
+
++2 por acerto, +3 se for rápido, +3, +5 ou +8 nos combos de 3, 5 e 8, +5 a cada 5 acertos e +50 ao vencer um chefão. A regra aparece na loja.
 
 ## Progresso e ranking
 

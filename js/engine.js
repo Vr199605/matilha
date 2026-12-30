@@ -36,7 +36,7 @@ rbox=(a,b,c,r=.08,s=4)=>{r=Math.min(r,a/2,b/2,c/2);const g=new T.BoxGeometry(a,b
 box=(a,b,c)=>{const m=Math.min(a,b,c);return m<.09?new T.BoxGeometry(a,b,c):rbox(a,b,c,Math.min(.14,m*.22),m<.35?2:4)};
 cyl=(a,b,h,n=24)=>new T.CylinderGeometry(a,b,h,n);sph=(r,n=20)=>new T.SphereGeometry(r,n,Math.max(8,n*.7|0));cone=(r,h,n=20)=>new T.ConeGeometry(r,h,n);
 G=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
-txt=(p,s,x,y,z,h=.8,col='#062c38',bg='#fff')=>{s=String(s);const c=document.createElement('canvas'),k=c.getContext('2d'),F='96px "Bagel Fat One",Figtree,sans-serif';k.font=F;const w=Math.max(128,Math.ceil(k.measureText(s).width)+52);c.width=w;c.height=128;
+txt=(p,s,x,y,z,h=.8,col='#062c38',bg='#fff')=>{s=String(s);if(p.userData)(p.userData.txt=p.userData.txt||s);const c=document.createElement('canvas'),k=c.getContext('2d'),F='96px "Bagel Fat One",Figtree,sans-serif';k.font=F;const w=Math.max(128,Math.ceil(k.measureText(s).width)+52);c.width=w;c.height=128;
  if(bg){k.fillStyle=bg;k.beginPath();const r=40;k.moveTo(r,0);k.arcTo(w,0,w,128,r);k.arcTo(w,128,0,128,r);k.arcTo(0,128,0,0,r);k.arcTo(0,0,w,0,r);k.fill()}
  k.font=F;k.textAlign='center';k.textBaseline='middle';if(!bg&&col==='#fff'){k.lineWidth=14;k.lineJoin='round';k.strokeStyle='rgba(6,44,56,.75)';k.strokeText(s,w/2,70)}k.fillStyle=col;k.fillText(s,w/2,70);
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const m=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,fog:false,toneMapped:false}));m.position.set(x,y,z);m.scale.set(h*w/128,h,1);m.userData.own=1;m.userData.w=w/128;p.add(m);return m};
