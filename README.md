@@ -11,6 +11,7 @@ A criança corre, pula, junta conchas e passa por portões respondendo a desafio
 - Descanso de 2 minutos ao fim de cada tarefa, com quatro jogos: bolhas, surfe, torre e pares
 - Rede pública ou particular, matérias ligadas ou desligadas, modo leve e folha de atividades para imprimir
 - Chefão em cada ilha, passaporte, baú do dia e combos
+- Enigmas educativos (charadas, contas com figuras, sequências, código secreto e letras embaralhadas), na corrida e na Caverna dos Enigmas
 - Níveis, missões diárias, conquistas e roupas
 - Painel dos responsáveis: cursos, notas, evolução, pendências, lições marcadas e certificados em PDF
 - Dificuldade fácil, média, difícil ou automática
@@ -38,6 +39,7 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 | `js/hist.js` | Currículo de História, em português e inglês |
 | `js/ciencias-geo.js` | Ciências e Geografia |
 | `js/linguagens.js` | Inglês, Arte, Educação Física, Ensino Religioso e Computação |
+| `js/enigmas.js` | Enigmas educativos |
 | `js/extras.js` | Chefão, passaporte, baú, rede de ensino e folha para imprimir |
 | `js/subjects.js` | Objetos 3D e perguntas de Português e História |
 | `js/run.js` | Fases de plataforma |
