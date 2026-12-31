@@ -43,7 +43,9 @@ Depois abra http://localhost:8000. É preciso internet, porque o Three.js, o jsP
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `index.html` | Estrutura e estilos das telas |
+| `index.html` | Página de apresentação, com perguntas frequentes e contato |
+| `jogar.html` | O jogo: estrutura e estilos das telas |
+| `js/juntos.js` | Estudar juntos e aviso de mudança de fase |
 | `js/engine.js` | Materiais, mar, céu e ilhas |
 | `js/skills.js` | Currículo e perguntas de Matemática |
 | `js/port.js` | Currículo de Português, uma habilidade por linha |

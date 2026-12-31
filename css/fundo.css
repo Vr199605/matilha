@@ -133,3 +133,42 @@ body.com-foto #lista .sk.dn{background:#fff6cf;border-color:#f0a500;box-shadow:0
 #hud #sc b{background:#2fbf71}body:has(#pista.boss:not([hidden])) #hud #sc b{background:var(--coral)}
 #wait .corre[data-solo=exploradora-6]{animation:p-rola .5s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#wait .corre[data-solo]{animation:none!important}}
+/* pergunta compacta: o "Ouvir" fica pequeno, ao lado, e o quadro não cobre a cena */
+html body #ask{flex-direction:row!important;align-items:center;gap:12px;padding:8px 10px 10px 18px}
+html body #ask>div:not(#timer){flex:1;min-width:0}
+html body #ask #say{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;width:64px!important;height:auto!important;min-height:58px;margin:0;padding:5px 4px!important;border:0!important;border-radius:16px!important;background:var(--sun);box-shadow:0 4px 0 #d99a00;font-size:13px!important;font-weight:800;line-height:1.1}
+html body #ask #say::before{content:"🎧";display:block;font-size:22px!important;line-height:1.1}
+html body #ask #say[hidden]{display:none}
+/* mudança de fase e tutorial mais claros */
+#faixa{position:fixed;left:50%;top:38%;translate:-50% -50%;z-index:96;pointer-events:none;width:min(88vw,460px);padding:18px 22px;border-radius:26px;border:5px solid #fff;background:#0a5566;color:#fff;text-align:center;box-shadow:0 14px 40px #0006;animation:faixa 2.6s both}
+#faixa b{display:block;font:400 clamp(28px,7vw,40px)/1.1 var(--display,inherit);color:#ffd23f}#faixa span{font-weight:800;font-size:18px}
+@keyframes faixa{0%{opacity:0;scale:.7}12%,82%{opacity:1;scale:1}100%{opacity:0;scale:1.04}}
+.nf{display:block;font-size:11px;font-weight:800;color:#a85d00}.unid .onde{display:block;font-weight:800}
+.prox-fase{margin:6px 0 10px;padding:10px 14px;border-radius:16px;background:#e6f8ee;border:3px solid #2fbf71;color:#0b3d2a;font-weight:700}.prox-fase b{display:block;font-size:19px}
+#tut .passo{font-weight:800;font-size:14px;white-space:nowrap}
+.atalhos-t{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px}
+.atalhos-t button{min-height:46px;padding:0 18px;border:3px solid #fff;border-radius:99px;background:#fff6cf;color:#062c38;font:800 15px Figtree,sans-serif;box-shadow:0 4px 0 #0003}
+.combinado{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 auto 10px;max-width:520px;padding:10px 12px;border-radius:20px;background:#fff;color:#062c38;border:3px solid #7a6ff0}
+.combinado p{margin:0;flex:1;min-width:130px}.combinado small{display:block}.combinado button{min-height:44px;border:0;border-radius:14px;padding:0 14px;background:#ffd23f;color:#062c38;font:800 14px Figtree,sans-serif}.combinado .x{background:#eef4f5;min-width:44px;padding:0}
+#juntos{position:fixed;inset:0;z-index:130;overflow:auto;background:#062c38cc;padding:14px}#juntos[hidden]{display:none}
+#juntos .jt{max-width:720px;margin:0 auto;background:#fff;color:#062c38;border-radius:28px;padding:16px 18px 0}
+#juntos header{display:flex;justify-content:space-between;align-items:center;gap:10px}#juntos h2{margin:0}#juntos h3{font-size:17px;margin:14px 0 8px}
+#juntos header button{width:46px;height:46px;border:0;border-radius:50%;background:#eef4f5;font-size:20px;color:#062c38}
+#juntos .chips,#juntos .assuntos{display:flex;flex-wrap:wrap;gap:8px}#juntos .assuntos{flex-direction:column}
+#juntos .chips button,#juntos .assuntos button{min-height:46px;padding:8px 14px;border:3px solid #d5e7eb;border-radius:14px;background:#fff;color:#062c38;font:800 15px Figtree,sans-serif;text-align:left}
+#juntos button[aria-pressed=true]{border-color:#7a6ff0;background:#efedff}
+#juntos .assuntos i{display:inline-block;width:20px;height:20px;margin-right:10px;vertical-align:-4px;border:3px solid #9fb9bf;border-radius:6px}
+#juntos .assuntos [aria-pressed=true] i{background:#7a6ff0;border-color:#7a6ff0;box-shadow:inset 0 0 0 3px #fff}
+#juntos footer{position:sticky;bottom:0;background:#fff;padding:12px 0 16px}
+#juntos footer button{width:100%;min-height:58px;border:0;border-radius:18px;background:#ffd23f;color:#062c38;font:800 19px Figtree,sans-serif;box-shadow:0 5px 0 #d99a00}
+#juntos footer button:disabled{background:#e4ecee;box-shadow:none}
+@media(prefers-reduced-motion:reduce){#faixa{animation:none}}
+.trl .unid{flex-wrap:wrap}.unid .atalhos-t{width:100%;margin:2px 0 0;gap:8px}.unid .atalhos-t button{flex:1;min-width:130px;min-height:44px;padding:0 8px;box-shadow:none;font-size:14px;color:#062c38}
+.unid .combinado{width:100%;margin:0;max-width:none;text-align:left}.unid .combinado small{color:#062c38;opacity:1}.unid .combinado button{color:#062c38}
+.trl .unid>.atalhos-t,.trl .unid>.combinado{flex:0 0 100%;display:flex;text-shadow:none}.trl .unid>.combinado{color:#062c38;box-sizing:border-box}.trl .unid>.combinado p{text-shadow:none}.trl .unid>.combinado b{text-shadow:none;font-size:17px}
+/* cabeçalho enxuto: sobra tela para a trilha */
+.trl .unid{row-gap:6px}.trl .unid>.atalhos-t button{min-height:40px}
+.trl .unid>.combinado{padding:5px 6px 5px 10px;gap:6px;flex-wrap:nowrap}.trl .unid>.combinado p{flex:0 0 auto;min-width:0;line-height:1.15}.trl .unid>.combinado b{font-size:0}.trl .unid>.combinado b::before{content:"👨‍👩‍👧";font-size:18px}
+.trl .unid>.combinado button:not(.x){flex:1;min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}.trl .unid>.combinado .x{flex:none}.trl .unid>.combinado span{flex:1;font-weight:800}
+@media(max-width:600px){html body #ask{padding:6px 8px 8px 12px;gap:8px}html body #ask small{font-size:13px;line-height:1.3}html body #ask #say{width:56px!important}}
+#responsaveis .sobre a{display:inline-block;padding:10px 0;font-weight:800;color:#ffd23f}
