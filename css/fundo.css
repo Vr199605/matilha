@@ -172,3 +172,13 @@ html body #ask #say[hidden]{display:none}
 .trl .unid>.combinado button:not(.x){flex:1;min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}.trl .unid>.combinado .x{flex:none}.trl .unid>.combinado span{flex:1;font-weight:800}
 @media(max-width:600px){html body #ask{padding:6px 8px 8px 12px;gap:8px}html body #ask small{font-size:13px;line-height:1.3}html body #ask #say{width:56px!important}}
 #responsaveis .sobre a{display:inline-block;padding:10px 0;font-weight:800;color:#ffd23f}
+
+/* fichas com números (atividades de marcar) */
+#act .fichas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(460px,100%);align-self:center}
+#act .ficha{aspect-ratio:1;border:0;border-radius:50%;background:#ffc93c;box-shadow:inset 0 0 0 5px #fff,0 5px 0 #b98200;font:400 clamp(24px,8vw,38px)/1 "Bagel Fat One",sans-serif;color:#062c38;padding:0;position:relative}
+#act .ficha[aria-pressed=true]{background:#35bf8f;translate:0 -3px}
+#act .ficha.certa{background:#35bf8f}#act .ficha.errada{background:#ffb3a8;box-shadow:inset 0 0 0 5px #c0261a}#act .ficha.faltou{background:#fff3c4;box-shadow:inset 0 0 0 5px #1f7a58}#act .ficha.fora{background:#dfe8ea;box-shadow:inset 0 0 0 5px #fff;color:#4d6a73}
+#act .ficha.certa::after,#act .ficha.errada::after,#act .ficha.faltou::after{position:absolute;right:-2px;top:-4px;width:26px;height:26px;border-radius:50%;font:800 16px/26px sans-serif;color:#fff;background:#1f7a58;content:"✓"}
+#act .ficha.errada::after{content:"✕";background:#c0261a}#act .ficha.faltou::after{content:"!";background:#8a5a00}
+#act .conta{margin:0;text-align:center;font-weight:800;background:#062c38;color:#fff;border-radius:14px;padding:4px 14px;align-self:center}
+#act .confere{align-self:center}
