@@ -68,4 +68,4 @@ function caminhar(el,dx,dy){const h=el.querySelector('.heroi');if(!h||calmo())re
  el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:ms,easing:'ease-in-out'});h.classList.add('run');
  const t=setInterval(()=>{const r=h.getBoundingClientRect();if(!r.width)return;Juice.poeira(r.left+r.width/2,r.bottom-4);if(h.dataset.g!=='exploradora-6')Som.pouso()},190);
  setTimeout(()=>{clearInterval(t);h.classList.remove('run')},ms)}
-return{CHEFE,LISTA,ROTULO,quem,heroi,chefe,rosto,pre,caminhar,url}})();
+return{usa,CHEFE,LISTA,ROTULO,quem,heroi,chefe,rosto,pre,caminhar,url}})();

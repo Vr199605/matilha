@@ -24,8 +24,7 @@ function pinta(n,src){const v=atual;atual=n;
  const velhas=[...bg.querySelectorAll('.foto')],f=document.createElement('div');f.className='foto';f.style.backgroundImage=`url("${src}")`;bg.appendChild(f);
  if(v&&!calmo())f.animate([{opacity:0},{opacity:1}],{duration:550,easing:'ease'});
  setTimeout(()=>velhas.forEach(x=>x.remove()),v?600:0);
- bg.dataset.cena=n;B.dataset.cena=n;B.style.setProperty('--foto',`url("${new URL(src,location.href).href}")`);B.classList.add('com-foto');
- if(v&&v!==n&&!emJogo())corredor()}
+ bg.dataset.cena=n;B.dataset.cena=n;B.style.setProperty('--foto',`url("${new URL(src,location.href).href}")`);B.classList.add('com-foto');}
 function ver(){const p=$i('pista'),luta=!!(p&&!p.hidden&&p.classList.contains('boss'));if(B.classList.contains('chefao')!==luta)B.classList.toggle('chefao',luta);const n=cena(),src=url(n);if(src===pedido)return;pedido=src;
  baixa(src).then(()=>{if(pedido===src)pinta(n,src)},()=>{if(pedido!==src)return;pedido='';atual='';B.classList.remove('com-foto');B.style.removeProperty('--foto');bg.querySelectorAll('.foto').forEach(x=>x.remove())});
  /* só o atual e o próximo provável */

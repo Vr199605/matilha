@@ -279,3 +279,61 @@ html body #low #fb{max-height:52vh;overflow:auto}
 .ano-3d{display:block;width:100%;aspect-ratio:16/11;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 8px #0004}.ano-3d img,.ano-3d svg{width:100%;height:100%;object-fit:cover;display:block}
 
 .ano-p{border-bottom:1px solid #d9e8ec;padding:8px 0}.ano-p summary{cursor:pointer;min-height:36px}.ano-p summary span{display:block;font-size:14px}.ano-p ul{list-style:none;margin:6px 0;padding:0}.ano-p li{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+
+/* montar número: colunas na tela, com botões grandes */
+#act .montar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(460px,100%);align-self:center}#act .montar.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#act .montar section{background:#fffdf4;border-radius:18px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;border:4px solid #e2b56a;color:#062c38}
+#act .montar h4{margin:0;font-size:clamp(13px,4vw,17px)}#act .montar section>b{font:400 30px/1 "Bagel Fat One",sans-serif}
+#act .montar .pilha{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px;height:clamp(44px,9vh,80px);overflow:hidden;width:100%}
+#act .montar .c100 .pilha i{width:20px;height:20px;background:repeating-linear-gradient(90deg,#7a6ff0 0 3px,#fff 3px 4px);border-radius:3px}
+#act .montar .c10 .pilha i{width:8px;height:100%;max-height:44px;background:repeating-linear-gradient(#2f8fe8 0 3px,#fff 3px 4px);border-radius:3px}
+#act .montar .c1 .pilha i{width:15px;height:15px;background:#ffb300;border-radius:4px;box-shadow:0 2px 0 #b57c00}
+#act .montar button{width:100%;min-height:46px;border:0;border-radius:14px;font-weight:800;font-size:19px;color:#062c38}
+#act .montar .mais{background:#ffc93c;box-shadow:0 4px 0 #b98200}#act .montar .menos{background:#e4eef0;min-height:40px;font-size:16px}#act .montar button:disabled{opacity:.45}
+#act .montar section.certa{border-color:#1f7a58;background:#e4f8ee}#act .montar section.errada{border-color:#c0261a;background:#ffe4e0;position:relative}#act .montar section.errada::after{content:"✕";position:absolute;top:2px;right:6px;color:#c0261a;font-weight:800;font-size:22px}
+/* demonstrações do Descobrir: varetas soltas e separadas, uma a uma */
+.demo-v{display:flex;gap:22px;align-items:flex-end;justify-content:center;flex-wrap:wrap}.demo-v .dez{display:flex;gap:7px;padding:10px 12px 30px;border-radius:18px;background:#fff;position:relative}.demo-v .tres{display:flex;gap:9px}
+.graveto{width:11px;height:88px;border-radius:8px;background:#e8a24a;border:2px solid #7a4a17;opacity:0;animation:surge-x .3s var(--d) forwards}
+.demo-v em{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:800 14px Figtree,sans-serif;color:#062c38;opacity:0;animation:surge-x .4s var(--d) forwards}
+.demo-v .dez{outline:0 solid #d8412f;animation:amarra .5s 2.8s forwards}@keyframes amarra{to{outline-width:5px;gap:2px}}
+.demo-p{width:170px;height:170px;border-radius:50%;border:8px solid #e8a23d;background:#ffd36b;position:relative;overflow:hidden}.demo-p::before,.demo-p::after{content:"";position:absolute;background:#8a4f1d}.demo-p::before{left:calc(50% - 2px);top:0;bottom:0;width:4px}.demo-p::after{top:calc(50% - 2px);left:0;right:0;height:4px}.demo-p i{position:absolute;right:0;top:0;width:50%;height:50%;background:#e0518c;opacity:0;animation:surge-x .6s var(--d) forwards}
+@media(prefers-reduced-motion:reduce){.graveto,.demo-v em,.demo-p i{opacity:1;animation:none!important}}
+/* varetas para a criança juntar: claras e separadas */
+html body .feixe .bandeja>div{gap:10px}html body button.vara{width:26px;min-width:26px;height:64px;background:none;position:relative}html body button.vara::after{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:12px;border-radius:8px;background:#e8a24a;border:2px solid #7a4a17;box-sizing:border-box}
+html body i.vara{width:12px;height:52px;background:#e8a24a;border:2px solid #7a4a17;border-radius:8px}html body .feixe button.vara:nth-child(5n){margin-right:14px}
+
+.versao{font-size:12px;font-weight:700;opacity:.75;margin:4px 0}
+/* lista de jogadores: rosto em cima, nome embaixo */
+html body .kids button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;color:#062c38}.kids .rosto,.kids .rosto img{display:block;width:60px;height:60px}
+#who2{position:relative}#who2>.item-usa{position:absolute;left:22px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#5fc3ee;border:2px solid #fff;display:grid;place-items:center;font-style:normal}#who2>.item-usa svg{width:20px;height:19px}#who2>.item-usa b{font-size:11px}
+/* trilha: cabeçalho rola junto e o Continuar tem faixa própria, sem cobrir fase nenhuma */
+html body .trl .unid{position:static}
+html body.atHome #home{bottom:72px;scroll-padding-bottom:8px}#home .trl{padding-bottom:12px}
+html body.atHome::after{content:"";position:fixed;left:0;right:0;bottom:0;height:72px;background:#fff;box-shadow:0 -3px 10px #0002;z-index:39}body.atHome:has(#home[hidden])::after{display:none}
+html body .continuar,html body .continuar.some{left:12px;right:12px;bottom:10px;width:auto;max-width:460px;margin:0 auto;opacity:1;transform:none;pointer-events:auto;min-height:52px}
+html body.atHome #toast{bottom:82px!important}
+/* explorador ao lado do botão da fase atual, sem subir sobre estrelas e nomes */
+html body .ponto .mora{top:-2px;bottom:auto;width:50px;height:72px}html body .ponto .mora .heroi{width:48px;height:68px}html body .ponto .mora .item-usa{width:24px;min-width:24px;right:-6px}
+/* confete fica atrás das janelas */
+html body #fx{z-index:89}
+/* cenário da atividade: ilha clara e opaca, explorador grande, bandeira inteira */
+html body #pista:not(.boss){height:118px;overflow:hidden;background-color:#aee4ff;background-image:linear-gradient(#aee4ff,#e9f9ff 64%,#8fd66b 64%,#6fbf54)}
+html body #pista:not(.boss)::before{top:12px}
+html body #pista:not(.boss)::after{right:14px;bottom:28px;font-size:34px}
+html body #pista:not(.boss) .chao{background:linear-gradient(transparent 0 74%,#ffe29a 74%,#e8a765);height:100%}
+html body #pista:not(.boss) .heroiw,html body #pista:not(.boss) .heroiw .heroi{width:68px;height:96px}html body #pista:not(.boss) .heroiw{bottom:16px}
+html body #pista:not(.boss) #stars{left:8px;right:8px}
+@media(max-height:700px){html body #pista:not(.boss){height:90px}html body #pista:not(.boss) .heroiw,html body #pista:not(.boss) .heroiw .heroi{width:52px;height:72px}html body #pista:not(.boss) .heroiw{bottom:13px}html body #pista:not(.boss)::after{font-size:26px;bottom:22px}}
+#box,#box *{overflow-anchor:none}
+/* janela de resultado começa abaixo do cabeçalho */
+html body.play #box{padding-top:calc(var(--hb,62px) + 10px)!important}
+html body .ponto .mora{top:6px;height:66px}html body .ponto .mora .heroi{width:44px;height:62px}
+/* telas baixas: a atividade cabe inteira e a explicação não cobre o enunciado */
+@media(max-height:700px){
+ body.dom #act{gap:6px;padding:4px}
+ html body.dom #pista:not(.boss){height:66px}html body.dom #pista:not(.boss) .heroiw,html body.dom #pista:not(.boss) .heroiw .heroi{width:36px;height:50px}html body.dom #pista:not(.boss)::before{display:none}
+ #act .montar section{padding:3px;gap:2px;border-width:3px}#act .montar .pilha{height:22px}#act .montar .c10 .pilha i{width:6px}#act .montar .c100 .pilha i,#act .montar .c1 .pilha i{width:10px;height:10px}
+ #act .montar section>b{font-size:22px}#act .montar .mais{min-height:42px}#act .montar .menos{min-height:36px}
+ #act .montar~.conta{font-size:13px;line-height:1.25;padding:2px 10px}#act .montar~.confere{min-height:44px;padding:6px 22px;flex:none}#act .montar~.msg{display:none}
+ #hud:has(#low #fb) #pista,#hud:has(#low #fb) #act{display:none}
+}

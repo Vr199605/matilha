@@ -70,7 +70,7 @@ function licaoEspecial(tipo){const y=ano(),k=Meta.prep(norm(kid()));
  const ev=evento(),w=semana(),itens=ev[3].flatMap(t=>Mec.itens(t,y).slice(0,2));Mec.abrir({itens,onFim:r=>{const n=!k.ev[w];k.ev[w]=ev[2];if(n)k.sh+=15;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_(`Lembrança do evento ${ev[2]} no álbum e mais 15 conchas!`,`Event keepsake ${ev[2]} in your album and 15 more shells!`)+'<br>':'')+x.msg;return x}})}
 /* anel da meta do dia */
 const anel=k=>{const p=Math.min(1,Meta.prep(k).dg.n/Meta.META),C=(2*Math.PI*15).toFixed(1);return `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#d3e6ea" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#2fbf71" stroke-width="5" stroke-dasharray="${(p*C).toFixed(1)} ${C}" transform="rotate(-90 18 18)"/></svg><b>${p>=1?'✓':k.dg.n}</b>`};
-function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.L,cur=L[T0.atual],G0=112,hoje=dkey(),ev=evento(),w=semana();
+function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.L,cur=L[T0.atual],G0=132,hoje=dkey(),ev=evento(),w=semana();
  const nova=!!k.visto&&k.visto!==hoje;k.visto=hoje;
  const rev=Meta.vencidas(k)[0];
  const pts=L.map((_n,i)=>[[50,27,50,73][i%4],70+i*G0]),fimy=70+L.length*G0,all=[...pts,[50,fimy]],h=fimy+120;
@@ -110,7 +110,7 @@ function init(a){api=a;Meta.congela();addEventListener('click',e=>{const b=e.tar
  if(!b.closest('#home'))return;const k=kid(),y=ano();
  if(d.cont!==undefined&&k.resume)return api.resume();
  if(d.no!==undefined||d.cont!==undefined||d.chefe!==undefined){const T0=nos(y,materia(y)),i=d.no!==undefined?+d.no:d.cont!==undefined?T0.atual:T0.L.length;
-  if(i>=T0.L.length){if(T0.chefe.aberto)return api.boss(y);Hero.sfx.trip();return toast(_(`O chefão abre depois da fase ${T0.chefe.abre}. Faltam ${pl(T0.chefe.falta,'fase','fases')}.`,`The boss opens after stage ${T0.chefe.abre}. ${pl(T0.chefe.falta,'stage','stages')} to go.`))}
+  if(i>=T0.L.length){if(T0.chefe.aberto)return api.boss(y);Hero.sfx.trip();const faltam=T0.chefe.abre-T0.L.slice(0,T0.chefe.abre).filter(n=>n.feito).length;return avisa(_(`O chefão abre depois da fase ${T0.chefe.abre}. Você está na fase ${T0.atual+1}: faltam ${pl(faltam,'fase','fases')}.`,`The boss opens after stage ${T0.chefe.abre}. You are on stage ${T0.atual+1}: ${pl(faltam,'stage','stages')} to go.`))}
   const n=T0.L[i];if(!n.aberto){b.classList.add('treme');setTimeout(()=>b.classList.remove('treme'),400);Hero.sfx.trip();return toast(_(`Primeiro termine: ${nomeNo(T0.L[T0.atual])}`,`First finish: ${nomeNo(T0.L[T0.atual])}`))}
   delete k.pend;Hero.sfx.jump();abrir(n,y)}
  else if(d.rev){delete k.pend;api.play(d.rev)}

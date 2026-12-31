@@ -7,7 +7,7 @@ const mao='<span class="mao" aria-hidden="true">👆</span>';
 const ensure=()=>{if(P.cur)return kid();const id='k'+Date.now().toString(36);P.kids[id]=newKid(_('Explorador','Explorer'),COLS[0]);P.cur=id;save();return kid()};
 const talk=(t,pose)=>`<div class="fala-d">${Hero.body(kid(),pose)}<p>${t}</p></div>`;
 const STEPS=[
- ()=>{const t=_('Oi! Vamos recuperar as estrelas das ilhas!','Hi! Let’s bring back the island stars!');return[`${talk(t,'aceno')}<div class="ceu" aria-hidden="true">⭐ ⭐ ⭐</div><button class="b" data-tu="ir">${_('Vamos!','Let’s go!')}${mao}</button>`,t]},
+ ()=>{const t=_('Oi! Vamos recuperar as estrelas das ilhas!','Hi! Let’s bring back the island stars!');return[`${talk(t,'aceno')}<div class="ceu" aria-hidden="true">⭐ ⭐ ⭐</div><small class="versao">31/12 · v3</small><button class="b" data-tu="ir">${_('Vamos!','Let’s go!')}${mao}</button>`,t]},
  ()=>{const k=ensure(),t=_('Escolha quem você vai ser.','Choose who you will be.');return[`<h2>${t}</h2>${Meta.escolha(k)}${Meta.apelidos(k)}<button class="b comecar" data-tu="ir">${_('Começar aventura','Start the adventure')}</button>`,t]},
  ()=>{const t=_('Toque na ilha do seu ano.','Tap the island for your school year.');return[`<h2>${t}</h2><div class="ilhas-t">${YEARS.map((y,j)=>`<button data-ano="${j}"><span class="ano-3d">${typeof Fundo!=='undefined'?`<img src="public/fundos/ilha-${Fundo.ILHAS[j]}.webp" alt="">`:Home.art(j)}</span><b>${yn(j)}</b></button>`).join('')}</div>`,t]},
  ()=>{const t=_('Cada bolinha da trilha é uma brincadeira. Toque nela.','Each dot on the path is a game. Tap it.');return[`${talk(t)}<button class="porta bolinha" data-tu="ir">⭐<b>${_('Jogar','Play')}</b>${mao}</button>`,t]},

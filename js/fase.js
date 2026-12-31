@@ -19,7 +19,7 @@ function answer(s,ok,fast){const p=$$('pista');if(!p)return;const h=p.querySelec
  if(ok){Hero.act(h,!v&&s.st>=3?'yay':v?'atira':'jump',1000);Hero.sfx.jump();if(v){Hero.act(v,'dano');Hero.sfx.hit()}else{Hero.act(o,'some')}
   say(s.st>=2?(s.m==='quiz'?'x'+s.st+'! ':'')+_(`${s.st} seguidas!`,`${s.st} in a row!`):pick(_(['Consegui!','Isso!','Passei!'],['Got it!','Yes!','Made it!'])));
   if(fast&&!v){const f=p.querySelector('.fileira');f.innerHTML='🐚🐚🐚';f.style.left=Math.min(70,(s.i||0)*14)+'%';Hero.act(f,'pega',900);setTimeout(()=>f.innerHTML='',900)}
-  const r=h.getBoundingClientRect();Hero.fly(r.left+20,r.top,fast?5:2)}
+  }
  else{Hero.act(h,'trip',900);Hero.sfx.trip();if(v)Hero.act(v,'ri');say(pick(_(['Ops! Vamos de novo.','Quase!','Tropecei, mas levanto!'],['Oops! Again.','Almost!','I tripped, I’ll get up!'])))}
  if(!s.boss&&!s.gd&&!s.diag&&s.i===3)setTimeout(()=>say(_('Ponto de checagem! 🚩','Checkpoint! 🚩'),2200),1900)}
 /* mochila de poderes */

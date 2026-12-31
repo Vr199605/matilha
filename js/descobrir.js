@@ -10,6 +10,8 @@ const modelo=s=>s.k==='compara'&&!(s.o&&s.o.dec)?'jacare':s.k==='cake'||s.k==='f
 const need=id=>{const k=kid();return!P.nodesc&&!(k.dsc&&k.dsc[id])&&!(k.s[id]&&k.s[id].n)};
 const mark=id=>{const k=kid();(k.dsc=k.dsc||{})[id]=1;save()};
 const hint=id=>_(...ERRO[fam(SK[id].k)]);
+/* só dicas que ensinam algo; as genéricas não entram */
+const especifica=id=>/^(quant|comp|ordem|ligar)$/.test(fam(SK[id].k))?hint(id):'';
 const close=()=>{const e=el();e.hidden=true;e.innerHTML='';cur=null;if(window.speechSynthesis)speechSynthesis.cancel()};
 function frame(step,body,speak){const e=el();e.hidden=false;e.innerHTML=`<header><button data-dx="sair">✕ <span>${_('Sair','Close')}</span></button><ol aria-label="${_('Passo','Step')} ${step} / 4">${[1,2,3,4].map(i=>`<li class="${i<=step?'on':''}"></li>`).join('')}</ol><button data-dx="pular">${_('Pular','Skip')} ⏭</button></header><main>${body}</main>`;e.scrollTop=0;api.say(speak)}
 const talk=(t,pose='')=>`<div class="fala-d">${Hero.body(kid(),pose)}<p>${t}</p></div>`;
@@ -17,7 +19,16 @@ const talk=(t,pose='')=>`<div class="fala-d">${Hero.body(kid(),pose)}<p>${t}</p>
 function open(id,mode){const s=SK[id];cur={id,mode};const h=_(...HIST[s.y]),t=_(`Vamos descobrir: ${sn(id)}.`,`Let’s discover: ${sn(id)}.`);
  frame(1,`<div class="cena-ilha">${Home.art(s.y)}</div><h2>${sn(id)}</h2>${talk(`${h} <b>${t}</b>`,'aceno')}<button class="b" data-dx="mexer">${_('Me mostra!','Show me!')}</button>`,h+' '+t)}
 /* 2. conceito manipulável: primeiro mexe, depois dá o nome */
-function play2(){const id=cur.id,m=modelo(SK[id]);if(!m)return exemplo();M[m]()}
+function play2(){const m=modelo(SK[cur.id]);if(!m)return exemplo();if(!cur.viu){cur.viu=1;return demo(m)}M[m]()}
+/* demonstração animada das atividades de mexer: primeiro a criança assiste */
+function demo(m){const d=s=>`style="--d:${s}s"`,t=_('Primeiro, assista','First, watch');let corpo,fala;
+ if(m==='feixe'){fala=_('Dez varetas viram um feixe. Treze é um feixe de dez e três soltas.','Ten sticks make a bundle. Thirteen is one bundle of ten and three loose.');
+  corpo=`<div class="demo-v"><div class="dez">${Array.from({length:10},(_x,i)=>`<i class="graveto" ${d((.3+i*.22).toFixed(2))}></i>`).join('')}<em ${d(2.9)}>10 = ${_('1 feixe','1 bundle')}</em></div><div class="tres">${[0,1,2].map(i=>`<i class="graveto" ${d((3.5+i*.3).toFixed(2))}></i>`).join('')}</div></div><p class="ex-resp" ${d(4.5)}>13 = ${_('1 dezena e 3 unidades','1 ten and 3 ones')}</p>`}
+ else if(m==='jacare'){fala=_('Doze é maior que oito. A boca do sinal abre para o maior.','Twelve is greater than eight. The mouth of the sign opens to the bigger one.');
+  corpo=`<div class="ex-seq"><i ${d(.5)}>12</i><i ${d(1.2)}>&gt;</i><i ${d(1.9)}>8</i></div><p class="ex-resp" ${d(2.6)}>${_('12 é maior que 8','12 is greater than 8')}</p><p class="ex-why" ${d(3.2)}>${_('A boca do sinal abre para o número maior.','The mouth of the sign opens to the bigger number.')}</p>`}
+ else{fala=_('A pizza tem quatro partes iguais. Uma parte é um quarto.','The pizza has four equal parts. One part is one quarter.');
+  corpo=`<div class="demo-p"><i ${d(1.4)}></i></div><p class="ex-resp" ${d(2.6)}>1/4</p><p class="ex-why" ${d(3.2)}>${_('1 parte pintada de 4 partes iguais.','1 coloured part out of 4 equal parts.')}</p>`}
+ frame(2,`<h2>${t}</h2>${corpo}<button class="b ex-vai" ${d(m==='feixe'?5:3.6)} data-dx="vez">${_('Agora é a minha vez','Now it is my turn')}</button>`,`${t}. ${fala}`)}
 /* exemplo resolvido, mostrado passo a passo antes de cobrar */
 function exemplo(){const x=api.exemplo(cur.id);if(!x)return guided();const t=_('Olhe este exemplo resolvido','Watch this solved example');
  const seq=(String(x.why).match(/\d+(?:, \d+){2,}/)||[''])[0].split(', ').filter(Boolean).slice(0,8);let passo=0;const d=()=>`style="--d:${(.6+passo++*.55).toFixed(2)}s"`;
@@ -54,6 +65,6 @@ function bridge(id,mode){cur={id,mode};mark(id);const k=kid();(k.desc=k.desc||{}
  frame(4,`<div class="cena-ilha">${Home.art(SK[id].y)}</div>${talk(t,'yay')}<button class="b" data-dx="fase">${_('Vamos!','Let’s go!')} ▶</button>`,t);Hero.sfx.win()}
 function init(a){api=a;el().addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b||!cur)return;const d=b.dataset.dx,{id,mode}=cur;
  if(d==='sair')return close();if(d==='pular'){mark(id);close();return api.start(id,mode)}
- if(d==='mexer'){round=0;cur.ok=0;play2()}else if(d==='rodada'){round=1;cur.ok=0;play2()}else if(d==='tentar')guided();else if(d==='servir')cur.serve();else if(d==='fase'){close();api.start(id,mode)}});
+ if(d==='mexer'){round=0;cur.ok=0;play2()}else if(d==='vez')play2();else if(d==='rodada'){round=1;cur.ok=0;play2()}else if(d==='tentar')guided();else if(d==='servir')cur.serve();else if(d==='fase'){close();api.start(id,mode)}});
  addEventListener('popstate',()=>{if(!el().hidden)close()})}
-return{init,need,open,bridge,hint,close,mark,modelo}})();
+return{init,need,open,bridge,hint,especifica,close,mark,modelo}})();
