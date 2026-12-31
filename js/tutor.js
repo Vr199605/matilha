@@ -1,6 +1,6 @@
 /* Ilhas do Saber · tutorial de abertura: curto, falado, pulável e repetível pelo botão "?" */
 const Tutor=(()=>{
-let api,i=0,auto=false;
+let api,i=0,semEscolha=false;
 const el=()=>document.getElementById('tut');
 const mao='<span class="mao" aria-hidden="true">👆</span>';
 /* a primeira vez cria um explorador sem pedir nenhum dado */
@@ -15,10 +15,10 @@ const STEPS=[
  ()=>{const t=_('Toque na fase e veja você caminhar até ela.','Tap the stage and watch yourself walk there.');return[`<h2>${t}</h2><div class="mini"><span class="andar">${Hero.body(kid())}</span><button class="alvo" data-tu="andar" aria-label="${_('Fase 1','Stage 1')}">⭐${mao}</button></div>`,t]},
  ()=>{const t=_('Primeiro desafio: quanto é 1 + 1?','First challenge: what is 1 + 1?');return[`${talk(t)}<div class="um"><span>🐚</span> + <span>🐚</span></div><button class="b grande" data-tu="acertou">2${mao}</button>`,t]},
  ()=>{const t=_('Você ganhou 10 conchas! Elas ficam aqui em cima e liberam chapéus e poderes.','You won 10 shells! They live up here and unlock hats and power-ups.'),t2=_('No quiz, cada ❤️ é uma chance. Cada ⭐ é uma resposta na pista.','In the quiz each ❤️ is one try. Each ⭐ is one answer on the track.');return[`${talk(t,'yay')}<p class="nota">${t2}</p><p class="nota pq">${Fase.RULE()}</p><button class="b" data-tu="ir">${_('Entendi!','Got it!')}</button>`,t+' '+t2]}];
-function draw(){const[html,fala]=STEPS[i](),e=el();e.innerHTML=`<header><ol aria-label="${i+1} / ${STEPS.length}">${STEPS.map((_x,j)=>`<li class="${j<=i?'on':''}"></li>`).join('')}</ol><span class="passo">${_('Passo','Step')} ${i+1} ${_('de','of')} ${STEPS.length}</span><button data-tu="pular">${_('Pular','Skip')} ⏭</button></header><main>${html}</main>`;e.hidden=false;e.scrollTop=0;api.say(fala);document.body.classList.toggle('t-hud',i===6)}
-function close(finish){el().hidden=true;el().innerHTML='';document.body.classList.remove('t-hud');if(window.speechSynthesis)speechSynthesis.cancel();P.tut=1;ensure();save();api.done(finish)}
-const go=()=>{if(++i>=STEPS.length)close(true);else draw()};
-function open(){i=0;draw()}
+function draw(){const[html,fala]=STEPS[i](),e=el(),tot=STEPS.length-(semEscolha?1:0),n=i+1-(semEscolha&&i>1?1:0);e.innerHTML=`<header><ol aria-label="${n} / ${tot}">${Array.from({length:tot},(_x,j)=>`<li class="${j<n?'on':''}"></li>`).join('')}</ol><span class="passo">${_('Passo','Step')} ${n} ${_('de','of')} ${tot}</span><button data-tu="pular">${_('Pular','Skip')} ⏭</button></header><main>${html}</main>`;e.hidden=false;e.scrollTop=0;api.say(fala);document.body.classList.toggle('t-hud',i===6)}
+function close(finish){el().hidden=true;el().innerHTML='';document.body.classList.remove('t-hud');if(window.speechSynthesis)speechSynthesis.cancel();P.tut=1;ensure().tut=1;save();api.done(finish)}
+const go=()=>{if(++i===1&&semEscolha)i++;if(i>=STEPS.length)close(true);else draw()};
+function open(recem){semEscolha=recem===true;i=0;draw()}
 function init(a){api=a;el().addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=kid();
  if(d.tu==='pular')return close(false);
  if(d.pg){k.pg=d.pg;Hero.sfx.jump();save();Meta.marca(el(),'pg',d.pg);return}
@@ -30,6 +30,6 @@ function init(a){api=a;el().addEventListener('click',e=>{const b=e.target.closes
  else if(d.tu==='acertou'){k.sh+=10;save();Hero.sfx.win();const r=b.getBoundingClientRect();b.disabled=true;go();Hero.fly(r.left,r.top,6);Home.topbar()}
  else if(d.tu==='ir')go()});
  document.getElementById('ajuda').addEventListener('click',open);
- if(!P.tut&&!Object.keys(kid().s||{}).length&&!location.hash)open()}
+ if(!(P.cur?kid().tut||P.tut:P.tut)&&!Object.keys(kid().s||{}).length&&!/atividade|painel/.test(location.hash))open()}
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 return{init,open,close}})();
