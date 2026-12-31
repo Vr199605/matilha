@@ -5,7 +5,7 @@ const CHEFE=['chefao-praia-caranguejo','chefao-farol-polvo','chefao-relogio-coru
 /* largura real de cada recorte, para não pedir ampliação que não existe */
 const LISTA=['capitao','capita','explorador-3','exploradora-3','explorador-4','exploradora-4','explorador-5','exploradora-5','explorador-6','exploradora-6'];
 const ROTULO={capitao:['Capitão','Captain boy'],capita:['Capitã','Captain girl']};
-LISTA.slice(2).forEach(g=>{const n=g.split('-')[1],f=g.startsWith('exploradora');ROTULO[g]=[(f?'Exploradora ':'Explorador ')+n,'Explorer '+(f?'girl ':'boy ')+n]});
+['Theo','Nina','Davi','Lia','Léo','Mel','Caio','Duda'].forEach((n,i)=>{ROTULO[LISTA[i+2]]=[n,n]});
 const ALT={
  'explorador-3':['Explorador de cabelo crespo e chapéu, acenando com uma concha','Explorer boy with curly hair and a hat, waving with a shell'],
  'exploradora-3':['Exploradora de cabelo cacheado com laço, acenando com uma concha','Explorer girl with curly hair and a bow, waving with a shell'],

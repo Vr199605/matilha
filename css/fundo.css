@@ -275,3 +275,5 @@ html body #low #fb{max-height:52vh;overflow:auto}
 #var .quadro-r{min-width:130px;min-height:64px;border:4px dashed #062c38;border-radius:18px;background:#fff;font-weight:800;font-size:28px;color:#062c38}#var .quadro-r.over{background:#ffe58a}
 #var .fichas-v{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#var .chip{min-width:72px;min-height:58px;border:0;border-radius:18px;background:#ffc93c;box-shadow:0 5px 0 #b98200;font-weight:800;font-size:22px;padding:6px 14px;color:#062c38;touch-action:none;cursor:grab;position:relative}#var .chip.sel{outline:4px solid #062c38}#var .chip.drag{z-index:9}
 #var.vf>div{display:flex;gap:12px}#var.vf button{min-width:130px;min-height:64px;border:0;border-radius:20px;font-weight:800;font-size:22px;color:#062c38;box-shadow:0 5px 0 #0003}#var [data-vf="1"]{background:#7fe0b4}#var [data-vf="0"]{background:#ffb3a8}
+
+.ano-3d{display:block;width:100%;aspect-ratio:16/11;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 8px #0004}.ano-3d img,.ano-3d svg{width:100%;height:100%;object-fit:cover;display:block}
