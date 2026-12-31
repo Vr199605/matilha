@@ -187,3 +187,11 @@ html body #ask #say[hidden]{display:none}
 #choices.op{grid-template-columns:repeat(2,minmax(0,1fr));width:min(460px,94vw)}#choices.op button{font-size:clamp(18px,5.4vw,24px);padding:8px 6px;line-height:1.15;overflow-wrap:anywhere;color:#062c38}
 /* aviso de fase: fica no alto, sobre a pista, sem cobrir o enunciado */
 html body #faixa{top:58px;translate:-50% 0;padding:6px 14px;border-width:3px;border-radius:18px;line-height:1.2}html body #faixa b{font-size:22px}html body #faixa span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* trava dos adultos */
+body:not(.pais-ok) #responsaveis>.in{visibility:hidden}
+#trava{position:fixed;inset:0;z-index:105;background:#083f4ff2;display:grid;place-items:center;padding:16px;overflow:auto}#trava[hidden]{display:none}
+#trava>div{background:#fff;color:#062c38;border-radius:26px;padding:24px;width:min(380px,100%);text-align:center;display:grid;gap:14px;justify-items:center}#trava h2{font-size:30px;margin:0;color:#062c38}#trava p{margin:0;font-weight:700;color:#062c38}
+#trava form{display:grid;gap:10px;justify-items:center}#trava label{font-weight:800;font-size:22px}#trava input{width:120px;text-align:center;font:800 28px/1 inherit;border:3px solid #062c38;border-radius:16px;padding:10px}
+#trava .segura{position:relative;overflow:hidden;width:150px;height:150px;border-radius:50%;border:0;background:#ffc93c;font-weight:800;font-size:22px;color:#062c38;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 6px 0 #b98200}
+#trava .segura::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:#35bf8f}#trava .segura.vai::before{height:100%;transition:height 3s linear!important}#trava .segura span{position:relative}
