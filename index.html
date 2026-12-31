@@ -82,6 +82,11 @@ footer{background:var(--deep);color:#cfe9ee;font-size:15px;padding:24px 0 104px;
 .flutua.fora{opacity:0;visibility:hidden}
 .flutua svg{width:34px;height:34px;fill:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.turma img{animation:none}.btn{transition:none}}
+
+ /* barra clara e personagens inteiros já na primeira tela */
+ nav{background:#fff!important;color:#062c38!important;box-shadow:0 2px 10px #0002}nav strong,nav a:not(.b):not([class*=btn]){color:#062c38!important}
+ header{min-height:calc(100svh - 66px)!important}.turma img{height:clamp(110px,22svh,300px)!important}
+ @media(max-width:600px){header h1{font-size:clamp(30px,9vw,42px)!important;margin-top:0}header p{font-size:15.5px!important;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -90,7 +95,7 @@ footer{background:var(--deep);color:#cfe9ee;font-size:15px;padding:24px 0 104px;
 <picture><source media="(max-width:600px)" srcset="public/fundos/fundo-arquipelago-800.webp"><source media="(max-width:1280px)" srcset="public/fundos/fundo-arquipelago-1280.webp"><img src="public/fundos/fundo-arquipelago-1920.webp" alt="" fetchpriority="high"></picture>
 <div class="w txt"><h1>Estudar vira aventura de ilha em ilha</h1>
 <p>Um jogo educativo da Pré-escola ao 6º ano. A criança escolhe um explorador, segue a trilha e aprende jogando. Você acompanha e estuda junto.</p>
-<div class="acoes"><a class="btn" href="jogar.html">Começar a jogar</a><a class="btn zap" href="https://wa.me/5521970184009?text=Ol%C3%A1%2C%20Victor%21%20Conheci%20as%20Ilhas%20do%20Saber%20e%20quero%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>
+<div class="acoes"><a class="btn" href="jogar.html">Começar a jogar</a></div></div>
 <div class="turma"><img src="public/personagens/explorador-3-512.webp" srcset="public/personagens/explorador-3-256.webp 256w,public/personagens/explorador-3-512.webp 512w" sizes="(max-width:600px) 25vw,200px" alt="Explorador de cabelo crespo acenando"><img src="public/personagens/capita-512.webp" srcset="public/personagens/capita-256.webp 256w,public/personagens/capita-512.webp 512w" sizes="(max-width:600px) 25vw,200px" alt="Capitã acenando"><img src="public/personagens/capitao-512.webp" srcset="public/personagens/capitao-256.webp 256w,public/personagens/capitao-512.webp 512w" sizes="(max-width:600px) 25vw,200px" alt="Capitão acenando"><img src="public/personagens/exploradora-6-512.webp" srcset="public/personagens/exploradora-6-256.webp 256w,public/personagens/exploradora-6-512.webp 512w" sizes="(max-width:600px) 25vw,200px" alt="Exploradora em cadeira de rodas acenando"></div>
 </header>
 <main>
