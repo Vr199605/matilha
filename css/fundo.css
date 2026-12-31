@@ -277,3 +277,5 @@ html body #low #fb{max-height:52vh;overflow:auto}
 #var.vf>div{display:flex;gap:12px}#var.vf button{min-width:130px;min-height:64px;border:0;border-radius:20px;font-weight:800;font-size:22px;color:#062c38;box-shadow:0 5px 0 #0003}#var [data-vf="1"]{background:#7fe0b4}#var [data-vf="0"]{background:#ffb3a8}
 
 .ano-3d{display:block;width:100%;aspect-ratio:16/11;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 8px #0004}.ano-3d img,.ano-3d svg{width:100%;height:100%;object-fit:cover;display:block}
+
+.ano-p{border-bottom:1px solid #d9e8ec;padding:8px 0}.ano-p summary{cursor:pointer;min-height:36px}.ano-p summary span{display:block;font-size:14px}.ano-p ul{list-style:none;margin:6px 0;padding:0}.ano-p li{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
