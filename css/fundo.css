@@ -213,3 +213,6 @@ body:has(#box:not([hidden])) #toast{top:auto!important;bottom:10px!important}
 #box>div{position:relative}.fecha-e{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#d5f0f5;font-weight:800;font-size:18px;color:#062c38;z-index:2}
 
 .portao{display:block;font-weight:800;font-size:13px}
+
+/* ilhas: nada de cadeado falso; é recomendação */
+html body .ilha.fechada .cena-ilha{filter:saturate(.6)}.ilha .rot .prog{display:block}.ilha .rot .depois{display:block;background:#ffe08a;color:#062c38;border-radius:8px;padding:0 6px;font-weight:800}
