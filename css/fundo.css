@@ -182,3 +182,8 @@ html body #ask #say[hidden]{display:none}
 #act .ficha.errada::after{content:"✕";background:#c0261a}#act .ficha.faltou::after{content:"!";background:#8a5a00}
 #act .conta{margin:0;text-align:center;font-weight:800;background:#062c38;color:#fff;border-radius:14px;padding:4px 14px;align-self:center}
 #act .confere{align-self:center}
+
+/* alternativas de texto na tela */
+#choices.op{grid-template-columns:repeat(2,minmax(0,1fr));width:min(460px,94vw)}#choices.op button{font-size:clamp(18px,5.4vw,24px);padding:8px 6px;line-height:1.15;overflow-wrap:anywhere;color:#062c38}
+/* aviso de fase: fica no alto, sobre a pista, sem cobrir o enunciado */
+html body #faixa{top:58px;translate:-50% 0;padding:6px 14px;border-width:3px;border-radius:18px;line-height:1.2}html body #faixa b{font-size:22px}html body #faixa span{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

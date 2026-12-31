@@ -52,8 +52,8 @@ const fn=(k,n)=>_(FN[k][n===1?0:1],FN[k][n===1?2:3]);
 /* distratores numéricos sem repetição */
 const near=(a,n,st=1,min=0)=>{const s=new Set([a]);let k=0;while(s.size<n&&k++<200){const v=a+st*pick([-3,-2,-1,1,2,3]);if(v>=min)s.add(v)}for(let v=a+1;s.size<n;v++)s.add(v);return shuf([...s])};
 /* alternativas como blocos 3D flutuantes */
-const blk=(g,q,O,ans,o={})=>{const n=O.length,z=o.z??2.3,y=o.y??1,H=o.h??.78,W=O.map(s=>Math.max(1.35,String(s).length*H*.42+.7)),gap=.4,tot=W.reduce((a,b)=>a+b)+gap*(n-1),k=Math.min(1,11/tot);let x=-tot*k/2;
- O.forEach((s,i)=>{const w=W[i]*k,b=G(g,x+w/2,y,z),c=CO[(i+(o.c||0))%4===1?5:(i+(o.c||0))%4===0?2:(i+(o.c||0))%4===2?4:3];x+=w+gap*k;add(b,rbox(w,1.3*k,.75,.24),M(c,1,0,.3));txt(b,s,0,.2*k,.62,H*k*1.12,'#fff',null);pop(b,.15+i*.07);q.f.push(t=>b.position.y=y+Math.sin(t*2+i*1.3)*.07);tap(q,b,()=>q.pick(s===ans));if(s===ans)q.star=b});q.w=Math.max(q.w,Math.min(11.6,tot*k+.8))};
+/* alternativas como botões na tela: em 3D saíam cortadas nas bordas do celular */
+const blk=(g,q,O,ans)=>{q.op={O,ans};q.solve=()=>q.pick(true)};
 /* expressão em cubos grandes */
 const board=(g,P,y=2.5,z=-1.4,c=0x3fa7ff)=>{const W=P.map(s=>Math.max(1.1,String(s).length*.52+.55)),t=W.reduce((a,b)=>a+b)+.18*(P.length-1),k=Math.min(1,10.4/t);let x=-t*k/2;P.forEach((s,i)=>{const w=W[i]*k,o='+−×÷=()<>:?'.includes(s)&&s!=='?',b=G(g,x+w/2,y,z);x+=w+.18*k;if(!o)add(b,rbox(w,1.35*k,.6,.2),M(s==='?'?0xffc93c:c,1,0,.35));txt(b,s,0,.08*k,.5,1.02*k,'#fff',null);pop(b,i*.05)});[-1,1].forEach(s=>add(g,cyl(.09,.12,y-.6*k),0xc98b52,s*Math.min(4.6,t*k/2-.4),(y-.6*k)/2,z))};
 const scatter=(g,n,f,w=9,d=3)=>{const c=Math.min(n,Math.max(3,Math.ceil(Math.sqrt(n*w/d)))),r=Math.ceil(n/c);for(let i=0;i<n;i++)pop(f((i%c-(Math.min(c,n-(i/c|0)*c)-1)/2)*Math.min(1.35,w/c)+(Math.random()-.5)*.25,((i/c|0)-(r-1)/2)*Math.min(1.1,d/r),i),i*.03)};
