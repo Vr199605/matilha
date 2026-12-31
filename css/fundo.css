@@ -195,3 +195,17 @@ body:not(.pais-ok) #responsaveis>.in{visibility:hidden}
 #trava form{display:grid;gap:10px;justify-items:center}#trava label{font-weight:800;font-size:22px}#trava input{width:120px;text-align:center;font:800 28px/1 inherit;border:3px solid #062c38;border-radius:16px;padding:10px}
 #trava .segura{position:relative;overflow:hidden;width:150px;height:150px;border-radius:50%;border:0;background:#ffc93c;font-weight:800;font-size:22px;color:#062c38;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 6px 0 #b98200}
 #trava .segura::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:#35bf8f}#trava .segura.vai::before{height:100%;transition:height 3s linear!important}#trava .segura span{position:relative}
+
+/* item do explorador: sempre visível, ao lado do personagem */
+:where(.pimg){position:relative}
+.pimg>.item-usa{position:absolute;right:-10%;top:-6%;width:52%;max-width:64px;min-width:22px;aspect-ratio:1;border-radius:50%;background:#5fc3ee;border:3px solid #fff;box-shadow:0 2px 8px #0005;display:grid;place-items:center;font-style:normal;z-index:2;pointer-events:none}
+.pimg>.item-usa svg{width:86%!important;height:86%!important;display:block}.pimg>.item-usa b{position:absolute;left:-18%;bottom:-18%;font-size:14px;line-height:1}.pimg>.item-usa b:only-child{position:static;font-size:18px}
+#hats button>.pimg{display:block;width:84px;height:118px}#hats button>.pimg img{width:100%;height:100%;object-fit:contain}
+.provar{display:flex;justify-content:center;margin-top:12px}.provar .pimg{width:110px;height:155px}.provar img{width:100%;height:100%;object-fit:contain}
+.conchas-f{margin:10px 0 0;font-weight:800;font-size:19px}.conchas-f small{display:block;font-weight:600;font-size:14px}#fb .mais{margin:4px 0 0;font-weight:800}
+#marcos{display:none!important}
+
+/* janela de resultado: nunca nasce cortada no topo; o aviso fica embaixo */
+html body #box{display:flex;flex-direction:column;align-items:center}html body #box>div{margin:auto 0;flex:none}
+html body #toast{top:auto;bottom:max(12px,env(safe-area-inset-bottom));z-index:95}
+body:has(#box:not([hidden])) #toast{top:auto!important;bottom:10px!important}

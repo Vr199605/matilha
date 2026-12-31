@@ -42,7 +42,7 @@ const subs=(m,y)=>SUB.map((_,u)=>u).filter(u=>shows(kid(),u,y)&&list(m,y,u).leng
 const mem=()=>{const k=kid();return k.hm||(k.hm={y:k.hist[0]&&SK[k.hist[0].id]?SK[k.hist[0].id].y:1,u:-1})};
 const route=()=>location.hash.startsWith('#/')?location.hash.slice(2):location.hash?'painel/'+location.hash.slice(1):'';
 const hits=()=>okAll(kid()),left=()=>5-hits()%5;
-const premio=()=>`<div class="premio">${_(`Faltam ${pl(left(),'acerto','acertos')} para o próximo prêmio: +5 conchas 🐚`,`${pl(left(),'more right answer','more right answers')} to your next prize: +5 shells 🐚`)}<span>${[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('')}</span></div>`;
+const premio=()=>`<div class="premio">${_(`Série de 5 acertos`,`Streak of 5`)}<span>${[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('')}</span></div>`;
 /* barra fixa do jogo */
 function topbar(){const k=kid();$('who2').innerHTML=`${Pers.rosto(k)}<span class="nm">${esc(kname())}</span>`;$('who2').setAttribute('aria-label',_('Jogadores','Players'));
  $('tnv').innerHTML=`${Ico('estrela')} ${_('Nv','Lv')} ${lvl(k.p)}`;$('tsh').innerHTML=`${Ico('concha')} ${k.sh}`;$('tsq').innerHTML=`${Ico('fogo')} ${streak(norm(k))}`;$('tsq').title=_('dias seguidos','days in a row');

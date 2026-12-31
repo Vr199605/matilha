@@ -1,9 +1,9 @@
 /* Ilhas do Saber · durante a fase: pista com o personagem, poderes, chefão, economia e botões acessíveis */
 const Fase=(()=>{
-const RULE=()=>_('Conchas: +2 por acerto, +3 se for rápido, +3, +5 ou +8 no combo, +5 a cada 5 acertos e +50 ao vencer um chefão.','Shells: +2 per right answer, +3 if you are quick, +3, +5 or +8 on combos, +5 every 5 right answers and +50 for beating a boss.');
+const RULE=()=>_('Conchas: +2 por acerto, +5 ao concluir a fase, +2 se não errar nada e +20 ao vencer um chefão.','Shells: +2 per right answer, +5 for finishing the stage, +2 with no mistakes and +20 for beating a boss.');
 /* obstáculo desenhado, na cor de cada ilha */
 const OBST=['#ff6f59','#3f6fb0','#c07a48','#7fae3a','#e0518c','#ff8a1f','#8f6fe0'].map(c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 5 11l5-6 7 2 5 9v6z" fill="${c}" stroke="#062c38" stroke-width="1.8" stroke-linejoin="round"/><g fill="#fff"><circle cx="9.5" cy="13" r="2.6"/><circle cx="15.5" cy="13" r="2.6"/></g><g fill="#062c38"><circle cx="10" cy="13.4" r="1.2"/><circle cx="15" cy="13.4" r="1.2"/><path d="M6.5 9.5l5 1.8M18.500 9.500l-5 1.800M9 19h7" stroke="#062c38" stroke-width="1.6" stroke-linecap="round"/></g></svg>`);
-const PW=[['escudo','escudo',15,['Escudo de coração','Heart shield'],['Protege 1 coração no quiz.','Protects 1 heart in the quiz.']],['dica','lampada',10,['Dica','Hint'],['Tira duas respostas erradas.','Removes two wrong answers.']],['tempo','relogio',10,['Mais tempo','Extra time'],['Ganha 15 segundos no quiz.','15 more seconds in the quiz.']],['ima','ima',20,['Ímã de conchas','Shell magnet'],['Cada acerto vale 2 conchas a mais.','Each right answer gives 2 more shells.']]];
+const PW=[['escudo','escudo',15,['Escudo de coração','Heart shield'],['Protege 1 coração no quiz.','Protects 1 heart in the quiz.']],['dica','lampada',10,['Dica','Hint'],['Tira duas respostas erradas.','Removes two wrong answers.']],['tempo','relogio',10,['Mais tempo','Extra time'],['Ganha 15 segundos no quiz.','15 more seconds in the quiz.']],['ima','ima',20,['Ímã de conchas','Shell magnet'],['Cada acerto vale 1 concha a mais.','Each right answer gives 1 more shell.']]];
 let api,shown='';
 const $$=i=>document.getElementById(i);
 function scene(){const p=$$('pista');p.innerHTML=`<div id="fala"></div><div class="chao"><div id="stars"></div><span class="heroiw"></span><span class="obst"></span><span class="fileira"></span></div>`}
@@ -23,7 +23,7 @@ function answer(s,ok,fast){const p=$$('pista');if(!p)return;const h=p.querySelec
  else{Hero.act(h,'trip',900);Hero.sfx.trip();if(v)Hero.act(v,'ri');say(pick(_(['Ops! Vamos de novo.','Quase!','Tropecei, mas levanto!'],['Oops! Again.','Almost!','I tripped, I’ll get up!'])))}
  if(!s.boss&&!s.gd&&!s.diag&&s.i===3)setTimeout(()=>say(_('Ponto de checagem! 🚩','Checkpoint! 🚩'),2200),1900)}
 /* mochila de poderes */
-const own=k=>{k.own=k.own||[];HATS.forEach((h,i)=>{if(k.sh>=h[1]&&!k.own.includes(i))k.own.push(i)});return k.own};
+const own=k=>{k.own=k.own||[];[0,k.hat||0].forEach(i=>{if(!k.own.includes(i))k.own.push(i)});return k.own};
 function bag(s){if(!s||s.rx||s.gd)return;const k=kid(),box=$$('ask2');const can=id=>id==='escudo'?s.m==='quiz'&&!s.shield:id==='tempo'?s.m==='quiz':id==='ima'?!s.mag:api.canHint();
  box.hidden=false;box.innerHTML=`<div><h2>${Ico('presente')} ${_('Poderes','Power-ups')}</h2><p>${_('Você tem','You have')} ${Ico('concha')} ${k.sh}</p><div class="poderes">${PW.map(([id,e,c,n,d])=>`<button class="b w" data-pw="${id}" ${k.sh<c||!can(id)?'disabled':''}><span>${Ico(e)}</span><b>${_(...n)}</b><small>${!can(id)?_('Não vale aqui ou já está ligado','Not available here or already on'):k.sh<c?_(`Faltam ${c-k.sh} conchas`,`${c-k.sh} shells to go`):_(...d)}</small><em>${Ico('concha')} ${c}</em></button>`).join('')}</div><button class="b" data-no>${_('Voltar','Back')}</button></div>`;
  box.querySelector('[data-no]').onclick=()=>box.hidden=true;

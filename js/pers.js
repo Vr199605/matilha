@@ -53,7 +53,9 @@ function atualizar(el){if(el.classList.contains('falha'))return;const img=el.fir
 const vistos=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.dataset.vivo=1;atualizar(e.target)}}),{rootMargin:'200px'});
 const olha=n=>{if(n.nodeType!==1)return;if(n.classList.contains('pimg'))vistos.observe(n);n.querySelectorAll('.pimg').forEach(e=>vistos.observe(e))};
 new MutationObserver(L=>{for(const m of L){if(m.type==='childList')m.addedNodes.forEach(olha);else if(m.target.classList.contains('pimg')&&m.target.dataset.vivo&&!m.target.dataset.boss)atualizar(m.target)}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span class="heroi pimg ${pose}" data-g="${g}" ${extra}><img alt="${esc(_(...ALT[n]))}" draggable="false" decoding="async"></span>`};
+/* chapéu ou acessório escolhido aparece ao lado do explorador */
+const usa=k=>{if(!k)return '';const h=k.hat>0&&typeof HATS!=='undefined'&&HATS[k.hat],a=k.ac&&typeof Meta!=='undefined'&&Meta.ACESS.find(x=>x[0]===k.ac);if(!h&&!a)return '';return `<i class="item-usa" role="img" aria-label="${_('Usando','Wearing')}: ${[h&&_(...h[0]),a&&_(...a[2])].filter(Boolean).join(', ')}">${h?`<svg viewBox="16 4 68 62">${h[2]}</svg>`:''}${a?`<b>${a[1]}</b>`:''}</i>`};
+const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span class="heroi pimg ${pose}" data-g="${g}" ${extra}><img alt="${esc(_(...ALT[n]))}" draggable="false" decoding="async">${usa(k)}</span>`};
 const chefe=(y,mood='')=>`<span class="vilao pimg ${mood}" data-boss="${y}"><img alt="${esc(_(...ALT[CHEFE[y]]))}" draggable="false" decoding="async"></span>`;
 const rosto=(k,h)=>`<span class="rosto"><img src="${DIR}${quem(k)}-rosto.webp" alt="${esc(_(...ALT[quem(k)]))}" draggable="false" onerror="this.parentNode.outerHTML=Hero.face(kid(),kid().hat)"></span>`;
 /* só o que a tela atual vai usar */

@@ -11,7 +11,7 @@ const META=15;
 const dia=()=>dkey(),soma=(k,n)=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
 const prep=k=>{k.sp=k.sp||{};k.cr=k.cr||{};k.rv=k.rv||{};k.dd=k.dd||{};k.ev=k.ev||{};k.fig=k.fig||[];k.fz=k.fz||{};if(!k.dg||k.dg.d!==dia())k.dg={d:dia(),n:0};return k};
 /* cada resposta conta para a meta; erro entra na revisão dos próximos dias */
-function answer(ok,id){const k=prep(norm(kid()));if(ok){k.dg.n++;k.log[dia()]=k.log[dia()]||{};if(k.dg.n===META){k.sh+=10;toast(_('Meta do dia cumprida! Mais 10 conchas.','Daily goal reached! 10 more shells.'));Hero.sfx.win()}}
+function answer(ok,id){const k=prep(norm(kid()));if(ok){k.dg.n++;k.log[dia()]=k.log[dia()]||{};if(k.dg.n===META){toast(_('Meta do dia cumprida!','Daily goal reached!'));Hero.sfx.win()}}
  else if(id&&SK[id])k.rv[id]={due:soma(k,1),n:0}}
 /* congelamento: um único dia perdido por semana não quebra a sequência */
 function congela(){const k=prep(norm(kid())),d=n=>soma(k,-n);if(!k.log[d(1)]&&!k.fz[d(1)]&&(k.log[d(2)]||k.fz[d(2)])&&!Object.keys(k.fz).some(x=>x>d(7))){k.fz[d(1)]=1;save();toast(_('🧊 Congelamento usado: sua sequência continua!','🧊 Streak freeze used: your streak goes on!'))}}
@@ -62,8 +62,8 @@ function abrir(n,y){if(n.t==='fase')return api.play(n.id);
  if(n.t==='quiz'||n.t==='desafio'||n.t==='ouve'){const m=n.t==='ouve'?'ouvir':n.t,uu=+n.key.split(':')[1],a=ids(y,uu).filter(i=>Home.MODES[m].f(SK[i].k)),b=a.filter(i=>!done(kid(),i));const id=pick(b.length?b:a);kid().pend={key:n.key,y,id};save();return api.play(id,m)}
  Mec.abrir({tipo:n.t,itens:Mec.itens(n.t,y),onFim:r=>Meta.fim({y,key:n.key,perfeita:r.perfeita,acerto:1})})}
 function licaoEspecial(tipo){const y=ano(),k=Meta.prep(norm(kid()));
- if(tipo==='dia'){const itens=comSemente(dkey()+':'+y+':'+LG,()=>['par','seq','historia','classe'].flatMap(t=>Mec.itens(t,y).slice(0,t==='historia'||t==='seq'?2:1)));return Mec.abrir({itens,onFim:r=>{const n=!k.dd[dkey()];k.dd[dkey()]=r.perfeita?2:k.dd[dkey()]||1;if(n)k.sh+=20;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_('🏅 Medalha do dia e mais 20 conchas!','🏅 Daily medal and 20 more shells!')+'<br>':'')+x.msg;return x}})}
- const ev=evento(),w=semana(),itens=ev[3].flatMap(t=>Mec.itens(t,y).slice(0,2));Mec.abrir({itens,onFim:r=>{const n=!k.ev[w];k.ev[w]=ev[2];if(n)k.sh+=30;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_(`Lembrança do evento ${ev[2]} no álbum e mais 30 conchas!`,`Event keepsake ${ev[2]} in your album and 30 more shells!`)+'<br>':'')+x.msg;return x}})}
+ if(tipo==='dia'){const itens=comSemente(dkey()+':'+y+':'+LG,()=>['par','seq','historia','classe'].flatMap(t=>Mec.itens(t,y).slice(0,t==='historia'||t==='seq'?2:1)));return Mec.abrir({itens,onFim:r=>{const n=!k.dd[dkey()];k.dd[dkey()]=r.perfeita?2:k.dd[dkey()]||1;if(n)k.sh+=10;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_('🏅 Medalha do dia e mais 10 conchas!','🏅 Daily medal and 10 more shells!')+'<br>':'')+x.msg;return x}})}
+ const ev=evento(),w=semana(),itens=ev[3].flatMap(t=>Mec.itens(t,y).slice(0,2));Mec.abrir({itens,onFim:r=>{const n=!k.ev[w];k.ev[w]=ev[2];if(n)k.sh+=15;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_(`Lembrança do evento ${ev[2]} no álbum e mais 15 conchas!`,`Event keepsake ${ev[2]} in your album and 15 more shells!`)+'<br>':'')+x.msg;return x}})}
 /* anel da meta do dia */
 const anel=k=>{const p=Math.min(1,Meta.prep(k).dg.n/Meta.META);return `<i style="--p:${p*100}"></i><b>${p>=1?'✓':k.dg.n}</b>`};
 function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.L,cur=L[T0.atual],G0=112,hoje=dkey(),ev=evento(),w=semana();
@@ -72,7 +72,7 @@ function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.
  const pts=L.map((_n,i)=>[[50,27,50,73][i%4],70+i*G0]),fimy=70+L.length*G0,all=[...pts,[50,fimy]],h=fimy+120;
  const path=`<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${all.map((p,i)=>i?`C${all[i-1][0]} ${(all[i-1][1]+p[1])/2} ${p[0]} ${(all[i-1][1]+p[1])/2} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('')}"/></svg>`;
  const fala=nova?_('Que bom te ver de novo! 🎉','Great to see you again! 🎉'):_(...FALAS[new Date().getDate()%FALAS.length]);
- const masc=i=>`<button class="mora" style="${pts[i]&&pts[i][0]>50?'right':'left'}:calc(50% + 42px)" data-fala aria-label="${_('Mascote: ouvir a frase do dia','Mascot: hear today’s line')}">${Hero.body(kid(),nova?'yay':'aceno')}${kid().hat>0||kid().ac?`<i class="bicho" aria-hidden="true">${Hero.face(kid(),kid().hat)}</i>`:''}<span>${fala}</span></button>`;
+ const masc=i=>`<button class="mora" style="${pts[i]&&pts[i][0]>50?'right':'left'}:calc(50% + 42px)" data-fala aria-label="${_('Mascote: ouvir a frase do dia','Mascot: hear today’s line')}">${Hero.body(kid(),nova?'yay':'aceno')}<span>${fala}</span></button>`;
  const no=(n,i)=>{const est=n.feito?n.t==='fase'?Math.max(1,(x=>x>=9?3:x>=7?2:1)(nota(k,n.id)||6)):3:0;return `<div class="ponto ${i===T0.atual?'atual':''} ${n.aberto?'':'preso'} ${n.t==='fase'?'':'esp'} ${n.feito?'ok':''}" style="left:${pts[i][0]}%;top:${pts[i][1]}px;--c:${corNo(n)}"><button data-no="${i}" aria-label="${esc(nomeNo(n))}${n.aberto?'':', '+_('trancado','locked')}${n.coroa?', '+_('com coroa','crowned'):''}">${n.aberto?icoNo(n):Ico('cadeado')}${n.coroa?`<em>${Ico('coroa')}</em>`:''}</button><span><b class="nf">${_('Fase','Stage')} ${i+1}</b>${esc(nomeNo(n))}${est?`<small aria-hidden="true">${Ico('estrela').repeat(est)}</small>`:''}</span>${i===T0.atual?masc(i):''}</div>`};
  const missoes=today(k).map(m=>`<li class="${m.got?'ok':''}"><span>${Ico(m.got?'estrela':'alvo')} ${m.t}</span><b>${Math.min(m.v,m.n)}/${m.n}</b></li>`).join('');
  const med=k.dd[hoje];

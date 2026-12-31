@@ -4,7 +4,7 @@ function bossModel(g,q,ses){const b=G(g,2.3,.9,-6.5),c=[0x7a6ff0,0xff6452,0x35bf
  [-1,1].forEach(s=>{add(b,sph(.5,18),c,s*1.55,1,.3);add(b,cone(.18,.45,8),0xffffff,s*1.75,1.45,.3)});add(b,rbox(.8,.16,.12,.05),0x062c38,0,1.1,1.14);
  const k=.8+.55*(1-ses.okc/8);b.scale.setScalar(k);q.f.push(t=>{b.position.y=.9+Math.abs(Math.sin(t*2.4))*.25;b.rotation.y=Math.sin(t)*.35-.3})}
 const chestOpen=k=>!!k.log[dkey()]&&k.chest!==dkey();
-function chest(){const k=norm(kid());if(!chestOpen(k))return;const n=10+5*Math.min(6,streak(k));k.chest=dkey();k.sh+=n;save();toast(_(`Baú aberto: mais ${n} conchas!`,`Chest opened: ${n} more shells!`));[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.2));quests()}
+function chest(){const k=norm(kid());if(!chestOpen(k))return;const n=10;k.chest=dkey();k.sh+=n;save();toast(_(`Baú aberto: mais ${n} conchas!`,`Chest opened: ${n} more shells!`));[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.2));quests()}
 function extras(){const k=norm(kid()),o=chestOpen(k);
  $('pass').innerHTML=YEARS.map((y,i)=>{const dots=SUB.map((s,u)=>shows(k,u,i)?`<i title="${subn(u)}" style="${BY(u,i).filter(x=>done(k,x)).length>=3?'background:'+hex(s[2]):''}"></i>`:'').join('');return `<div><span class="cr">${k.crown[i]?'👑':'🏝️'}</span>${yi(i)}<small>${dots}</small></div>`}).join('')+`<button class="${o?'chest':''}" data-chest ${o?'':'disabled'}><span class="cr">🎁</span>${o?_('Abrir o baú do dia','Open today’s chest'):k.chest===dkey()?_('Volte amanhã','Come back tomorrow'):_('Responda uma questão para liberar','Answer a question to unlock')}</button>`;
  school();Enig.panel()}
