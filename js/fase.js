@@ -30,12 +30,13 @@ function bag(s){if(!s||s.rx||s.gd)return;const k=kid(),box=$$('ask2');const can=
  box.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const id=b.dataset.pw,p=PW.find(x=>x[0]===id);own(k);k.sh-=p[2];box.hidden=true;Hero.sfx.open();if(id==='escudo')s.shield=1;else if(id==='ima')s.mag=1;else if(id==='tempo')api.addTime(15);else api.hint();save();Home.topbar();say(_(...p[3])+'!')})}
 /* botões equivalentes para as peças desenhadas em 3D */
 const label=(o,i,n)=>{if(o.userData.label)return o.userData.label;const t=[];o.traverse(c=>{if(c.userData.txt)t.push(c.userData.txt)});return t.length?t.join(' '):_(`Peça ${i+1} de ${n}`,`Piece ${i+1} of ${n}`)};
-function a11y(q){const e=$$('a11y');if(!e)return;const L=q&&!q.dom&&q.t?q.t:[];e.hidden=!L.length;if(!L.length){e.innerHTML='';e.className='';return}
- const open=e.classList.contains('aberto'),f=e.contains(document.activeElement)?document.activeElement.dataset.i:null;
- e.innerHTML=`<button class="alt" aria-label="${_('Botões das peças','Piece buttons')}" title="${_('Botões das peças','Piece buttons')}" aria-expanded="${open}">⌨️</button><div role="group">${L.map((o,i)=>`<button data-i="${i}">${esc(label(o,i,L.length))}</button>`).join('')}</div>`;
- if(f!=null){const b=e.querySelector(`[data-i="${f}"]`);b&&b.focus()}}
+/* a lista abre embaixo, dentro da área de respostas: nunca por cima do enunciado */
+let aberto=false;
+function a11y(q){const e=$$('a11y');if(!e)return '';const L=q&&!q.dom&&q.t?q.t:[];e.hidden=!L.length;if(!L.length){e.innerHTML='';aberto=false;return ''}
+ const nome=_('Botões das peças','Piece buttons');e.innerHTML=`<button class="alt" aria-label="${nome}" title="${nome}" aria-expanded="${aberto}">⌨️</button>`;
+ return aberto?`<div id="pecas" role="group" aria-label="${nome}">${L.map((o,i)=>`<button data-i="${i}">${esc(label(o,i,L.length))}</button>`).join('')}</div>`:''}
 function init(a){api=a;addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('alt')){const x=$$('a11y');x.classList.toggle('aberto');b.setAttribute('aria-expanded',x.classList.contains('aberto'))}
- else if(b.dataset.i!==undefined&&b.closest('#a11y'))api.hit(+b.dataset.i)
+ if(b.classList.contains('alt')){aberto=!aberto;api.redraw()}
+ else if(b.dataset.i!==undefined&&b.closest('#pecas'))api.hit(+b.dataset.i)
  else if(b.id==='mochila')bag(api.ses())})}
 return{init,hud,answer,say,bag,a11y,own,RULE}})();

@@ -123,7 +123,7 @@ body.painel:not(.play)>.band{min-height:calc(100svh - var(--hb) - 70px)}
 #fb.no{background:#fff2c2!important}
 /* botões equivalentes às peças em 3D */
 #a11y{pointer-events:auto;z-index:9}#a11y[hidden]{display:none}#a11y>.alt{background:#fff;border:0;border-radius:12px;font-size:19px;min-height:40px;min-width:44px}
-#a11y>div{position:absolute;left:12px;top:56px;display:none;flex-wrap:wrap;gap:6px;background:#fff;border-radius:14px;padding:8px;width:min(92vw,460px);max-height:30vh;overflow:auto;box-shadow:0 8px 20px #0004}#a11y.aberto>div,#a11y>div:focus-within{display:flex}#a11y>div button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:800;padding:0 14px}
+#pecas{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:8px;width:min(94vw,460px);max-height:22vh;overflow:auto;box-shadow:0 8px 20px #0004}#pecas button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:800;padding:0 14px}
 :focus-visible{outline:4px solid #062c38!important;outline-offset:2px;box-shadow:0 0 0 8px #ffc93c!important}
 /* mundo jogável */
 body[data-ilha="0"] #bg{--a:#8fdcff;--b:#fff3cf}body[data-ilha="1"] #bg{--a:#32508f;--b:#9fd0e8}body[data-ilha="2"] #bg{--a:#d9b48a;--b:#f6ead8}body[data-ilha="3"] #bg{--a:#8fd0ff;--b:#e9f8c4}body[data-ilha="4"] #bg{--a:#ffb6d0;--b:#fff0e0}body[data-ilha="5"] #bg{--a:#7a3340;--b:#ffb27a}body[data-ilha="6"] #bg{--a:#111a4a;--b:#5a4a9a}
