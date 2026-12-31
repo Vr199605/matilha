@@ -45,7 +45,7 @@ Play.cards=(q,O,a,why,top='')=>{q.why=why;q.dom=()=>{const [el,st]=actEl(q,`${to
 /* os tipos de texto passam a usar as atividades acima; a Matemática continua com as peças 3D */
 const uniq=(D,i)=>{const s=new Set();return D.filter(x=>!s.has(x[i])&&s.add(x[i]))};
 A.par=(L,g,q,o)=>{const t=tt(o),D=semi(dat(o)).map(x=>x.split('=')),U=uniq(uniq(D,0),1);
- if(U.length>=3&&!(q.m==='quiz'||q.m==='ouvir')&&(L<3||R(0,1))){const P=shuf(U).slice(0,L===1?3:Math.min(4,U.length));q.p=t('Ligue cada um ao seu par. Arraste, ou toque nos dois.','Match each one with its partner. Drag, or tap both.');return Play.link(q,P,()=>P.map(x=>x[0]+': '+x[1]).join('; ')+'.')}
+ if(U.length>=3&&!(q.m==='quiz'||q.m==='ouvir'||q.m==='guia')&&(L<3||R(0,1))){const P=shuf(U).slice(0,L===1?3:Math.min(4,U.length));q.p=t('Ligue cada um ao seu par. Arraste, ou toque nos dois.','Match each one with its partner. Drag, or tap both.');return Play.link(q,P,()=>P.map(x=>x[0]+': '+x[1]).join('; ')+'.')}
  const a=pick(D),O=shuf([a[1],...shuf([...new Set(D.map(x=>x[1]))].filter(x=>x!==a[1])).slice(0,3)]);q.p=t(`O que combina com “${a[0]}”?`,`What matches “${a[0]}”?`);Play.cards(q,O,a[1],()=>`${a[0]}: ${a[1]}.`)};
 A.cat=(L,g,q,o)=>{const t=tt(o),C=dat(o).split('/').map(c=>{const i=c.indexOf(':');return[c.slice(0,i),coma(c.slice(i+1))]}),B=shuf(C).slice(0,L===1?2:Math.min(3,C.length)),pool=shuf(B.flatMap(b=>b[1].map(w=>[w,b[0]]))),I=[];
  B.forEach(b=>I.push(pool.find(x=>x[1]===b[0])));for(const x of pool){if(I.length>=(L===1?4:L===2?5:6))break;if(!I.some(y=>y[0]===x[0]))I.push(x)}

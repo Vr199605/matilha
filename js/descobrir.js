@@ -17,7 +17,17 @@ const talk=(t,pose='')=>`<div class="fala-d">${Hero.body(kid(),pose)}<p>${t}</p>
 function open(id,mode){const s=SK[id];cur={id,mode};const h=_(...HIST[s.y]),t=_(`Vamos descobrir: ${sn(id)}.`,`Let’s discover: ${sn(id)}.`);
  frame(1,`<div class="cena-ilha">${Home.art(s.y)}</div><h2>${sn(id)}</h2>${talk(`${h} <b>${t}</b>`,'aceno')}<button class="b" data-dx="mexer">${_('Me mostra!','Show me!')}</button>`,h+' '+t)}
 /* 2. conceito manipulável: primeiro mexe, depois dá o nome */
-function play2(){const id=cur.id,m=modelo(SK[id]);if(!m)return guided();M[m]()}
+function play2(){const id=cur.id,m=modelo(SK[id]);if(!m)return exemplo();M[m]()}
+/* exemplo resolvido, mostrado passo a passo antes de cobrar */
+function exemplo(){const x=api.exemplo(cur.id);if(!x)return guided();const t=_('Olhe este exemplo resolvido','Watch this solved example');
+ const seq=(String(x.why).match(/\d+(?:, \d+){2,}/)||[''])[0].split(', ').filter(Boolean).slice(0,8);let passo=0;const d=()=>`style="--d:${(.6+passo++*.55).toFixed(2)}s"`;
+ let meio='';
+ if(seq.length)meio=`<div class="ex-seq">${seq.map(n=>`<i ${d()}>${n}</i>`).join('')}</div>`;
+ else if(x.op)meio=`<div class="ex-op">${x.op.O.map(o=>`<i class="${o===x.op.ans?'certa':''}">${esc(String(o))}</i>`).join('')}</div>`;
+ if(x.op)passo+=2;
+ const resp=x.num!==undefined?`<p class="ex-resp" ${d()}>${_('Resposta','Answer')}: <b>${mn(x.num)}</b></p>`:x.op?`<p class="ex-resp" ${d()}>${_('Resposta','Answer')}: <b>${esc(String(x.op.ans))}</b></p>`:'';
+ const porque=`<p class="ex-why" ${d()}>${x.why}</p>`;
+ frame(2,`<h2>${t}</h2><div class="ex-q">${x.text?`<small>${esc(x.text)}</small>`:''}<p>${x.p}</p></div>${meio}${resp}${porque}<button class="b ex-vai" ${d()} data-dx="tentar">${_('Agora eu tento','Now I try')}</button>`,`${t}. ${x.p} ${String(x.why).replace(/<[^>]+>/g,'')}`)}
 const next=(txt,label)=>{const d=el().querySelector('.depois');d.innerHTML=`${talk(txt,'yay')}<button class="b" data-dx="${label==='mais'?'rodada':'tentar'}">${label==='mais'?_('Mais uma','One more'):_('Agora eu tento','Now I try')}</button>`;d.scrollIntoView({block:'nearest',behavior:'smooth'});api.say(txt.replace(/<[^>]+>/g,''));Hero.sfx.win();const b=d.getBoundingClientRect();Hero.fly(b.left+40,b.top,3)};
 const blocos=n=>`<span class="blocos" aria-hidden="true">${'<i class="d"></i>'.repeat(n/10|0)}${'<i class="u"></i>'.repeat(n%10)}</span>`;
 let round=0;
@@ -40,7 +50,7 @@ const M={
 /* 3. tentativa guiada: perguntas de verdade, sem relógio e sem vidas */
 function guided(){const{id,mode}=cur,e=el();e.hidden=true;e.innerHTML='';api.guided(id,mode)}
 /* 4. ponte para a fase */
-function bridge(id,mode){cur={id,mode};mark(id);const t=_('Você já sabe o truque. Vamos à fase!','You know the trick. On to the stage!');
+function bridge(id,mode){cur={id,mode};mark(id);const k=kid();(k.desc=k.desc||{})[id]=Date.now();save();const t=_('Você já sabe o truque. Vamos à fase!','You know the trick. On to the stage!');
  frame(4,`<div class="cena-ilha">${Home.art(SK[id].y)}</div>${talk(t,'yay')}<button class="b" data-dx="fase">${_('Vamos!','Let’s go!')} ▶</button>`,t);Hero.sfx.win()}
 function init(a){api=a;el().addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b||!cur)return;const d=b.dataset.dx,{id,mode}=cur;
  if(d==='sair')return close();if(d==='pular'){mark(id);close();return api.start(id,mode)}

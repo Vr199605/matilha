@@ -254,3 +254,13 @@ html body #pista:not(.boss) .obst{bottom:18px;font-size:22px}html body #pista:no
 html body #pista .item-usa{min-width:18px}
 @media(max-height:700px){html body #pista:not(.boss){height:78px}html body #pista:not(.boss) .heroiw,html body #pista:not(.boss) .heroiw .heroi{width:42px;height:58px}html body #pista:not(.boss) .heroiw{bottom:11px}html body #pista:not(.boss)::after{font-size:24px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){html body #pista::before,html body #pista .heroi{animation:none!important}}
+
+/* Descobrir: exemplo resolvido aparecendo passo a passo */
+#desc .ex-q{background:#fff;color:#062c38;border-radius:18px;padding:12px 16px;font-weight:800;font-size:19px;width:min(460px,100%);text-align:center}#desc .ex-q p{margin:0}#desc .ex-q small{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+#desc .ex-seq,#desc .ex-op{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(460px,100%)}
+#desc .ex-seq i,#desc .ex-op i{font-style:normal;font-weight:800;font-size:22px;min-width:58px;padding:10px;border-radius:16px;background:#dfe8ea;color:#062c38;text-align:center}
+#desc .ex-seq i{animation:acende-x .5s var(--d) forwards}#desc .ex-op i.certa{animation:acende-x .5s 1.2s forwards}
+@keyframes acende-x{40%{transform:scale(1.18)}to{background:#ffd23f;box-shadow:0 0 0 4px #fff,0 0 18px #ffe58a}}
+#desc .ex-resp,#desc .ex-why,#desc .ex-vai{opacity:0;animation:surge-x .45s var(--d) forwards}@keyframes surge-x{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#desc .ex-resp{background:#35bf8f;color:#062c38;border-radius:14px;padding:6px 16px;font-weight:800;margin:0;font-size:19px}#desc .ex-why{background:#fff8dc;color:#062c38;border-radius:16px;padding:10px 14px;font-weight:700;margin:0;width:min(460px,100%)}
+@media(prefers-reduced-motion:reduce){#desc .ex-resp,#desc .ex-why,#desc .ex-vai{opacity:1;animation:none!important}#desc .ex-seq i,#desc .ex-op i.certa{background:#ffd23f;animation:none!important}}
