@@ -211,3 +211,5 @@ html body #toast{top:auto;bottom:max(12px,env(safe-area-inset-bottom));z-index:9
 body:has(#box:not([hidden])) #toast{top:auto!important;bottom:10px!important}
 
 #box>div{position:relative}.fecha-e{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#d5f0f5;font-weight:800;font-size:18px;color:#062c38;z-index:2}
+
+.portao{display:block;font-weight:800;font-size:13px}

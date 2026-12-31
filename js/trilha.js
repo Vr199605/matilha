@@ -49,15 +49,19 @@ const ids=(y,u)=>Object.keys(SK).filter(i=>SK[i].y===y&&SK[i].u===u);
 function nos(y,u){const k=Meta.prep(norm(kid())),L=ids(y,u),out=[];let e=(y*3+u)%ESP.length;
  const usa=t=>!(t==='traco'&&y>2)&&!((t==='quiz'||t==='desafio'||t==='ouve')&&!sorteio(t,y,u));
  L.forEach((id,i)=>{out.push({t:'fase',id,feito:done(k,id),coroa:!!k.cr[id]});if(i%2===1||i===L.length-1){let n=0;while(!usa(ESP[e%ESP.length][0])&&n++<ESP.length)e++;const s=ESP[e++%ESP.length],key=`${y}:${u}:${i}`;out.push({t:s[0],s,key,feito:!!k.sp[key],coroa:k.sp[key]===2})}});
+ /* mini-chefão na fase 5 da trilha; quem já passou desse ponto não volta atrás */
+ if(out.length>5){const p=4,key=`${y}:${u}:mini`;out.splice(p,0,{t:'mini',key,ids:out.slice(0,p).filter(n=>n.t==='fase').map(n=>n.id),feito:!!k.sp[key]||out.slice(p).some(n=>n.feito)})}
  let atual=out.findIndex(n=>!n.feito);if(atual<0)atual=out.length;out.forEach((n,i)=>n.aberto=n.feito||i<=atual);
  const fases=out.filter(n=>n.t==='fase'),pronto=fases.filter(n=>n.feito).length>=Math.ceil(fases.length*.7)||!!k.crown[y];
- return{L:out,atual,chefe:{aberto:pronto,falta:Math.max(0,Math.ceil(fases.length*.7)-fases.filter(n=>n.feito).length)}}}
+ const meta=Math.ceil(fases.length*.7);let c=0;const abre=out.findIndex(n=>n.t==='fase'&&++c===meta)+1;
+ return{L:out,atual,chefe:{aberto:pronto,abre,falta:Math.max(0,meta-fases.filter(n=>n.feito).length)}}}
 function sorteio(t,y,u){const m=t==='ouve'?'ouvir':t,f=Home.MODES[m].f;const a=ids(y,u).filter(i=>f(SK[i].k));return a.length?a[0]:null}
-const nomeNo=n=>n.t==='fase'?sn(n.id):_(...n.s[3]);
-const corNo=n=>n.t==='fase'?CUID[SK[n.id].u]:n.s[2];
-const icoNo=n=>{if(n.t!=='fase')return Ico(n.t==='mapa'?'mapab':n.t);const k=SK[n.id].k;return Ico({par:'par',cat:'classe',ord:'seq',sol:'traco',lac:'lapis',txt:'historia'}[k]||'m'+SK[n.id].u)};
+const nomeNo=n=>n.t==='fase'?sn(n.id):n.t==='mini'?_('Mini-chefão','Mini boss'):_(...n.s[3]);
+const corNo=n=>n.t==='fase'?CUID[SK[n.id].u]:n.t==='mini'?'#c0392b':n.s[2];
+const icoNo=n=>{if(n.t==='mini')return Ico('coracao');if(n.t!=='fase')return Ico(n.t==='mapa'?'mapab':n.t);const k=SK[n.id].k;return Ico({par:'par',cat:'classe',ord:'seq',sol:'traco',lac:'lapis',txt:'historia'}[k]||'m'+SK[n.id].u)};
 /* abre um nó */
 function abrir(n,y){if(n.t==='fase')return api.play(n.id);
+ if(n.t==='mini')return api.boss(y,n);
  if(n.t==='treinar'){kid().hm.y=y;Meta.fim({y,key:n.key,perfeita:false,acerto:1});return Home.go('treinar')}
  if(n.t==='quiz'||n.t==='desafio'||n.t==='ouve'){const m=n.t==='ouve'?'ouvir':n.t,uu=+n.key.split(':')[1],a=ids(y,uu).filter(i=>Home.MODES[m].f(SK[i].k)),b=a.filter(i=>!done(kid(),i));const id=pick(b.length?b:a);kid().pend={key:n.key,y,id};save();return api.play(id,m)}
  Mec.abrir({tipo:n.t,itens:Mec.itens(n.t,y),onFim:r=>Meta.fim({y,key:n.key,perfeita:r.perfeita,acerto:1})})}
@@ -77,13 +81,13 @@ function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.
  const missoes=today(k).map(m=>`<li class="${m.got?'ok':''}"><span>${Ico(m.got?'estrela':'alvo')} ${m.t}</span><b>${Math.min(m.v,m.n)}/${m.n}</b></li>`).join('');
  const med=k.dd[hoje];
  const html=`<div class="trl" data-ano="${y}">
- <div class="unid" style="--c:${CUID[u]}"><button data-go="ilhas" aria-label="${_('Trocar de ilha no mapa','Change island on the map')}">${Ico('mapa')}</button><div><b>${yi(y)}</b><small>${yn(y)} · ${subn(u)}</small><small class="onde">${_('Você está na fase','You are on stage')} ${Math.min(T0.atual+1,L.length)} ${_('de','of')} ${L.length}</small></div><button data-mat aria-expanded="false">${_('Matéria','Subject')} ▾</button><div class="atalhos-t"><button data-jt="ajuda">❔ ${_('Como jogar','How to play')}</button><button data-jt="abrir">👨‍👩‍👧 ${_('Estudar juntos','Study together')}</button></div>${Juntos.cartao()}</div>
+ <div class="unid" style="--c:${CUID[u]}"><button data-go="ilhas" aria-label="${_('Trocar de ilha no mapa','Change island on the map')}">${Ico('mapa')}</button><div><b>${yi(y)}</b><small>${yn(y)} · ${subn(u)}</small><small class="onde">${_('Você está na fase','You are on stage')} ${Math.min(T0.atual+1,L.length)} ${_('de','of')} ${L.length}</small>${k.crown[y]?'':`<small class="onde">${T0.chefe.aberto?_('Chefão liberado!','Boss unlocked!'):_(`Chefão abre após a fase ${T0.chefe.abre}`,`Boss opens after stage ${T0.chefe.abre}`)}</small>`}</div><button data-mat aria-expanded="false">${_('Matéria','Subject')} ▾</button><div class="atalhos-t"><button data-jt="ajuda">❔ ${_('Como jogar','How to play')}</button><button data-jt="abrir">👨‍👩‍👧 ${_('Estudar juntos','Study together')}</button></div>${Juntos.cartao()}</div>
  <div class="mats" hidden>${SUB.map((_x,i)=>i).filter(i=>shows(k,i,y)&&ids(y,i).length).map(i=>`<button data-hu="${i}" aria-pressed="${i===u}">${subn(i)}</button>`).join('')}</div>
  <div class="cartoes"><button class="cart dia" data-esp="dia"><b>${Ico(med?'medalha':'raio')}</b><span>${_('Desafio do dia','Daily challenge')}<small>${med?_('Volta em ','Back in ')+faltaDia():_('Vale medalha','Win a medal')}</small></span></button><button class="cart semana" data-esp="ev"><b>${Ico('presente')}</b><span>${_(...ev[0])}<small>${k.ev[w]?_('Lembrança ganha ','Keepsake won ')+k.ev[w]:_('Ganhe a lembrança ','Win the keepsake ')+ev[2]}</small></span></button></div>
  <details class="miss"><summary>${Ico('alvo')} ${_('Missões de hoje','Today’s missions')} <b>${today(k).filter(m=>m.got).length}/3</b></summary><ul>${missoes}</ul></details>
  ${rev?`<button class="resgate" data-rev="${rev}">${Ico('presente')}<span><b>${_('Missão surpresa','Surprise mission')}</b><small>${esc(sn(rev))}</small></span></button>`:''}
  <button class="fala-dia" data-fala aria-label="${_('Ouvir a frase do dia','Hear today’s line')}">${Hero.body(kid(),nova?'yay':'aceno')}<span>${fala}</span></button>
- <div class="caminho" style="height:${h}px">${path}${L.map(no).join('')}<div class="ponto chefe ${T0.chefe.aberto?'':'preso'} ${k.crown[y]?'ok':''}" style="left:50%;top:${fimy}px;--c:#c0392b"><button data-chefe aria-label="${_('Chefão da ilha','Island boss')}${T0.chefe.aberto?'':', '+_('trancado','locked')}">${Hero.boss(y)}${T0.chefe.aberto?'':`<i class="tranca">${Ico('cadeado')}</i>`}${k.crown[y]?`<em>${Ico('coroa')}</em>`:''}</button><span>${_(...Hero.BOSS[y].n)}</span>${T0.atual>=L.length?masc(L.length):''}</div></div>
+ <div class="caminho" style="height:${h}px">${path}${L.map(no).join('')}<div class="ponto chefe ${T0.chefe.aberto?'':'preso'} ${k.crown[y]?'ok':''}" style="left:50%;top:${fimy}px;--c:#c0392b"><button data-chefe aria-label="${_('Chefão da ilha','Island boss')}${T0.chefe.aberto?'':', '+_('trancado','locked')}">${Hero.boss(y)}${T0.chefe.aberto?'':`<i class="tranca">${Ico('cadeado')}</i>`}${k.crown[y]?`<em>${Ico('coroa')}</em>`:''}</button><span>${_(...Hero.BOSS[y].n)}${T0.chefe.aberto?'':`<small class="portao">${_(`Abre depois da fase ${T0.chefe.abre}`,`Opens after stage ${T0.chefe.abre}`)}</small>`}</span>${T0.atual>=L.length?masc(L.length):''}</div></div>
  <div class="atalhos"><button data-album>${Ico('album')}${_('Álbum','Album')}</button><button data-sec="conquistas">${Ico('medalha')}${_('Conquistas','Badges')}</button><button data-go="treinar">${Ico('lapis')}${_('Treinar','Practise')}</button><button data-sec="responsaveis">${_('Responsáveis','Parents')}</button></div></div>
  <button class="continuar" data-cont>▶ ${_('Continuar','Continue')}<small>${esc(k.resume?_('de onde você parou','where you left off'):cur?nomeNo(cur):_('Chefão da ilha','Island boss'))}</small></button>`;
  save();return html}
@@ -105,7 +109,7 @@ function init(a){api=a;Meta.congela();addEventListener('click',e=>{const b=e.tar
  if(!b.closest('#home'))return;const k=kid(),y=ano();
  if(d.cont!==undefined&&k.resume)return api.resume();
  if(d.no!==undefined||d.cont!==undefined||d.chefe!==undefined){const T0=nos(y,materia(y)),i=d.no!==undefined?+d.no:d.cont!==undefined?T0.atual:T0.L.length;
-  if(i>=T0.L.length){if(T0.chefe.aberto)return api.boss(y);Hero.sfx.trip();return toast(_(`Termine mais ${pl(T0.chefe.falta,'fase','fases')} para enfrentar o chefão.`,`Finish ${pl(T0.chefe.falta,'more stage','more stages')} to face the boss.`))}
+  if(i>=T0.L.length){if(T0.chefe.aberto)return api.boss(y);Hero.sfx.trip();return toast(_(`O chefão abre depois da fase ${T0.chefe.abre}. Faltam ${pl(T0.chefe.falta,'fase','fases')}.`,`The boss opens after stage ${T0.chefe.abre}. ${pl(T0.chefe.falta,'stage','stages')} to go.`))}
   const n=T0.L[i];if(!n.aberto){b.classList.add('treme');setTimeout(()=>b.classList.remove('treme'),400);Hero.sfx.trip();return toast(_(`Primeiro termine: ${nomeNo(T0.L[T0.atual])}`,`First finish: ${nomeNo(T0.L[T0.atual])}`))}
   delete k.pend;Hero.sfx.jump();abrir(n,y)}
  else if(d.rev){delete k.pend;api.play(d.rev)}
@@ -113,4 +117,4 @@ function init(a){api=a;Meta.congela();addEventListener('click',e=>{const b=e.tar
  else if(d.mat!==undefined){const m=b.closest('.trl').querySelector('.mats');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
  else if(d.fala!==undefined){const t=b.querySelector('span:not(.pimg)').textContent;Hero.act(b.querySelector('.heroi'),'jump',500);Mec.falar(t)}
  else if(d.album!==undefined)album()})}
-return{init,render,rola,anel,nos,abrir,materia,ESP,evento}})();
+return{init,render,rola,anel,nos,nomeNo,abrir,materia,ESP,evento}})();
