@@ -216,3 +216,26 @@ body:has(#box:not([hidden])) #toast{top:auto!important;bottom:10px!important}
 
 /* ilhas: nada de cadeado falso; é recomendação */
 html body .ilha.fechada .cena-ilha{filter:saturate(.6)}.ilha .rot .prog{display:block}.ilha .rot .depois{display:block;background:#ffe08a;color:#062c38;border-radius:8px;padding:0 6px;font-weight:800}
+
+/* cabeçalho da trilha enxuto */
+html body .trl .unid{padding:6px;row-gap:4px}html body .unid b{font-size:18px}html body .unid small{display:block;font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .trl .unid>.atalhos-t button{min-height:36px;font-size:13px}
+/* Continuar: pílula no canto, some ao rolar */
+html body .continuar{left:auto;right:12px;translate:none;width:auto;max-width:62vw;min-height:52px;padding:4px 18px;font-size:17px;border-radius:999px;transition:opacity .2s,transform .2s}
+html body .continuar small{font-size:11.5px;padding:0}html body .continuar.some{opacity:0;transform:translateY(120%);pointer-events:none}
+#home .trl{padding-bottom:76px}
+/* meta do dia em SVG */
+html body #tmeta i{display:none}#tmeta svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}#tmeta b{position:relative;color:#062c38}
+/* aba ativa: clara sobre fundo escuro */
+html body #pmenu button[aria-current=page]{background:#ffd23f;color:#062c38;box-shadow:0 0 0 3px #fff}
+html body #pmenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}html body #pmenu button{font-size:13px;padding:4px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+@media(min-width:760px){html body #pmenu{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* durante a atividade nada fora da tela é desenhado */
+body.play>section.band,body.play>footer,body.play>#pmenu{display:none!important}
+/* avisos sempre embaixo, fora do topo do jogo */
+html body #toast,html body #toast.na-pista{top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;height:auto;min-height:40px}
+/* loja: o item em destaque e o explorador uma vez só */
+#provou{display:flex;justify-content:center;margin-top:16px}#provou .pimg{width:96px;height:134px}#provou img{width:100%;height:100%;object-fit:contain}
+#hats .peca{width:76px;height:70px;border-radius:18px;background:#5fc3ee;display:grid;place-items:center}#hats .peca svg{width:64px;height:58px}#hats .peca b{font-size:30px;color:#fff}
+
+html body .cartoes .cart{min-width:0;gap:6px;padding:8px}html body .cart>b .ico{width:28px;height:28px}html body .cart>span{min-width:0}

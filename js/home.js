@@ -98,7 +98,7 @@ function render(anim){cur=location.hash;const el=$('home'),r=route(),il=/^ilha\/
  if(!on){if(nova&&r.startsWith('painel'))quests();if(nova&&r.startsWith('painel'))scrollTo(0,0);if(nova&&!r.startsWith('painel'))open=false;return}
  if(nova){open=false}let h='';const M0=mem();
  if(r===''||il){if(il){mem().y=+r.slice(5);history.replaceState(null,'','#/');cur='#/';shown=null;save();return render(anim)}h=Trilha.render(mem().y)}
- else if(r==='ilhas')h=`<div class="ask">${mk('⛵')}<h1>${_('Explore as ilhas','Explore the islands')}</h1></div>${mapa()}`;
+ else if(r==='ilhas')h=`<div class="ask"><h1>${_('Explore as ilhas','Explore the islands')}</h1></div>${mapa()}`;
  else{const m=MODES[r],y=M0.y,[S,u]=pickSub(r,y),ids=u<0?[]:list(r,y,u);yr=y;const none=`<p class="none">${_('Ainda não há atividade deste tipo neste ano. Toque em Trocar.','No activity of this kind for this grade yet. Tap Change.')}</p>`;
   const head=r==='ouvir'?`<div class="ask">${mk('',1)}<h1>${_(...m.n)}</h1></div><button class="gigante" data-falar aria-label="${_('Ouvir as instruções','Hear the instructions')}">🔊</button>`:`<div class="ask">${mk(m.i)}<h1>${_(...m.n)}</h1></div>`;
   const rnd=t=>`<button class="b surprise" data-rand>${t}</button>`;
