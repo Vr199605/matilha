@@ -38,11 +38,11 @@ const ctl=()=>seg('lv',[[0,tr('l0')],[1,tr('l1')],[2,tr('l2')],[3,tr('l3')]],P.l
 const face2=(k,h=0)=>Hero.face(k,h);
 let rkS='wk',rkG='dev';
 function rank(){const dev=Object.keys(P.kids).map(i=>({...P.kids[i],id:i,me:i===P.cur})),G0=[];remote.forEach(r=>Object.keys(r.k).forEach(i=>{const k=r.k[i];if(k&&typeof k.n==='string')G0.push({n:k.n.slice(0,14),pg:Pers.LISTA.includes(k.pg)?k.pg:'capitao',c:COLS.includes(k.c)?k.c:COLS[0],p:+k.p||0,w:Array.isArray(k.w)?k.w:['',0],me:r.id===uid&&i===P.cur})}));
- const g=rkG==='glob',v=k=>rkS==='wk'?wkp(k):k.p,L=(g?G0:dev).map(k=>({...k,v:+v(k)||0})).filter(k=>k.v>0).sort((a,b)=>b.v-a.v).slice(0,20);
- $('rkc').innerHTML=seg2('rkS',[['wk',tr('wk')],['all',tr('all')]],rkS)+seg2('rkG',[['dev',tr('dev')],['glob',tr('glob')]],rkG);
+ if(!db)rkG='dev';const g=rkG==='glob',v=k=>rkS==='wk'?wkp(k):k.p,L=(g?G0:dev).map(k=>({...k,v:+v(k)||0})).filter(k=>k.v>0).sort((a,b)=>b.v-a.v).slice(0,20);
+ $('rkc').innerHTML=seg2('rkS',[['wk',tr('wk')],['all',tr('all')]],rkS)+(db?seg2('rkG',[['dev',tr('dev')],['glob',tr('glob')]],rkG):'');
  const top=L.slice(0,3),ord=[1,0,2].filter(i=>top[i]);$('pod').innerHTML=ord.map(i=>`<div class="p${i+1}">${Pers.rosto(top[i],0)}<strong>${esc(top[i].n)}</strong><span>${nf(top[i].v)} ${_('pontos','points')}</span><b>${i+1}</b></div>`).join('');
  $('rkl').innerHTML=L.slice(3).map((k,i)=>`<li class="${k.me?'me':''}"><b>${i+4}</b><i style="background:${hex(k.c)}"></i>${esc(k.n)}<span>${nf(k.v)}</span></li>`).join('');
- $('rkm').textContent=L.length?'':g&&!db?_('O ranking geral aparece quando a página é aberta no Claude com login.','The everyone ranking appears when the page is opened in Claude while signed in.'):_('Ninguém pontuou ainda. Acerte uma questão para abrir o ranking.','No one has scored yet. Answer a question to open the ranking.');
+ $('rkm').textContent=L.length?'':_('Ninguém pontuou ainda. Acerte uma questão para abrir o ranking.','No one has scored yet. Answer a question to open the ranking.');
  const k=kid(),j=$('rkj');j.hidden=!g||!db||!P.cur;j.textContent=k.rk?_(`Tirar ${kname()} do ranking geral`,`Remove ${kname()} from everyone ranking`):_(`Colocar ${kname()} no ranking geral`,`Add ${kname()} to the everyone ranking`)}
 const seg2=(id,o,c)=>`<div class="seg" role="group">${o.map(([v,t])=>`<button data-rk="${id}:${v}" aria-pressed="${c===v}">${t}</button>`).join('')}</div>`;
 function page(){homeLabel();if(!shows(kid(),P.sub,yr))P.sub=0;document.documentElement.lang=LG==='en'?'en':'pt-BR';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));$('busca').placeholder=$('busca').ariaLabel=tr('busca');$('n128').textContent=Object.keys(SK).length;
