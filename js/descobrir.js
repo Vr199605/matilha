@@ -31,14 +31,18 @@ function demo(m){const d=s=>`style="--d:${s}s"`,t=_('Primeiro, assista','First, 
  frame(2,`<h2>${t}</h2>${corpo}<button class="b ex-vai" ${d(m==='feixe'?5:3.6)} data-dx="vez">${_('Agora é a minha vez','Now it is my turn')}</button>`,`${t}. ${fala}`)}
 /* exemplo resolvido, mostrado passo a passo antes de cobrar */
 function exemplo(){const x=api.exemplo(cur.id);if(!x)return guided();const t=_('Olhe este exemplo resolvido','Watch this solved example');
+ const rever=`<button class="b w ex-rever" data-dx="rever">${_('↻ Ver de novo','↻ Watch again')}</button>`;
+ if(x.ex){const{t:T,k,h}=x.ex,d=s=>`style="--d:${s}s"`,sinal=(k>0?'+':'−')+Math.abs(k),a=h>=2?0:h+1,passo=(n,s,txt)=>`<li ${d(s)}><b>${_('Passo','Step')} ${n}</b> ${txt}</li>`;
+  const fila=T.map((v,i)=>`${i?`<u ${d((3.6+i*.25).toFixed(2))}>${sinal}</u>`:''}<i class="${i===h?'buraco':''}" ${d((.4+i*.35).toFixed(2))}>${i===h?`<s ${d(7.4)}>?</s><b ${d(7.4)}>${v}</b>`:v}</i>`).join('');
+  return frame(2,`<h2>${t}</h2><div class="ex-q"><p>${x.p}</p></div><div class="ex-linha">${fila}</div><ol class="ex-passos">${passo(1,2.8,_('Leia os números na ordem.','Read the numbers in order.'))}${passo(2,5.2,_(`De ${T[a]} para ${T[a+1]}: ${k>0?'somamos':'tiramos'} ${Math.abs(k)}.`,`From ${T[a]} to ${T[a+1]}: we ${k>0?'add':'take away'} ${Math.abs(k)}.`))}${passo(3,7,h?`${T[h-1]} ${sinal} = <b>${T[h]}</b>`:`${T[1]} ${k>0?'−':'+'} ${Math.abs(k)} = <b>${T[0]}</b>`)}</ol><button class="b ex-vai" ${d(8.2)} data-dx="tentar">${_('Agora eu tento','Now I try')}</button>${rever}`,`${t}. ${x.p} ${T.map((v,i)=>i===h?_('lacuna','blank'):v).join(', ')}. ${String(x.why)}`)}
  const seq=(String(x.why).match(/\d+(?:, \d+){2,}/)||[''])[0].split(', ').filter(Boolean).slice(0,8);let passo=0;const d=()=>`style="--d:${(.6+passo++*.55).toFixed(2)}s"`;
  let meio='';
  if(seq.length)meio=`<div class="ex-seq">${seq.map(n=>`<i ${d()}>${n}</i>`).join('')}</div>`;
  else if(x.op)meio=`<div class="ex-op">${x.op.O.map(o=>`<i class="${o===x.op.ans?'certa':''}">${esc(String(o))}</i>`).join('')}</div>`;
  if(x.op)passo+=2;
  const resp=x.num!==undefined?`<p class="ex-resp" ${d()}>${_('Resposta','Answer')}: <b>${mn(x.num)}</b></p>`:x.op?`<p class="ex-resp" ${d()}>${_('Resposta','Answer')}: <b>${esc(String(x.op.ans))}</b></p>`:'';
- const porque=`<p class="ex-why" ${d()}>${x.why}</p>`;
- frame(2,`<h2>${t}</h2><div class="ex-q">${x.text?`<small>${esc(x.text)}</small>`:''}<p>${x.p}</p></div>${meio}${resp}${porque}<button class="b ex-vai" ${d()} data-dx="tentar">${_('Agora eu tento','Now I try')}</button>`,`${t}. ${x.p} ${String(x.why).replace(/<[^>]+>/g,'')}`)}
+ const porque=String(x.why).split(/(?<=\.)\s+(?=[A-ZÀ-Ú0-9])/).map((f,i)=>`<p class="ex-why" ${d()}><b>${_('Passo','Step')} ${i+1}</b> ${f}</p>`).join('');
+ frame(2,`<h2>${t}</h2><div class="ex-q">${x.text?`<small>${esc(x.text)}</small>`:''}<p>${x.p}</p></div>${meio}${resp}${porque}<button class="b ex-vai" ${d()} data-dx="tentar">${_('Agora eu tento','Now I try')}</button>${rever}`,`${t}. ${x.p} ${String(x.why).replace(/<[^>]+>/g,'')}`)}
 const next=(txt,label)=>{const d=el().querySelector('.depois');d.innerHTML=`${talk(txt,'yay')}<button class="b" data-dx="${label==='mais'?'rodada':'tentar'}">${label==='mais'?_('Mais uma','One more'):_('Agora eu tento','Now I try')}</button>`;d.scrollIntoView({block:'nearest',behavior:'smooth'});api.say(txt.replace(/<[^>]+>/g,''));Hero.sfx.win();const b=d.getBoundingClientRect();Hero.fly(b.left+40,b.top,3)};
 const blocos=n=>`<span class="blocos" aria-hidden="true">${'<i class="d"></i>'.repeat(n/10|0)}${'<i class="u"></i>'.repeat(n%10)}</span>`;
 let round=0;
@@ -65,6 +69,6 @@ function bridge(id,mode){cur={id,mode};mark(id);const k=kid();(k.desc=k.desc||{}
  frame(4,`<div class="cena-ilha">${Home.art(SK[id].y)}</div>${talk(t,'yay')}<button class="b" data-dx="fase">${_('Vamos!','Let’s go!')} ▶</button>`,t);Hero.sfx.win()}
 function init(a){api=a;el().addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b||!cur)return;const d=b.dataset.dx,{id,mode}=cur;
  if(d==='sair')return close();if(d==='pular'){mark(id);close();return api.start(id,mode)}
- if(d==='mexer'){round=0;cur.ok=0;play2()}else if(d==='vez')play2();else if(d==='rodada'){round=1;cur.ok=0;play2()}else if(d==='tentar')guided();else if(d==='servir')cur.serve();else if(d==='fase'){close();api.start(id,mode)}});
+ if(d==='mexer'){round=0;cur.ok=0;play2()}else if(d==='vez')play2();else if(d==='rever')exemplo();else if(d==='rodada'){round=1;cur.ok=0;play2()}else if(d==='tentar')guided();else if(d==='servir')cur.serve();else if(d==='fase'){close();api.start(id,mode)}});
  addEventListener('popstate',()=>{if(!el().hidden)close()})}
 return{init,need,open,bridge,hint,especifica,close,mark,modelo}})();

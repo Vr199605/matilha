@@ -61,7 +61,7 @@ const nomeNo=n=>n.t==='fase'?sn(n.id):n.t==='mini'?_('Mini-chefão','Mini boss')
 const corNo=n=>n.t==='fase'?CUID[SK[n.id].u]:n.t==='mini'?'#c0392b':n.s[2];
 const icoNo=n=>{if(n.t==='mini')return Ico('coracao');if(n.t!=='fase')return Ico(n.t==='mapa'?'mapab':n.t);const k=SK[n.id].k;return Ico({par:'par',cat:'classe',ord:'seq',sol:'traco',lac:'lapis',txt:'historia'}[k]||'m'+SK[n.id].u)};
 /* abre um nó */
-function abrir(n,y){if(n.t==='fase')return api.play(n.id);
+function abrir(n,y){if(n.t==='fase'){delete kid().pend;return api.play(n.id)}
  if(n.t==='mini')return api.boss(y,n);
  if(n.t==='treinar'){kid().hm.y=y;Meta.fim({y,key:n.key,perfeita:false,acerto:1});return Home.go('treinar')}
  if(n.t==='quiz'||n.t==='desafio'||n.t==='ouve'){const m=n.t==='ouve'?'ouvir':n.t,[,uu,ate]=n.key.split(':').map(Number),id=pick(ids(y,uu).slice(0,ate+1).filter(i=>Home.MODES[m].f(SK[i].k)));kid().pend={key:n.key,y,id};save();return api.play(id,m,true)}

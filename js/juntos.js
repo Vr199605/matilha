@@ -9,7 +9,7 @@ const plano=()=>{const k=kid(),p=k&&k.plano;if(!p)return null;p.ids=p.ids.filter
 function faixa(titulo,texto){document.getElementById('faixa')?.remove();const d=document.createElement('div');d.id='faixa';d.setAttribute('role','status');d.innerHTML=`<b>${titulo}</b><span>${esc(texto)}</span>`;document.body.append(d);setTimeout(()=>d.remove(),2600)}
 /* posição da habilidade na trilha da matéria: fase N de M */
 function fase(id){const T0=Trilha.nos(SK[id].y,SK[id].u),i=T0.L.findIndex(n=>n.id===id);return i<0?null:{n:i+1,total:T0.L.length}}
-function entrou(id){const f=fase(id);if(f)faixa(`${_('Fase','Stage')} ${f.n} ${_('de','of')} ${f.total}`,sn(id))}
+function entrou(id){const p=kid().pend;let f=fase(id),nome=sn(id);if(p&&p.id===id){const T0=Trilha.nos(p.y,+p.key.split(':')[1]),i=T0.L.findIndex(n=>n.key===p.key);if(i>=0){f={n:i+1,total:T0.L.length};nome=Trilha.nomeNo(T0.L[i])}}if(f&&document.body.classList.contains('play'))faixa(`${_('Fase','Stage')} ${f.n} ${_('de','of')} ${f.total}`,nome)}
 /* marca o assunto escolhido como praticado */
 function feito(id){const k=kid(),p=k&&k.plano;if(!p||!p.ids.includes(id))return null;p.feitos=p.feitos||[];if(!p.feitos.includes(id))p.feitos.push(id);save();return plano()}
 function cartao(){const p=plano();if(!p)return '';const n=p.ids.length-p.falta.length;return `<div class="combinado"><p><b>${_('Escolhido em família','Chosen with family')}</b><small>${n} ${_('de','of')} ${p.ids.length} ${_('praticados','practised')}</small></p>${p.prox?`<button data-jt="seguir">▶ ${esc(sn(p.prox))}</button>`:`<span>${_('Tudo feito! 🎉','All done! 🎉')}</span>`}<button class="x" data-jt="tirar" aria-label="${_('Remover a escolha','Remove the list')}">✕</button></div>`}

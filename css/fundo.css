@@ -338,3 +338,13 @@ html body .ponto .mora{top:6px;height:66px}html body .ponto .mora .heroi{width:4
  #hud:has(#low #fb) #pista,#hud:has(#low #fb) #act{display:none}
 }
 .pimg>.acess{position:absolute;right:-8%;bottom:10%;font-size:28px;font-style:normal;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+
+/* Descobrir: a sequência aparece, mostra o salto e preenche a lacuna */
+#desc .ex-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;width:min(520px,100%)}
+#desc .ex-linha i{font-style:normal;font-weight:800;font-size:22px;min-width:46px;padding:10px 4px;border-radius:14px;background:#fff;color:#062c38;text-align:center;opacity:0;animation:surge-x .35s var(--d) forwards}
+#desc .ex-linha u{text-decoration:none;font-weight:800;font-size:13px;color:#fff;background:#0a5566;border-radius:8px;padding:1px 4px;opacity:0;animation:surge-x .3s var(--d) forwards}
+#desc .ex-linha i.buraco{background:#ffd23f;display:grid}#desc .ex-linha i.buraco>*{grid-area:1/1;font:inherit;text-decoration:none}#desc .ex-linha i.buraco s{animation:some-x .4s var(--d) forwards}#desc .ex-linha i.buraco b{opacity:0;animation:pula-x .6s var(--d) forwards}
+@keyframes some-x{to{opacity:0}}@keyframes pula-x{0%{opacity:0;transform:scale(2)}100%{opacity:1;transform:none}}
+#desc .ex-passos{list-style:none;margin:0;padding:0;width:min(460px,100%);display:grid;gap:6px}#desc .ex-passos li{background:#fff8dc;color:#062c38;border-radius:14px;padding:8px 12px;font-weight:700;opacity:0;animation:surge-x .45s var(--d) forwards}
+#desc .ex-rever{min-height:44px;font-size:15px}
+@media(prefers-reduced-motion:reduce){#desc .ex-linha i,#desc .ex-linha u,#desc .ex-linha b,#desc .ex-passos li{opacity:1;animation:none!important}#desc .ex-linha i.buraco s{display:none}}
