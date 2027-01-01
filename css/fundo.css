@@ -376,3 +376,13 @@ body.com-foto.painel[data-sec=ranking] #ranking>.in{max-width:620px;margin:0 aut
 @media(prefers-reduced-motion:reduce){#desc .ex-bolas i{opacity:1;animation:none!important}#desc .ex-bolas i.sai{background:#d5dee0}}
 /* explorador um pouco maior no mapa, para o item aparecer bem */
 html body .ponto .mora{top:-6px;width:58px;height:80px}html body .ponto .mora .heroi{width:56px;height:76px}
+
+/* missão concluída: verde claro com texto escuro (o branco sumia no pergaminho) */
+html body .ms.ok,html body.com-foto.painel[data-sec=missoes] .ms.ok{background:#c9f2dc;color:#062c38;border:3px solid #1f7a58}.ms.ok *{color:inherit}html body .ms.ok i b{background:#1f7a58!important}html body .ms.ok::after{content:"✓";font-weight:800;color:#1f7a58;grid-column:1/-1;justify-self:end;line-height:1}
+.ms{color:#062c38}
+/* "Sem pressa" legível; pontos do quiz em roxo com troféu, diferentes das conchas */
+html body #prl:not(:empty):not(:has(b)){background:#fff;color:#062c38;border-radius:12px;padding:6px 12px;font-weight:800;white-space:nowrap}
+html body #placar{background:#6446c8;color:#fff;font-weight:800}
+/* rótulos das bandejas sempre por cima dos feixes */
+.bandeja>small{display:block;position:relative;z-index:2;margin-bottom:8px;color:#062c38}html body i.molho{animation:none}
+#scn:empty,#lvn:empty,#prl:empty{display:none!important}
