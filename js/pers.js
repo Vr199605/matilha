@@ -44,20 +44,22 @@ function baixa(src){return prontos[src]||(prontos[src]=new Promise((ok,no)=>{con
 const pre=(nomes,w=256)=>nomes.forEach(n=>baixa(url(n,w)).catch(()=>{}));
 const falhou=el=>{if(el.classList.contains('falha'))return;el.classList.add('falha');const f=el.dataset.boss!==undefined?Hero.bossSvg(+el.dataset.boss):Hero.bodySvg(kid());el.innerHTML=f;el.firstElementChild&&el.firstElementChild.setAttribute('aria-hidden','false')};
 function atualizar(el){if(el.classList.contains('falha'))return;const img=el.firstElementChild;if(!img||img.tagName!=='IMG')return;
- const boss=el.dataset.boss!==undefined,n=boss?CHEFE[+el.dataset.boss]:nome(el.dataset.g,el.getAttribute('class')),w=Math.max(largura(el),+el.dataset.w||0),src=url(n,w);
+ const boss=el.dataset.boss!==undefined,n=boss?CHEFE[+el.dataset.boss]:nome(el.dataset.g,el.getAttribute('class')),w=Math.max(largura(el),+el.dataset.w||0),h=boss?0:+el.dataset.hat||0,arq=url(n,h?Math.min(w,512):w),src=h?arq+'#'+h:arq;
  if(el.dataset.src===src)return;const primeira=!el.dataset.src;el.dataset.src=src;el.dataset.w=w;img.alt=_(...ALT[n]);
- const poe=()=>{if(el.dataset.src!==src)return;const troca=!primeira&&el.dataset.n!==n;el.dataset.n=n;img.src=src;if(troca&&!calmo()){img.classList.remove('troca');void img.offsetWidth;img.classList.add('troca')}};
+ const poe=()=>{if(el.dataset.src!==src)return;const troca=!primeira&&el.dataset.n!==n;el.dataset.n=n;if(h)Vestir.gerar(arq,n,h).then(d=>{if(el.dataset.src===src)img.src=d});else img.src=src;if(troca&&!calmo()){img.classList.remove('troca');void img.offsetWidth;img.classList.add('troca')}};
  img.onerror=()=>falhou(el);
  /* na troca de pose a imagem atual fica até a nova chegar */
- if(primeira||ja.has(src))poe();else baixa(src).then(poe,()=>{el.dataset.src=''})}
+ if(primeira||ja.has(arq))poe();else baixa(arq).then(poe,()=>{el.dataset.src=''})}
 const vistos=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.dataset.vivo=1;atualizar(e.target)}}),{rootMargin:'200px'});
-const olha=n=>{if(n.nodeType!==1)return;if(n.classList.contains('pimg'))vistos.observe(n);n.querySelectorAll('.pimg').forEach(e=>vistos.observe(e))};
+const veste=e=>{const g=e.dataset.g,h=+e.dataset.hat;Vestir.gerar(DIR+g+'-rosto.webp',g,h,true).then(d=>{const i=e.querySelector('img');if(i)i.src=d})};
+const olha=n=>{if(n.nodeType!==1)return;if(n.classList.contains('rosto')&&n.dataset.hat)veste(n);n.querySelectorAll('.rosto[data-hat]').forEach(veste);if(n.classList.contains('pimg'))vistos.observe(n);n.querySelectorAll('.pimg').forEach(e=>vistos.observe(e))};
 new MutationObserver(L=>{for(const m of L){if(m.type==='childList')m.addedNodes.forEach(olha);else if(m.target.classList.contains('pimg')&&m.target.dataset.vivo&&!m.target.dataset.boss)atualizar(m.target)}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-/* chapéu ou acessório escolhido aparece ao lado do explorador */
-const usa=k=>{if(!k)return '';const h=k.hat>0&&typeof HATS!=='undefined'&&HATS[k.hat],a=k.ac&&typeof Meta!=='undefined'&&Meta.ACESS.find(x=>x[0]===k.ac);if(!h&&!a)return '';return `<i class="item-usa" role="img" aria-label="${_('Usando','Wearing')}: ${[h&&_(...h[0]),a&&_(...a[2])].filter(Boolean).join(', ')}">${h?`<svg viewBox="16 4 68 62">${h[2]}</svg>`:''}${a?`<b>${a[1]}</b>`:''}</i>`};
-const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span class="heroi pimg ${pose}" data-g="${g}" ${extra}><img alt="${esc(_(...ALT[n]))}" draggable="false" decoding="async">${usa(k)}</span>`};
+/* o chapéu vai vestido na própria arte; o acessório aparece grande, junto do explorador */
+const item=k=>k&&k.hat>0?k.hat:0;
+const junto=k=>{const a=k&&k.ac&&typeof Meta!=='undefined'&&Meta.ACESS.find(x=>x[0]===k.ac);return a?`<i class="acess" role="img" aria-label="${_(...a[2])}">${a[1]}</i>`:''};
+const heroi=(k,pose='',extra='')=>{const g=quem(k),n=nome(g,pose);return `<span class="heroi pimg ${pose}" data-g="${g}" ${item(k)?`data-hat="${item(k)}"`:''} ${extra}><img alt="${esc(_(...ALT[n]))}" draggable="false" decoding="async">${junto(k)}</span>`};
 const chefe=(y,mood='')=>`<span class="vilao pimg ${mood}" data-boss="${y}"><img alt="${esc(_(...ALT[CHEFE[y]]))}" draggable="false" decoding="async"></span>`;
-const rosto=(k,h)=>`<span class="rosto"><img src="${DIR}${quem(k)}-rosto.webp" alt="${esc(_(...ALT[quem(k)]))}" draggable="false" onerror="this.parentNode.outerHTML=Hero.face(kid(),kid().hat)"></span>`;
+const rosto=(k,h)=>`<span class="rosto" ${item(k)?`data-g="${quem(k)}" data-hat="${item(k)}"`:''}><img src="${DIR}${quem(k)}-rosto.webp" alt="${esc(_(...ALT[quem(k)]))}" draggable="false" onerror="this.parentNode.outerHTML=Hero.face(kid(),kid().hat)"></span>`;
 /* só o que a tela atual vai usar */
 function precarregar(){const g=quem(),com=l=>pre(comPoses(g)?l.map(p=>p?g+'-'+p:g):[g]);
  const l=document.getElementById('licao'),p=document.getElementById('pista');
@@ -68,4 +70,4 @@ function caminhar(el,dx,dy){const h=el.querySelector('.heroi');if(!h||calmo())re
  el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:ms,easing:'ease-in-out'});h.classList.add('run');
  const t=setInterval(()=>{const r=h.getBoundingClientRect();if(!r.width)return;Juice.poeira(r.left+r.width/2,r.bottom-4);if(h.dataset.g!=='exploradora-6')Som.pouso()},190);
  setTimeout(()=>{clearInterval(t);h.classList.remove('run')},ms)}
-return{usa,CHEFE,LISTA,ROTULO,quem,heroi,chefe,rosto,pre,caminhar,url}})();
+return{CHEFE,LISTA,ROTULO,quem,heroi,chefe,rosto,pre,caminhar,url}})();

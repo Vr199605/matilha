@@ -44,7 +44,7 @@ const route=()=>location.hash.startsWith('#/')?location.hash.slice(2):location.h
 const hits=()=>okAll(kid()),left=()=>5-hits()%5;
 const premio=()=>`<div class="premio">${_(`Série de 5 acertos`,`Streak of 5`)}<span>${[0,1,2,3,4].map(i=>`<i class="${i<hits()%5?'on':''}"></i>`).join('')}</span></div>`;
 /* barra fixa do jogo */
-function topbar(){const k=kid();$('who2').innerHTML=`${Pers.rosto(k)}${Pers.usa(k)}<span class="nm">${esc(kname())}</span>`;$('who2').setAttribute('aria-label',_('Jogadores','Players'));
+function topbar(){const k=kid();$('who2').innerHTML=`${Pers.rosto(k)}<span class="nm">${esc(kname())}</span>`;$('who2').setAttribute('aria-label',_('Jogadores','Players'));
  $('tnv').innerHTML=`${Ico('estrela')} ${_('Nv','Lv')} ${lvl(k.p)}`;$('tsh').innerHTML=`${Ico('concha')} ${k.sh}`;$('tsq').innerHTML=`${Ico('fogo')} ${streak(norm(k))}`;$('tsq').title=_('dias seguidos','days in a row');
  $('tho').innerHTML=`${Ico('coracao')} 5`;$('tho').title=_('corações da lição','lesson hearts');$('tmeta').innerHTML=Trilha.anel(k);$('tmeta').setAttribute('aria-label',_(`Meta do dia: ${k.dg.n} de ${Meta.META} acertos`,`Daily goal: ${k.dg.n} of ${Meta.META} right answers`));
  $('tmt').innerHTML=Ico(P.mute?'mudo':'som');$('tmt').setAttribute('aria-label',P.mute?_('Ligar o som','Turn sound on'):_('Desligar o som','Turn sound off'));$('tlg').textContent=LG==='pt'?'PT':'EN';$('tlg').hidden=route()!=='';$('ajuda').hidden=route()!==''&&route()!=='ilhas';$('tho').hidden=$('tmeta').hidden=route()!=='';$('tnv').hidden=route()==='';
