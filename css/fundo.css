@@ -386,3 +386,34 @@ html body #placar{background:#6446c8;color:#fff;font-weight:800}
 /* rótulos das bandejas sempre por cima dos feixes */
 .bandeja>small{display:block;position:relative;z-index:2;margin-bottom:8px;color:#062c38}html body i.molho{animation:none}
 #scn:empty,#lvn:empty,#prl:empty{display:none!important}
+
+/* v6: faixa reservada para avisos logo abaixo do cabeçalho; nada flutua sobre o conteúdo */
+:root{--mr:34px}
+html body{padding-top:calc(var(--hb) + var(--mr))}
+html body.play{padding-top:0}
+html body #home{top:calc(var(--hb) + var(--mr))}
+html body.play #hud{top:calc(var(--hb) + var(--mr));padding-top:2px}
+html body #box{top:calc(var(--hb) + var(--mr))!important}
+html body.play #box{top:0!important;padding-top:calc(var(--hb) + var(--mr) + 6px)!important}
+html body #toast,html body #toast.na-pista,html body.atHome #toast,html body:has(#box:not([hidden])) #toast{position:fixed;top:calc(var(--hb) + 2px)!important;bottom:auto!important;left:50%;transform:translateX(-50%);box-sizing:border-box;width:calc(100% - 16px);max-width:520px;height:calc(var(--mr) - 4px);min-height:0;margin:0;padding:0 10px;display:flex;align-items:center;justify-content:center;font-size:12.5px!important;line-height:1.15;white-space:normal;overflow:hidden;box-shadow:none;border-radius:10px;pointer-events:none;z-index:97}
+html body #toast[hidden]{display:none}
+html body .cart>b{flex:none;width:30px;display:grid;place-items:center}
+html body .cart>span{flex:1;overflow-wrap:break-word}
+.qi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#062c38;color:#fff;font-style:normal;font-size:13px;font-weight:800;vertical-align:-4px}
+html body .mao{right:-34px;bottom:-42px}
+html body.painel:not(.play)::before{content:"";position:fixed;left:0;right:0;top:var(--hb);height:var(--mr);background:#fff;z-index:95;box-shadow:0 2px 0 #0a5a6e22}
+/* v6: com a explicação aberta, a pista encolhe; se a atividade ainda não couber inteira, sai de cena em vez de aparecer cortada */
+@media(max-width:560px){
+ html body #hud:has(#low #fb) #pista:not(.boss){height:92px;min-height:0}
+ html body #hud:has(#low #fb) #pista:not(.boss) :is(.heroiw,.heroiw .heroi){width:40px;height:56px}
+ html body #hud:has(#low #fb) #pista:not(.boss)::before{display:none}
+}
+html body.fb-cheio #hud:has(#low #fb) #act{display:none}
+html body.fb-cheio #opts,html body.fb-cheio #choices{visibility:hidden}
+html body .unid small{white-space:normal;overflow:visible;text-overflow:clip}
+@media(max-height:700px){
+ :root{--mr:30px}
+ html body.play #pista:not(.boss){height:66px;min-height:0}
+ html body.play #pista:not(.boss) :is(.heroiw,.heroiw .heroi){width:36px;height:50px}
+ html body.play #pista:not(.boss)::before{display:none}
+}

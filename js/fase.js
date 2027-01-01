@@ -6,7 +6,7 @@ const OBST=['#ff6f59','#3f6fb0','#c07a48','#7fae3a','#e0518c','#ff8a1f','#8f6fe0
 const PW=[['escudo','escudo',15,['Escudo de coração','Heart shield'],['Protege 1 coração no quiz.','Protects 1 heart in the quiz.']],['dica','lampada',10,['Dica','Hint'],['Tira duas respostas erradas.','Removes two wrong answers.']],['tempo','relogio',10,['Mais tempo','Extra time'],['Ganha 15 segundos no quiz.','15 more seconds in the quiz.']],['ima','ima',20,['Ímã de conchas','Shell magnet'],['Cada acerto vale 1 concha a mais.','Each right answer gives 1 more shell.']]];
 let api,shown='';
 const $$=i=>document.getElementById(i);
-function scene(){const p=$$('pista');p.innerHTML=`<div id="fala"></div><div class="chao"><div id="stars"></div><span class="heroiw"></span><span class="obst"></span><span class="fileira"></span></div>`}
+function scene(){const p=$$('pista');p.innerHTML=`<div class="chao"><div id="stars"></div><span class="heroiw"></span><span class="obst"></span><span class="fileira"></span></div>`}
 /* redesenha a pista a cada atualização do topo */
 function hud(s){const p=$$('pista');if(!p)return;if(!s||s.rx){p.hidden=true;shown='';return}p.hidden=false;const key=(s.boss?'b'+s.y:s.gd?'g'+s.id:'f'+(s.id||'d'))+'|'+(s.boss?'':'');
  if(!s.cena){s.cena=1;shown=''}
@@ -14,7 +14,7 @@ function hud(s){const p=$$('pista');if(!p)return;if(!s||s.rx){p.hidden=true;show
  p.classList.toggle('boss',!!s.boss);const n=s.gd?2:s.diag?8:6,i=s.gd?s.gn||0:s.i||0,st=$$('stars');
  st.innerHTML=s.boss?'':Array.from({length:n},(_x,j)=>`<i class="${j<i?(s.r&&s.r[j]===0?'err':'on'):''}">${Ico(j===2&&n===6?'bandeira':j===n-1?'medalha':'estrela')}</i>`).join('');
  const h=p.querySelector('.heroiw'),o=p.querySelector('.obst');if(s.boss){h.style.left='2%';o.innerHTML='';p.querySelector('.vida span').innerHTML=Array.from({length:s.meta||8},(_x,j)=>`<i class="${j<(s.meta||8)-(s.okc||0)?'on':''}"></i>`).join('')}else{const f=Math.min(i,n)/n,x=`(100% - var(--hw) - 54px) * ${f.toFixed(3)}`;h.style.left=`calc(${x} + 4px)`;o.style.left=`calc(${x} + var(--hw) + 2px)`;if(o.dataset.i!==String(i)){o.dataset.i=i;o.innerHTML=i<n?OBST[api.year()]:''}}}
-let tf=0;const say=(t,ms=1800)=>{const f=$$('fala');if(!f)return;f.textContent=t;f.classList.add('on');clearTimeout(tf);tf=setTimeout(()=>f.classList.remove('on'),ms)};
+const say=t=>fala(t);
 /* reação do personagem e do chefão a cada resposta */
 function answer(s,ok,fast){const p=$$('pista');if(!p)return;const h=p.querySelector('.heroi'),o=p.querySelector('.obst'),v=p.querySelector('.vilao');
  if(ok){Hero.act(h,!v&&s.st>=3?'yay':v?'atira':'jump',1000);Hero.sfx.jump();if(v){Hero.act(v,'dano');Hero.sfx.hit()}else{Hero.act(o,'some')}

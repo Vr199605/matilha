@@ -5,8 +5,8 @@ const $j=()=>document.getElementById('juntos');
 const lista=()=>Object.keys(SK).filter(i=>SK[i].y===y&&SK[i].u===u);
 const materias=()=>SUB.map((_x,i)=>i).filter(i=>shows(kid(),i,y)&&Object.keys(SK).some(s=>SK[s].y===y&&SK[s].u===i));
 const plano=()=>{const k=kid(),p=k&&k.plano;if(!p)return null;p.ids=p.ids.filter(i=>SK[i]);p.feitos=p.feitos||[];const falta=p.ids.filter(i=>!p.feitos.includes(i));return p.ids.length?{ids:p.ids,falta,prox:falta[0]}:null};
-/* aviso grande de mudança de fase: aparece sozinho e não bloqueia o toque */
-function faixa(titulo,texto){document.getElementById('faixa')?.remove();const d=document.createElement('div');d.id='faixa';d.setAttribute('role','status');d.innerHTML=`<b>${titulo}</b><span>${esc(texto)}</span>`;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+/* mudança de fase: aviso na faixa reservada, sem cobrir a tela */
+function faixa(titulo,texto){avisa(titulo+' · '+texto)}
 /* posição da habilidade na trilha da matéria: fase N de M */
 function fase(id){const T0=Trilha.nos(SK[id].y,SK[id].u),i=T0.L.findIndex(n=>n.id===id);return i<0?null:{n:i+1,total:T0.L.length}}
 function entrou(id){const p=kid().pend;let f=fase(id),nome=sn(id);if(p&&p.id===id){const T0=Trilha.nos(p.y,+p.key.split(':')[1]),i=T0.L.findIndex(n=>n.key===p.key);if(i>=0){f={n:i+1,total:T0.L.length};nome=Trilha.nomeNo(T0.L[i])}}if(f&&document.body.classList.contains('play'))faixa(`${_('Fase','Stage')} ${f.n} ${_('de','of')} ${f.total}`,nome)}

@@ -1,6 +1,6 @@
 /* Ilhas do Saber · trilha única (tela principal), meta do dia, revisão, desafio do dia, evento da semana e álbum */
 /* cartões de escolha do explorador, usados no tutorial e no álbum */
-const escolha=k=>`<div class="quem" role="group" aria-label="${_('Explorador','Explorer')}">${Pers.LISTA.map(g=>`<button data-pg="${g}" aria-pressed="${Pers.quem(k)===g}">${Pers.heroi({pg:g})}<b>${_(...Pers.ROTULO[g])}</b></button>`).join('')}</div>`;
+const escolha=k=>`<div class="quem" role="group" aria-label="${_('Personagem','Character')}">${Pers.LISTA.map(g=>`<button data-pg="${g}" aria-pressed="${Pers.quem(k)===g}">${Pers.heroi({pg:g})}<b>${_(...Pers.ROTULO[g])}</b></button>`).join('')}</div>`;
 /* apelido por figuras: nada de digitar nem de dado pessoal */
 const APELIDOS=[['estrela','Estrela','Star'],['concha','Concha','Shell'],['raio','Raio','Flash'],['fogo','Foguinho','Spark'],['coroa','Coroa','Crown'],['bandeira','Bandeira','Flag']];
 const apelidos=k=>`<div class="apelidos" role="group" aria-label="${_('Apelido','Nickname')}"><p>${_('Meu apelido:','My nickname:')} <b class="apelido-atual">${esc(k.n)}</b></p>${APELIDOS.map(([i,p,e])=>`<button data-nm="${_(p,e)}" aria-pressed="${k.n===_(p,e)}">${Ico(i)}<small>${_(p,e)}</small></button>`).join('')}</div>`;
@@ -20,7 +20,7 @@ const vencidas=k=>Object.keys(prep(k).rv).filter(i=>SK[i]&&k.rv[i].due<=dia()&&s
 const FIG=['🦀🐢🐬🦩🐙🐠','🦭🐳🦞🐡🦑🪼','🦉🐿️🦔🐌🦫🦦','🐓🐑🐄🐎🐖🦚','🐝🦋🐞🐇🦌🐘','🦎🐊🐍🦂🦇🐉','🦄🦖🦕👾🐧🐺'].map(s=>[...new Intl.Segmenter('pt',{granularity:'grapheme'}).segment(s)].map(x=>x.segment));
 const figura=(k,y)=>{const f=FIG[y].find(e=>!k.fig.includes(e));if(f){k.fig.push(f);return f}return ''};
 const coroas=k=>Object.keys(prep(k).cr).length+Object.values(k.sp).filter(v=>v===2).length;
-const ACESS=[['laco','🎀',['Laço','Bow'],1],['oculos','🕶️',['Óculos escuros','Sunglasses'],2],['capa','🦸',['Capa de herói','Hero cape'],4],['balao','🎈',['Balão','Balloon'],6],['coroa','👑',['Coroa dourada','Golden crown'],10]];
+const ACESS=[['laco','🎀',['Laço','Bow'],1],['oculos','🕶️',['Óculos escuros','Sunglasses'],2],['capa','🦸',['Capa de {herói|heroína}','Hero cape'],4],['balao','🎈',['Balão','Balloon'],6],['coroa','👑',['Coroa dourada','Golden crown'],10]];
 /* fim de uma lição ou tarefa: nó concluído, coroa, figurinha */
 function fim({y,key,id,perfeita,acerto,jaFeito}){const k=prep(norm(kid()));let coroa=false,msg=[];const antes=coroas(k);
  if(key){const v=k.sp[key]||0;k.sp[key]=v&&perfeita?2:Math.max(v,1);coroa=k.sp[key]===2&&v!==2}
@@ -82,7 +82,7 @@ function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.
  const missoes=today(k).map(m=>`<li class="${m.got?'ok':''}"><span>${Ico(m.got?'estrela':'alvo')} ${m.t}</span><b>${Math.min(m.v,m.n)}/${m.n}</b></li>`).join('');
  const med=k.dd[hoje];
  const html=`<div class="trl" data-ano="${y}">
- <div class="unid" style="--c:${CUID[u]}"><button data-go="ilhas" aria-label="${_('Trocar de ilha no mapa','Change island on the map')}">${Ico('mapa')}</button><div><b>${yi(y)}</b><small>${_('Fase','Stage')} ${Math.min(T0.atual+1,L.length)}/${L.length} · ${yn(y)} · ${subn(u)}</small></div><button data-mat aria-expanded="false">${_('Matéria','Subject')} ▾</button><div class="atalhos-t"><button data-jt="ajuda">❔ ${_('Como jogar','How to play')}</button><button data-jt="abrir">👨‍👩‍👧 ${_('Estudar juntos','Study together')}</button></div>${Juntos.cartao()}</div>
+ <div class="unid" style="--c:${CUID[u]}"><button data-go="ilhas" aria-label="${_('Trocar de ilha no mapa','Change island on the map')}">${Ico('mapa')}</button><div><b>${yi(y)}</b><small>${_('Fase','Stage')} ${Math.min(T0.atual+1,L.length)}/${L.length} · ${yn(y)} · ${subn(u)}</small></div><button data-mat aria-expanded="false">${_('Matéria','Subject')} ▾</button><div class="atalhos-t"><button data-jt="ajuda"><i class="qi" aria-hidden="true">?</i> ${_('Como jogar','How to play')}</button><button data-jt="abrir">👨‍👩‍👧 ${_('Estudar juntos','Study together')}</button></div>${Juntos.cartao()}</div>
  <div class="mats" hidden>${SUB.map((_x,i)=>i).filter(i=>shows(k,i,y)&&ids(y,i).length).map(i=>`<button data-hu="${i}" aria-pressed="${i===u}">${subn(i)}</button>`).join('')}</div>
  <div class="cartoes"><button class="cart dia" data-esp="dia"><b>${Ico(med?'medalha':'raio')}</b><span>${_('Desafio do dia','Daily challenge')}<small>${med?_('Volta em ','Back in ')+faltaDia():_('Vale medalha','Win a medal')}</small></span></button><button class="cart semana" data-esp="ev"><b>${Ico('presente')}</b><span>${_(...ev[0])}<small>${k.ev[w]?_('Lembrança ganha ','Keepsake won ')+k.ev[w]:_('Ganhe a lembrança ','Win the keepsake ')+ev[2]}</small></span></button></div>
  <details class="miss"><summary>${Ico('alvo')} ${_('Missões de hoje','Today’s missions')} <b>${today(k).filter(m=>m.got).length}/3</b></summary><ul>${missoes}</ul></details>
@@ -101,7 +101,7 @@ function rola(el,suave){if(!el.dataset.rola){el.dataset.rola=1;el.addEventListen
 /* álbum e guarda-roupa */
 function album(){const k=Meta.prep(norm(kid())),b=document.getElementById('album'),n=Meta.coroas(k),meds=Object.keys(k.dd).length,evs=Object.values(k.ev);
  b.innerHTML=`<header><h2>📒 ${_('Meu álbum','My album')}</h2><button data-fecha aria-label="${_('Fechar','Close')}">✕</button></header><main><p><b>${k.fig.length}</b> ${_('figurinhas','stickers')} · <b>${n}</b> 👑 · <b>${meds}</b> 🏅${evs.length?' · '+evs.join(' '):''}</p>
- <h3>${_('Meu explorador','My explorer')}</h3>${Meta.escolha(k)}
+ <h3>${_('{Meu explorador|Minha exploradora}','My explorer')}</h3>${Meta.escolha(k)}
  <h3>${_('Meu visual','My look')}</h3><div class="roupas"><button data-ac="" aria-pressed="${!k.ac}">🚫<small>${_('Nada','None')}</small></button>${Meta.ACESS.map(([id,e,nm,c])=>`<button data-ac="${id}" aria-pressed="${k.ac===id}" ${n<c?'disabled':''}>${e}<small>${n<c?_(pl(c,'coroa','coroas'),pl(c,'crown','crowns')):_(...nm)}</small></button>`).join('')}</div>
  <div class="previa-a">${Hero.body(k,'aceno')}</div><p class="leg">${_('Coroas vêm de repetir uma fase sem errar. Chapéus continuam em Prêmios.','Crowns come from replaying a stage with no mistakes. Hats are still under Prizes.')} <button class="lk" data-premios>${_('Ver chapéus','See hats')}</button></p>
  <h3>${_('Chefões','Bosses')}</h3><div class="chefoes">${Hero.BOSS.map((c,y)=>`<figure class="${k.crown[y]?'tem':''}">${Hero.boss(y)}<figcaption>${k.crown[y]?_(...c.n):Ico('cadeado')+' ?'}</figcaption></figure>`).join('')}</div>

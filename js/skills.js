@@ -1,5 +1,9 @@
 /* Matilha · currículo bilíngue e geradores de perguntas */
-let LG='pt';const _=(p,e)=>LG==='en'?e:p;
+let LG='pt';
+/* textos com {masculino|feminino} seguem o personagem escolhido */
+const FEM=()=>{try{const g=kid().pg||'';return g==='capita'||g.startsWith('exploradora')}catch(e){return false}},
+GEN=t=>typeof t==='string'?(t.includes('{')?t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(m,a,b)=>FEM()?b:a):t):Array.isArray(t)&&t.some(x=>typeof x==='string'&&x.includes('{'))?t.map(GEN):t,
+_=(p,e)=>GEN(LG==='en'?e:p);
 const pl=(n,s,p)=>n+' '+(n===1?s:p),nf=(x,d)=>x.toLocaleString(LG==='en'?'en-US':'pt-BR',d!==undefined?{minimumFractionDigits:d,maximumFractionDigits:d}:{maximumFractionDigits:4}).replace(/^-/,'−');
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),fr=(a,b)=>a+'/'+b,sm=(a,b)=>{const g=gcd(a,b);return b/g===1?''+a/g:a/g+'/'+b/g},mn=n=>(n<0?'−':'')+Math.abs(n);
 const CO=[0xff6452,0xffc93c,0x3fa7ff,0x7a6ff0,0x35bf8f,0xff8fb8];
