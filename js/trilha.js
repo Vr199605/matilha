@@ -47,15 +47,16 @@ const materia=y=>{const S=SUB.map((_x,u)=>u).filter(u=>shows(kid(),u,y)&&ids(y,u
 const ids=(y,u)=>Object.keys(SK).filter(i=>SK[i].y===y&&SK[i].u===u);
 /* nós da trilha: duas fases e um nó especial, até o chefão */
 function nos(y,u){const k=Meta.prep(norm(kid())),L=ids(y,u),out=[];let e=(y*3+u)%ESP.length;
- const usa=t=>!(t==='traco'&&y>2)&&!((t==='quiz'||t==='desafio'||t==='ouve')&&!sorteio(t,y,u));
- L.forEach((id,i)=>{out.push({t:'fase',id,feito:done(k,id),coroa:!!k.cr[id]});if(i%2===1||i===L.length-1){let n=0;while(!usa(ESP[e%ESP.length][0])&&n++<ESP.length)e++;const s=ESP[e++%ESP.length],key=`${y}:${u}:${i}`;out.push({t:s[0],s,key,feito:!!k.sp[key],coroa:k.sp[key]===2})}});
+ /* quiz e desafio revisam só o que veio antes, para nunca concluir uma fase ainda não jogada */
+ const usa=(t,i)=>!(t==='traco'&&y>2)&&!((t==='quiz'||t==='desafio'||t==='ouve')&&!sorteio(t,y,u,i));
+ L.forEach((id,i)=>{out.push({t:'fase',id,feito:done(k,id),coroa:!!k.cr[id]});if(i%2===1||i===L.length-1){let n=0;while(!usa(ESP[e%ESP.length][0],i)&&n++<ESP.length)e++;const s=ESP[e++%ESP.length],key=`${y}:${u}:${i}`;out.push({t:s[0],s,key,feito:!!k.sp[key],coroa:k.sp[key]===2})}});
  /* mini-chefão na fase 5 da trilha; quem já passou desse ponto não volta atrás */
- if(out.length>5){const p=4,key=`${y}:${u}:mini`;out.splice(p,0,{t:'mini',key,ids:out.slice(0,p).filter(n=>n.t==='fase').map(n=>n.id),feito:!!k.sp[key]||out.slice(p).some(n=>n.feito)})}
+ if(out.length>5){const p=4,key=`${y}:${u}:mini`;out.splice(p,0,{t:'mini',key,ids:out.slice(0,p).filter(n=>n.t==='fase').map(n=>n.id),feito:!!k.sp[key]})}
  let atual=out.findIndex(n=>!n.feito);if(atual<0)atual=out.length;out.forEach((n,i)=>n.aberto=n.feito||i<=atual);
  const fases=out.filter(n=>n.t==='fase'),pronto=fases.filter(n=>n.feito).length>=Math.ceil(fases.length*.7)||!!k.crown[y];
  const meta=Math.ceil(fases.length*.7);let c=0;const abre=out.findIndex(n=>n.t==='fase'&&++c===meta)+1;
  return{L:out,atual,chefe:{aberto:pronto,abre,falta:Math.max(0,meta-fases.filter(n=>n.feito).length)}}}
-function sorteio(t,y,u){const m=t==='ouve'?'ouvir':t,f=Home.MODES[m].f;const a=ids(y,u).filter(i=>f(SK[i].k));return a.length?a[0]:null}
+function sorteio(t,y,u,ate){const m=t==='ouve'?'ouvir':t,f=Home.MODES[m].f;const a=ids(y,u).slice(0,ate+1).filter(i=>f(SK[i].k));return a.length?a[0]:null}
 const nomeNo=n=>n.t==='fase'?sn(n.id):n.t==='mini'?_('Mini-chefão','Mini boss'):_(...n.s[3]);
 const corNo=n=>n.t==='fase'?CUID[SK[n.id].u]:n.t==='mini'?'#c0392b':n.s[2];
 const icoNo=n=>{if(n.t==='mini')return Ico('coracao');if(n.t!=='fase')return Ico(n.t==='mapa'?'mapab':n.t);const k=SK[n.id].k;return Ico({par:'par',cat:'classe',ord:'seq',sol:'traco',lac:'lapis',txt:'historia'}[k]||'m'+SK[n.id].u)};
@@ -63,7 +64,7 @@ const icoNo=n=>{if(n.t==='mini')return Ico('coracao');if(n.t!=='fase')return Ico
 function abrir(n,y){if(n.t==='fase')return api.play(n.id);
  if(n.t==='mini')return api.boss(y,n);
  if(n.t==='treinar'){kid().hm.y=y;Meta.fim({y,key:n.key,perfeita:false,acerto:1});return Home.go('treinar')}
- if(n.t==='quiz'||n.t==='desafio'||n.t==='ouve'){const m=n.t==='ouve'?'ouvir':n.t,uu=+n.key.split(':')[1],a=ids(y,uu).filter(i=>Home.MODES[m].f(SK[i].k)),b=a.filter(i=>!done(kid(),i));const id=pick(b.length?b:a);kid().pend={key:n.key,y,id};save();return api.play(id,m)}
+ if(n.t==='quiz'||n.t==='desafio'||n.t==='ouve'){const m=n.t==='ouve'?'ouvir':n.t,[,uu,ate]=n.key.split(':').map(Number),id=pick(ids(y,uu).slice(0,ate+1).filter(i=>Home.MODES[m].f(SK[i].k)));kid().pend={key:n.key,y,id};save();return api.play(id,m,true)}
  Mec.abrir({tipo:n.t,itens:Mec.itens(n.t,y),onFim:r=>Meta.fim({y,key:n.key,perfeita:r.perfeita,acerto:1})})}
 function licaoEspecial(tipo){const y=ano(),k=Meta.prep(norm(kid()));
  if(tipo==='dia'){const itens=comSemente(dkey()+':'+y+':'+LG,()=>['par','seq','historia','classe'].flatMap(t=>Mec.itens(t,y).slice(0,t==='historia'||t==='seq'?2:1)));return Mec.abrir({itens,onFim:r=>{const n=!k.dd[dkey()];k.dd[dkey()]=r.perfeita?2:k.dd[dkey()]||1;if(n)k.sh+=10;const x=Meta.fim({y,perfeita:r.perfeita,acerto:1});x.msg=(n?_('🏅 Medalha do dia e mais 10 conchas!','🏅 Daily medal and 10 more shells!')+'<br>':'')+x.msg;return x}})}
@@ -92,8 +93,8 @@ function render(y){const k=Meta.prep(norm(kid())),u=materia(y),T0=nos(y,u),L=T0.
  save();return html}
 const feitos={},onde={};
 /* depois de concluir uma fase, o personagem corre do nó anterior até o novo */
-function andar(el){const t=el.querySelector('.trl'),a=el.querySelector('.mora');if(!t||!a)return;const pts=[...el.querySelectorAll('.caminho .ponto')],i=pts.indexOf(a.closest('.ponto')),chave=t.dataset.ano+':'+kid().n+':'+(el.querySelector('.unid small')||{}).textContent,de=onde[chave];onde[chave]=i;if(de===undefined||de===i||!pts[de])return;const p=pts[de].getBoundingClientRect(),q=pts[i].getBoundingClientRect();setTimeout(()=>Pers.caminhar(a,p.left-q.left,p.top-q.top),250)}
-function desenhar(el){const c=el.querySelector('.caminho'),t=el.querySelector('.trl');if(!c||!t)return;const chave=t.dataset.ano+':'+kid().n,n=el.querySelectorAll('.ponto:not(.preso)').length;if(feitos[chave]!==undefined&&n>feitos[chave]){const p=c.querySelector('path');c.style.setProperty('--len',Math.ceil(p.getTotalLength()*4));c.classList.add('nova');Som.nivel()}feitos[chave]=n}
+function andar(el){const t=el.querySelector('.trl'),a=el.querySelector('.mora');if(!t||!a)return;const pts=[...el.querySelectorAll('.caminho .ponto')],i=pts.indexOf(a.closest('.ponto')),chave=t.dataset.ano+':'+P.cur+':'+(el.querySelector('.unid small')||{}).textContent,de=onde[chave];onde[chave]=i;if(de===undefined||de===i||!pts[de])return;const p=pts[de].getBoundingClientRect(),q=pts[i].getBoundingClientRect();setTimeout(()=>Pers.caminhar(a,p.left-q.left,p.top-q.top),250)}
+function desenhar(el){const c=el.querySelector('.caminho'),t=el.querySelector('.trl');if(!c||!t)return;const chave=t.dataset.ano+':'+P.cur,n=el.querySelectorAll('.ponto:not(.preso)').length;if(feitos[chave]!==undefined&&n>feitos[chave]){const p=c.querySelector('path');c.style.setProperty('--len',Math.ceil(p.getTotalLength()*4));c.classList.add('nova');Som.nivel()}feitos[chave]=n}
 let parado=0;
 const some=el=>{const b=el.querySelector('.continuar');if(!b)return;b.classList.add('some');clearTimeout(parado);parado=setTimeout(()=>{const c=el.querySelector('.ponto.chefe'),r=c&&c.getBoundingClientRect();b.classList.toggle('some',!!r&&r.top<innerHeight-40&&r.bottom>innerHeight-110)},500)};
 function rola(el,suave){if(!el.dataset.rola){el.dataset.rola=1;el.addEventListener('scroll',()=>some(el),{passive:true})}desenhar(el);setTimeout(()=>andar(el),0);const a=el.querySelector('.ponto.atual')||el.querySelector('.ponto.chefe');if(!a)return;let y=-a.offsetHeight/2;for(let n=a;n&&n!==el;n=n.offsetParent)y+=n.offsetTop;const topo=(el.querySelector('.unid')?.offsetHeight||90)+24,v=y-el.scrollTop;if(v<topo||v>el.clientHeight-240)el.scrollTo({top:Math.max(0,y-Math.max(el.clientHeight*.4,topo)),behavior:suave?'smooth':'auto'})}
