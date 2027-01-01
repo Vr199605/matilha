@@ -345,6 +345,34 @@ html body .ponto .mora{top:6px;height:66px}html body .ponto .mora .heroi{width:4
 #desc .ex-linha u{text-decoration:none;font-weight:800;font-size:13px;color:#fff;background:#0a5566;border-radius:8px;padding:1px 4px;opacity:0;animation:surge-x .3s var(--d) forwards}
 #desc .ex-linha i.buraco{background:#ffd23f;display:grid}#desc .ex-linha i.buraco>*{grid-area:1/1;font:inherit;text-decoration:none}#desc .ex-linha i.buraco s{animation:some-x .4s var(--d) forwards}#desc .ex-linha i.buraco b{opacity:0;animation:pula-x .6s var(--d) forwards}
 @keyframes some-x{to{opacity:0}}@keyframes pula-x{0%{opacity:0;transform:scale(2)}100%{opacity:1;transform:none}}
-#desc .ex-passos{list-style:none;margin:0;padding:0;width:min(460px,100%);display:grid;gap:6px}#desc .ex-passos li{background:#fff8dc;color:#062c38;border-radius:14px;padding:8px 12px;font-weight:700;opacity:0;animation:surge-x .45s var(--d) forwards}
+#desc .ex-passos{margin:0;padding:0;width:min(460px,100%);display:grid;gap:6px}#desc .ex-passos p{margin:0;text-align:center;background:#fff8dc;color:#062c38;border-radius:14px;padding:8px 12px;font-weight:700;opacity:0;animation:surge-x .45s var(--d) forwards}
 #desc .ex-rever{min-height:44px;font-size:15px}
-@media(prefers-reduced-motion:reduce){#desc .ex-linha i,#desc .ex-linha u,#desc .ex-linha b,#desc .ex-passos li{opacity:1;animation:none!important}#desc .ex-linha i.buraco s{display:none}}
+@media(prefers-reduced-motion:reduce){#desc .ex-linha i,#desc .ex-linha u,#desc .ex-linha b,#desc .ex-passos p{margin:0;text-align:center;opacity:1;animation:none!important}#desc .ex-linha i.buraco s{display:none}}
+
+/* pista: nada cortado nem coberto */
+#pista{--hw:68px}@media(max-height:700px){#pista{--hw:52px}body.dom #pista{--hw:36px}}
+html body #pista:not(.boss) .obst{width:24px}
+html body #pista #fala{z-index:6;top:4px;left:50%;right:auto;translate:-50% 0;max-width:92%;white-space:nowrap}
+html body #pista.boss{overflow:visible}html body #pista.boss .chefe{right:8px}
+body:has(#pista.boss:not([hidden])) #hud #sc{visibility:hidden}
+html body #bar{box-sizing:border-box;padding-left:8px;padding-right:8px}#bar>*:not(#sc){flex:none}
+/* barra inferior do mapa: Continuar e navegação lado a lado */
+.doca{position:fixed;left:0;right:0;bottom:0;height:72px;z-index:41;display:flex;gap:6px;align-items:center;justify-content:center;padding:0 8px;box-sizing:border-box;background:#fff;box-shadow:0 -3px 10px #0002}
+html body .doca .continuar,html body .doca .continuar.some{position:static;flex:1 1 auto;min-width:0;max-width:420px;margin:0;padding:4px 10px;font-size:16px;translate:none}
+.doca .continuar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.doca nav{display:flex;gap:4px;flex:none}.doca nav button{width:58px;min-height:54px;border:0;border-radius:14px;background:#eef6f8;color:#062c38;font:800 11px Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}.doca nav .ico{width:24px;height:24px}
+@media(min-width:700px){.doca nav button{width:86px;font-size:13px}}
+/* aviso no mapa ganha faixa própria acima da barra, sem cobrir fase nem nome */
+html body.atHome.aviso #home{bottom:124px}
+html body.atHome.aviso::after{height:124px}
+html body.atHome #toast{bottom:76px!important;min-height:0;white-space:normal;box-sizing:border-box;max-width:96vw}
+/* ranking: o painel acompanha o conteúdo */
+body.painel #ranking,body.painel #ranking>.in{min-height:0!important;height:auto!important}
+body.com-foto.painel[data-sec=ranking] #ranking>.in{max-width:620px;margin:0 auto}
+@media(min-width:700px){html body.com-foto #pod{aspect-ratio:16/10;max-width:520px}}
+#desc .ex-bolas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(360px,100%)}
+#desc .ex-bolas i{width:30px;height:30px;border-radius:50%;background:#3fa7ff;box-shadow:0 3px 0 #1c6fb5;opacity:0;animation:surge-x .25s var(--d) forwards}#desc .ex-bolas i.nova{background:#ff8a3d;box-shadow:0 3px 0 #b8581a}
+#desc .ex-bolas i.sai{animation:surge-x .25s .3s forwards,saiu-x .6s var(--d) forwards}@keyframes saiu-x{to{background:#d5dee0;box-shadow:none;transform:scale(.6) translateY(10px)}}
+@media(prefers-reduced-motion:reduce){#desc .ex-bolas i{opacity:1;animation:none!important}#desc .ex-bolas i.sai{background:#d5dee0}}
+/* explorador um pouco maior no mapa, para o item aparecer bem */
+html body .ponto .mora{top:-6px;width:58px;height:80px}html body .ponto .mora .heroi{width:56px;height:76px}

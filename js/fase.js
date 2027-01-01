@@ -9,10 +9,11 @@ const $$=i=>document.getElementById(i);
 function scene(){const p=$$('pista');p.innerHTML=`<div id="fala"></div><div class="chao"><div id="stars"></div><span class="heroiw"></span><span class="obst"></span><span class="fileira"></span></div>`}
 /* redesenha a pista a cada atualização do topo */
 function hud(s){const p=$$('pista');if(!p)return;if(!s||s.rx){p.hidden=true;shown='';return}p.hidden=false;const key=(s.boss?'b'+s.y:s.gd?'g'+s.id:'f'+(s.id||'d'))+'|'+(s.boss?'':'');
+ if(!s.cena){s.cena=1;shown=''}
  if(shown!==key||!p.firstChild){shown=key;scene();const h=p.querySelector('.heroiw');h.innerHTML=Hero.body(kid());if(s.boss){const b=Hero.BOSS[s.y];p.querySelector('.chao').insertAdjacentHTML('beforeend',`<span class="chefe">${Hero.boss(s.y)}</span><div class="vida" role="meter" aria-label="${_('Vida do chefão','Boss health')}"><b>${s.mini?_('Mini-chefão','Mini boss'):_(...b.n)}</b><span></span></div>`);say(_(...b.f),2600)}}
  p.classList.toggle('boss',!!s.boss);const n=s.gd?2:s.diag?8:6,i=s.gd?s.gn||0:s.i||0,st=$$('stars');
  st.innerHTML=s.boss?'':Array.from({length:n},(_x,j)=>`<i class="${j<i?(s.r&&s.r[j]===0?'err':'on'):''}">${Ico(j===2&&n===6?'bandeira':j===n-1?'medalha':'estrela')}</i>`).join('');
- const h=p.querySelector('.heroiw'),o=p.querySelector('.obst');if(s.boss){h.style.left='2%';o.innerHTML='';p.querySelector('.vida span').innerHTML=Array.from({length:s.meta||8},(_x,j)=>`<i class="${j<(s.meta||8)-(s.okc||0)?'on':''}"></i>`).join('')}else{const x=Math.min(i,n-1)/n*100;h.style.left=x+'%';o.style.left=Math.min(92,(i+1)/n*100)+'%';if(o.dataset.i!==String(i)){o.dataset.i=i;o.innerHTML=i<n?OBST[api.year()]:''}}}
+ const h=p.querySelector('.heroiw'),o=p.querySelector('.obst');if(s.boss){h.style.left='2%';o.innerHTML='';p.querySelector('.vida span').innerHTML=Array.from({length:s.meta||8},(_x,j)=>`<i class="${j<(s.meta||8)-(s.okc||0)?'on':''}"></i>`).join('')}else{const f=Math.min(i,n-1)/Math.max(1,n-1),x=`(100% - var(--hw) - 44px) * ${f.toFixed(3)}`;h.style.left=`calc(${x} + 4px)`;o.style.left=`calc(${x} + var(--hw) + 2px)`;if(o.dataset.i!==String(i)){o.dataset.i=i;o.innerHTML=i<n-1?OBST[api.year()]:''}}}
 let tf=0;const say=(t,ms=1800)=>{const f=$$('fala');if(!f)return;f.textContent=t;f.classList.add('on');clearTimeout(tf);tf=setTimeout(()=>f.classList.remove('on'),ms)};
 /* reação do personagem e do chefão a cada resposta */
 function answer(s,ok,fast){const p=$$('pista');if(!p)return;const h=p.querySelector('.heroi'),o=p.querySelector('.obst'),v=p.querySelector('.vilao');
